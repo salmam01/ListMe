@@ -3,8 +3,6 @@
 This repository contains the starter template for the **Cross-Platform Development (CPD)** course using **React Native (Expo)**.  
 The goal is to provide a working **Hello World** project that runs on an **Android emulator** with minimal setup.
 
-> 💡 If you already set up **.NET MAUI** with Android SDK & Emulator, you can **reuse** that installation.
-
 ---
 
 ## 🛠️ Prerequisites
