@@ -1,11 +1,12 @@
 import React from 'react';
 import { FlatList, StyleSheet, Text } from 'react-native';
+import { GroceryList } from '../../models/domain/groceryList';
 
 type Props = {
-
+    groceryLists: [GroceryList];
 }
 
-export default function GroceryList(Props) {
+export default function GroceryLists({ groceryLists }: Props) {
     return (
         <FlatList data={[
             {key: 'Grocery List 1'},
@@ -17,15 +18,23 @@ export default function GroceryList(Props) {
     );
 }
 
-
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    paddingTop: 22,
+    justifyContent: 'center',
+    alignItems: 'center'
   },
   item: {
-    padding: 10,
-    fontSize: 18,
-    height: 44,
-  },
+    padding: 20,
+    marginTop: 20,
+    minWidth: 375,
+    fontSize: 25,
+    textAlign: 'center',
+    alignSelf: 'center',
+    backgroundColor: '#FFFFFF',
+    fontWeight: '500',
+    borderWidth: 2,
+    borderColor: '#B0B0B0',
+    borderRadius: 50
+},
 });
