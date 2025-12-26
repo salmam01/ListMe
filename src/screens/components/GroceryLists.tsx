@@ -1,6 +1,6 @@
 import React from 'react';
 import { FlatList, StyleSheet, Text } from 'react-native';
-import { GroceryList } from '../../models/domain/groceryList';
+import { GroceryList } from '../../models/domain/GroceryList';
 
 type Props = {
     groceryLists: [GroceryList];
@@ -13,7 +13,8 @@ export default function GroceryLists({ groceryLists }: Props) {
             {key: 'Grocery List 2'},
             {key: 'Grocery List 3'}
         ]}
-        renderItem={({item}) => <Text style={styles.item}>{item.key}</Text>}
+        renderItem={({item}) => 
+            <Text style={styles.item}>{item.key}</Text>}
         />
     );
 }
@@ -36,5 +37,5 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderColor: '#B0B0B0',
     borderRadius: 50
-},
+  },
 });
