@@ -12,6 +12,6 @@ export default function AddGroceryListButton(props) {
 const style = StyleSheet.create ({
     fixToText: {
         flexDirection: 'row',
-        justifyContent: 'space-between'
+        alignSelf: 'flex-end'
     }
 });
