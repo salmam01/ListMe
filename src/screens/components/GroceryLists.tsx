@@ -9,9 +9,9 @@ type Props = {
 export default function GroceryLists({ groceryLists }: Props) {
     return (
         <FlatList data={[
-            {key: 'Grocery List 1'},
-            {key: 'Grocery List 2'},
-            {key: 'Grocery List 3'}
+            {key: "Grocery List 1"},
+            {key: "Grocery List 2"},
+            {key: "Grocery List 3"}
         ]}
         renderItem={({item}) => 
             <Text style={styles.item}>{item.key}</Text>}

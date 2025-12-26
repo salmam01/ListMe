@@ -8,14 +8,14 @@ type Props = {
 
 export default function Header({ title, icon }: Props) {
     return (
-        <View style={style.container}>
-            <Image source={icon} style={style.image}></Image>
-            <Text style={style.title}>{title}</Text>
+        <View style={styles.container}>
+            <Image source={icon} style={styles.image}></Image>
+            <Text style={styles.title}>{title}</Text>
         </View>
     );
 }
 
-const style = StyleSheet.create ({
+const styles = StyleSheet.create ({
     container: {
         flexDirection: 'row',
         alignItems: 'center',
