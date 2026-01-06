@@ -1,12 +1,14 @@
 import React from 'react';
 import { FlatList, StyleSheet, Text } from 'react-native';
-import { GroceryList } from '../../models/domain/groceryList';
+import { GroceryList } from '../../../models/domain/GroceryList';
+import { View } from 'react-native';
 
 type Props = {
     groceryLists: [GroceryList];
+    onGroceryListClick: () => void;
 }
 
-export default function GroceryLists({ groceryLists }: Props) {
+export default function GroceryLists({ groceryLists, onGroceryListClick }: Props) {
     return (
         <FlatList data={[
             {key: "Grocery List 1"},
@@ -14,7 +16,11 @@ export default function GroceryLists({ groceryLists }: Props) {
             {key: "Grocery List 3"}
         ]}
         renderItem={({item}) => 
-            <Text style={styles.item}>{item.key}</Text>}
+            <Text 
+              style={styles.item}
+              onPress={onGroceryListClick}>
+                {item.key}
+            </Text>}
         />
     );
 }

@@ -6,12 +6,13 @@ import CreateGroceryListScreen from '../../screens/CreateGroceryListScreen';
 
 const Stack = createStackNavigator();
 
+//  TODO: change from strings to typed code
 export default function HomeStack() {
     return (
         <Stack.Navigator id="" screenOptions={{ headerShown: true }}>
             <Stack.Screen name="ListMe" component={HomeScreen} />
             <Stack.Screen name="GroceryListDetail" component={GroceryListDetailScreen} />
-            <Stack.Screen name="CreateGroceryListScreen" component={CreateGroceryListScreen} />
+            <Stack.Screen name="CreateGroceryList" component={CreateGroceryListScreen} />
         </Stack.Navigator>
     );
 }

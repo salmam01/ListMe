@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
-import CreateGroceryListForm from './components/CreateGroceryListForm';
-import CreateButton from './components/CreateButton';
+import CreateButton from './components/buttons/CreateButton';
+import CreateGroceryListForm from './components/groceries/CreateGroceryListForm';
 
 export default function CreateGroceryListScreen() {
     const [name, setName] = useState('');
-    const [create, setCreate] = useState(Boolean)
+    const [create, setCreate] = useState(Boolean);
 
     return (
         <View style={styles.container}>
@@ -13,6 +13,7 @@ export default function CreateGroceryListScreen() {
                 Create new Grocery List
             </Text>
             <CreateGroceryListForm
+                name={name}
                 onChangeName={setName}
             />
             <CreateButton
@@ -24,6 +25,7 @@ export default function CreateGroceryListScreen() {
 
 const styles = StyleSheet.create({
     container: {
+        flex: 1,
         margin: 10,
         padding: 20,
         backgroundColor: '#8F7FEE',

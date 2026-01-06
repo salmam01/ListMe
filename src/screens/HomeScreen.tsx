@@ -1,22 +1,27 @@
-import React from 'react';
-import GroceryLists from './components/GroceryLists';
+import React, { useState } from 'react';
+import GroceryLists from './components/groceries/GroceryLists';
 import { View, StyleSheet } from 'react-native';
-import AddButton from './components/AddButton';
+import AddButton from './components/buttons/AddButton';
 import { useNavigation } from '@react-navigation/native';
 
-export default function HomeScreen(props) {
+export default function HomeScreen() {
     const navigator = useNavigation();
+
+    const[groceryListClick, setGroceryListClick] = useState(Boolean)
 
     return (
         <View style={styles.container}>
-            <GroceryLists groceryLists={null} />
-            <AddButton onClick={() => navigator.navigate("CreateGroceryListScreen")} />
+            <GroceryLists 
+              groceryLists={null}
+              onGroceryListClick={() => navigator.navigate("GroceryListDetail")} 
+            />
+            <AddButton onClick={() => navigator.navigate("CreateGroceryList")} />
         </View>
     );
 }
 
 const styles = StyleSheet.create({
-  container: { 
+  container: {
     flex: 1, 
     alignItems: 'center', 
     justifyContent: 'center', 
