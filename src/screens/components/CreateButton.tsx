@@ -1,0 +1,39 @@
+import React from 'react';
+import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+
+type Props = {
+    onClick: () => void;
+}
+
+export default function CreateButton({ onClick }: Props) {
+    return (
+        <View style={styles.container}>
+            <TouchableOpacity style={styles.button} onPress={onClick}>
+                <Text style={styles.text}>Create</Text>
+            </TouchableOpacity>
+        </View>
+    );
+}
+
+const styles = StyleSheet.create ({
+    container: {
+        flexDirection: 'row',
+        alignSelf: 'center',
+        margin: 10,
+        marginVertical: 20
+    },
+    button: {
+        backgroundColor: '#FE9F4D',
+        borderWidth: 2,
+        borderRadius: 15,
+        borderColor: '#f8d4afa6',
+        justifyContent: 'center',
+        alignItems: 'center',
+        padding: 10,
+        paddingHorizontal: 25
+    },
+    text: {
+        fontSize: 25,
+        fontWeight: '600'
+    }
+});

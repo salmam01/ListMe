@@ -1,7 +1,7 @@
 import React from 'react';
 import GroceryLists from './components/GroceryLists';
 import { View, StyleSheet } from 'react-native';
-import AddGroceryListButton from './components/AddGroceryListButton';
+import AddButton from './components/AddButton';
 import { useNavigation } from '@react-navigation/native';
 
 export default function HomeScreen(props) {
@@ -10,7 +10,7 @@ export default function HomeScreen(props) {
     return (
         <View style={styles.container}>
             <GroceryLists groceryLists={null} />
-            <AddGroceryListButton onClick={() => navigator.navigate("CreateGroceryList")} />
+            <AddButton onClick={() => navigator.navigate("CreateGroceryListScreen")} />
         </View>
     );
 }

@@ -2,7 +2,7 @@ import { createStackNavigator } from '@react-navigation/stack';
 import React from 'react';
 import GroceryListDetailScreen from '../../screens/GroceryListDetailScreen';
 import HomeScreen from '../../screens/HomeScreen';
-import CreateGroceryList from '../../screens/components/CreateGroceryList';
+import CreateGroceryListScreen from '../../screens/CreateGroceryListScreen';
 
 const Stack = createStackNavigator();
 
@@ -11,7 +11,7 @@ export default function HomeStack() {
         <Stack.Navigator id="" screenOptions={{ headerShown: true }}>
             <Stack.Screen name="ListMe" component={HomeScreen} />
             <Stack.Screen name="GroceryListDetail" component={GroceryListDetailScreen} />
-            <Stack.Screen name="CreateGroceryList" component={CreateGroceryList} />
+            <Stack.Screen name="CreateGroceryListScreen" component={CreateGroceryListScreen} />
         </Stack.Navigator>
     );
 }
