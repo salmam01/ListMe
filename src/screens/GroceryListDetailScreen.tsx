@@ -1,8 +1,10 @@
 import React from 'react';
-import { View } from 'react-native';
+import { Text, View } from 'react-native';
 
 export default function GroceryListDetailScreen(props) {
     return (
-        <View></View>
+        <View>
+            <Text>GroceryList Detail Screen!!</Text>
+        </View>
     );
 }
