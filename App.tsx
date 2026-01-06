@@ -1,17 +1,10 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
-import HomeScreen from './src/screens/HomeScreen';
+import { NavigationContainer } from '@react-navigation/native';
+import Tabs from './src/navigation/tab/Tabs';
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <HomeScreen></HomeScreen>
-    </View>
+    <NavigationContainer>
+      <Tabs></Tabs>
+    </NavigationContainer>
   );
 }
-
-const styles = StyleSheet.create({
-  container: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24 },
-  title: { fontSize: 28, fontWeight: '700', marginBottom: 8 },
-  subtitle: { fontSize: 16, opacity: 0.7 }
-});
