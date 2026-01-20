@@ -15,6 +15,6 @@ export default function GroceryListDetail( { name }: Props) {
 
 const styles = StyleSheet.create({
     container: {
-
+        
     }
 })

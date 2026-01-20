@@ -1,0 +1,39 @@
+import React from 'react';
+import { StyleSheet, Text, TextInput, View } from 'react-native';
+
+type Props = {
+    name: string;
+    onChangeName: (value: string) => void;
+}
+
+export default function ListNameForm({ onChangeName }: Props) {
+    return (
+        <View style={styles.container}>
+            <Text style={styles.label}>Name</Text>
+            <TextInput 
+                style={styles.input}
+                value=''
+                onChangeText={onChangeName}
+            />
+        </View>
+    );
+}
+
+const styles = StyleSheet.create({
+    container: {
+        margin: 20,
+        padding: 5
+    },
+    label: {
+        fontSize: 22,
+        marginVertical: 5,
+        marginHorizontal: 15
+    },
+    input: {
+        borderWidth: 1,
+        borderRadius: 25,
+        minHeight: 60,
+        backgroundColor: '#FFFFFF',
+        borderColor: '#B0B0B0'
+    }
+})

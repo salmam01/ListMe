@@ -1,19 +1,17 @@
 import React from 'react';
-import { StyleSheet, Text, TextInput, View } from 'react-native';
+import { StyleSheet, TextInput, View } from 'react-native';
 
 type Props = {
-    name: string;
-    onChangeName: (value: string) => void;
-}
+    onQueryChange: (value: string) => void
+};
 
-export default function CreateGroceryListForm({ onChangeName }: Props) {
+export default function ItemSearchbar({ onQueryChange } : Props) {
     return (
         <View style={styles.container}>
-            <Text style={styles.label}>Name</Text>
             <TextInput 
                 style={styles.input}
                 value=''
-                onChangeText={onChangeName}
+                onChangeText={onQueryChange}
             />
         </View>
     );
@@ -23,11 +21,6 @@ const styles = StyleSheet.create({
     container: {
         margin: 20,
         padding: 5
-    },
-    label: {
-        fontSize: 22,
-        marginVertical: 5,
-        marginHorizontal: 15
     },
     input: {
         borderWidth: 1,

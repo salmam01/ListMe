@@ -1,6 +1,6 @@
 import { createStackNavigator } from '@react-navigation/stack';
 import React from 'react';
-import ItemsScreen from '../../screens/ItemsScreen';
+import ItemsScreen from '../../screens/items/ItemsScreen';
 
 const Stack = createStackNavigator();
 

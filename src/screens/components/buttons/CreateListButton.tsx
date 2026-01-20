@@ -5,7 +5,7 @@ type Props = {
     onClick: () => void;
 }
 
-export default function CreateButton({ onClick }: Props) {
+export default function CreateListButton({ onClick }: Props) {
     return (
         <View style={styles.container}>
             <TouchableOpacity style={styles.button} onPress={onClick}>

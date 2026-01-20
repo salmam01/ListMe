@@ -13,9 +13,9 @@ export default function HomeScreen() {
         <View style={styles.container}>
             <GroceryLists 
               groceryLists={null}
-              onGroceryListClick={() => navigator.navigate("GroceryListDetail")} 
+              onGroceryListClick={() => navigator.navigate("ListDetailScreen")} 
             />
-            <AddButton onClick={() => navigator.navigate("CreateGroceryList")} />
+            <AddButton onClick={() => navigator.navigate("NewListScreen")} />
         </View>
     );
 }

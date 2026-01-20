@@ -1,7 +1,6 @@
 import React from 'react';
 import { FlatList, StyleSheet, Text } from 'react-native';
 import { GroceryList } from '../../../models/domain/GroceryList';
-import { View } from 'react-native';
 
 type Props = {
     groceryLists: [GroceryList];
