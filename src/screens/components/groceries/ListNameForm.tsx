@@ -6,13 +6,13 @@ type Props = {
     onChangeName: (value: string) => void;
 }
 
-export default function ListNameForm({ onChangeName }: Props) {
+export default function ListNameForm({ name, onChangeName }: Props) {
     return (
         <View style={styles.container}>
             <Text style={styles.label}>Name</Text>
             <TextInput 
                 style={styles.input}
-                value=''
+                value={name}
                 onChangeText={onChangeName}
             />
         </View>

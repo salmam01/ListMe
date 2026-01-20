@@ -1,10 +1,18 @@
 import { ProductList } from "../../models/dto/ProductList";
 
-const baseUrl = "https://world.openfoodfacts.org/api/v2/";
+const baseUrl = "https://at.openfoodfacts.org/api/v2/";
 
 export async function getQueryResults(query: string): Promise<ProductList> {
     const fields = "code,product_name,image_small_url";
-    const url = `${baseUrl}search?query=${encodeURIComponent(query)}&fields=${fields}`;
+    const countries = "austria";
+    const language = "en";
+
+    const url = `${baseUrl}search?query=${encodeURIComponent(query)}
+                &fields=${fields}
+                &countries_tags_en=${countries}
+                &lc=${language}
+                &page=1
+                &page_size=10`;
 
     const response = await fetch(url, {
         method: 'GET',
