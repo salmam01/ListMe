@@ -12,7 +12,7 @@ type Props = {
 export default function QueryResults({ items, onItemClicked, isLoading }: Props) {
     if (isLoading) {
         return (
-            <View style={styles.container}>
+            <View style={styles.loadingContainer}>
                 <ActivityIndicator size={'large'} color={'#5500dc'}></ActivityIndicator>
             </View>
         );
@@ -20,18 +20,21 @@ export default function QueryResults({ items, onItemClicked, isLoading }: Props)
     return (
         <FlatList 
             data={items}
+            contentContainerStyle={styles.listContainer}
+            scrollEnabled={true}
+            keyExtractor={item => item.id}
             renderItem={({ item }) => 
-                <View>                    
+                <View style={styles.itemContainer}>                    
                     <Image 
                         source={
                             item.image
-                            ? { uri: item.image } : 
-                            require("../../../assets/placeholder.svg")
+                                ? { uri: item.image } : 
+                                require("../../../assets/Placeholder.png")
                         }
                         style={styles.image}
                         resizeMode="contain"
                     />
-                    <Text onPress={() => onItemClicked}>
+                    <Text style={styles.text} onPress={() => onItemClicked}>
                         {item.name}
                     </Text>
                 </View>
@@ -42,13 +45,29 @@ export default function QueryResults({ items, onItemClicked, isLoading }: Props)
 
 
 const styles = StyleSheet.create({
-    container: {
+    loadingContainer: {
         flex: 1,
         justifyContent: 'center',
         alignItems: 'center'
     },
+    listContainer: {
+        paddingVertical: 10
+    },
+    itemContainer: {
+        flexDirection: 'row',
+        alignItems: 'flex-start',
+        padding: 10
+    },
+    item: {
+        padding: 5,
+        backgroundColor: '#'
+    },
     image: {
-        width: 50,
-        height: 50
+        width: 75,
+        height: 75,
+        marginRight: 10
+    },
+    text: {
+        alignSelf: 'center'
     }
 });

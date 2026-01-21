@@ -3,8 +3,8 @@ import Tabs from './src/navigation/tab/Tabs';
 
 export default function App() {
   return (
-    <NavigationContainer>
-      <Tabs></Tabs>
-    </NavigationContainer>
+      <NavigationContainer>
+        <Tabs></Tabs>
+      </NavigationContainer>
   );
 }

@@ -7,6 +7,8 @@ export async function getQueryResults(query: string): Promise<ProductList> {
     const countries = "austria";
     const language = "en";
 
+    console.log(query);
+
     const url = `${baseUrl}search?query=${encodeURIComponent(query)}
                 &query=${query}
                 &categories_tags_en=${query}
@@ -19,13 +21,13 @@ export async function getQueryResults(query: string): Promise<ProductList> {
     const response = await fetch(url, {
         method: 'GET',
         headers: {
-            "User-Agent": "ListMe/1.0 (email)" // REMOVE FOR PUSH
+            "User-Agent": "ListMe/1.0 (email)"
         }
     });
 
     if (!response.ok) {
         throw new Error(`Failed to fetch query results: ${response.status}`);
     }
-
+    
     return response.json();
 }
