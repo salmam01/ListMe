@@ -1,14 +1,13 @@
 import { getDb } from '../Database';
-import { Item } from '../entities/Item';
-import { GroceryListEntry } from '../entities/GroceryListEntry';
+import { GroceryListEntryEntity } from '../entities/GroceryListEntryEntity';
 
 
-// add item to grocery list, if not already present
-export const addItemToList = async (
+// Add item to grocery list, if not already present
+export async function addItemToList(
   groceryListId: number,
   itemId: number,
   quantity: number = 1
-): Promise<void> => {
+): Promise<void> {
   const db = await getDb();
 
   await db.runAsync(
@@ -21,11 +20,10 @@ export const addItemToList = async (
   );
 };
 
-
-// remove item from grocery list
-export const removeItemFromList = async (
+// Remove item from grocery list
+export async function removeItemFromList(
   groceryListItemId: number
-): Promise<void> => {
+): Promise<void> {
   const db = await getDb();
 
   await db.runAsync(
@@ -34,10 +32,10 @@ export const removeItemFromList = async (
   );
 };
 
-// check or uncheck an item in a grocery list
-export const togglePurchased = async (
+// Check or uncheck an item in a grocery list
+export async function togglePurchased(
   groceryListItemId: number
-): Promise<void> => {
+): Promise<void> {
   const db = await getDb();
 
   await db.runAsync(
@@ -53,11 +51,11 @@ export const togglePurchased = async (
   );
 };
 
-//set quantity of an item in a grocery list
-export const updateQuantity = async (
+// Set quantity of an item in a grocery list
+export async function updateQuantity(
   groceryListItemId: number,
   quantity: number
-): Promise<void> => {
+): Promise<void> {
   const db = await getDb();
 
   await db.runAsync(
@@ -71,10 +69,10 @@ export const updateQuantity = async (
 };
 
 
-// get all items for a grocery list with unchecked first and checked last
-export const getItemsForList = async (
+// Get all items for a grocery list with unchecked first and checked last
+export async function getItemsForList(
   groceryListId: number
-): Promise<GroceryListEntry[]> => {
+): Promise<GroceryListEntryEntity[]> {
   const db = await getDb();
 
   const rows = await db.getAllAsync<any>(
@@ -106,6 +104,8 @@ export const getItemsForList = async (
       apiId: row.apiId,
       name: row.name,
       imageUrl: row.imageUrl ?? undefined,
+      imagePath: row.imagePath ?? undefined,
+      selfCreated: row.selfCreated
     },
   }));
 };

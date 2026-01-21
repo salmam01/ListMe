@@ -1,11 +1,11 @@
 import { getDb } from '../Database';
-import { GroceryList } from '../entities/GroceryList';
+import { GroceryListEntity } from '../entities/GroceryListEntity';
 
 
-// create a new grocery list
-export const createGroceryList = async (
+// Create a new grocery list
+export async function createGroceryList(
   name: string
-): Promise<GroceryList> => {
+): Promise<GroceryListEntity> {
   const db = await getDb();
 
   const result = await db.runAsync(
@@ -15,13 +15,13 @@ export const createGroceryList = async (
 
   return {
     id: result.lastInsertRowId,
-    name,
+    name
   };
 };
 
 
-// get all grocery lists
-export const getAllGroceryLists = async (): Promise<GroceryList[]> => {
+// Get all grocery lists
+export async function getAllGroceryLists(): Promise<GroceryListEntity[]> {
   const db = await getDb();
 
   const rows = await db.getAllAsync<any>(
@@ -30,14 +30,14 @@ export const getAllGroceryLists = async (): Promise<GroceryList[]> => {
 
   return rows.map(row => ({
     id: row.id,
-    name: row.name,
+    name: row.name
   }));
 };
 
-// delete a grocery list by id
-export const deleteGroceryList = async (
+// Delete a grocery list by ID
+export async function deleteGroceryList(
   groceryListId: number
-): Promise<void> => {
+): Promise<void> {
   const db = await getDb();
 
   await db.runAsync(

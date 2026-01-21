@@ -1,8 +1,27 @@
-import { getDb } from './../Database';
-import { Item } from '../entities/Item';
+import { getDb } from '../Database';
+import { ItemEntity } from '../entities/ItemEntity';
 
-// get item by internal id
-export const getItemById = async (id: number): Promise<Item | null> => {
+export async function getAllItems(): Promise<ItemEntity[] | null> {
+  const db = await getDb();
+
+  const rows = await db.getAllAsync<any>(
+    'SELECT * FROM items ORDER BY name DESC;'
+  );
+
+  // TODO: write a mapping method in parser
+  return rows.map(row => ({
+    id: row.id,
+    apiId: row.apiId,
+    name: row.name,
+    imageUrl: row.imageUrl ?? undefined,
+    imagePath: row.imagePath ?? undefined,
+    selfCreated: row.selfCreated
+  }));
+
+}
+
+// Get item by internal ID
+export async function getItemById(id: number): Promise<ItemEntity | null> {
   const db = await getDb();
 
   const result = await db.getFirstAsync<any>(
@@ -19,11 +38,13 @@ export const getItemById = async (id: number): Promise<Item | null> => {
     apiId: result.apiId,
     name: result.name,
     imageUrl: result.imageUrl ?? undefined,
+    imagePath: result.imagePath ?? undefined,
+    selfCreated: result.selfCreated
   };
 };
 
-// get item by apiId
-export const getItemByApiId = async (apiId: string): Promise<Item | null> => {
+// Get item by API ID
+export async function getItemByApiId(apiId: string): Promise<ItemEntity | null> {
   const db = await getDb();
 
   const result = await db.getFirstAsync<any>(
@@ -40,15 +61,17 @@ export const getItemByApiId = async (apiId: string): Promise<Item | null> => {
     apiId: result.apiId,
     name: result.name,
     imageUrl: result.imageUrl ?? undefined,
+    imagePath: result.imagePath ?? undefined,
+    selfCreated: result.selfCreated
   };
 };
 
-// insert or update item based on apiId or update existing
-export const upsertItemFromApi = async (apiItem: {
+// Insert or update item based on API ID or update existing
+export async function upsertItemFromApi(apiItem: {
   apiId: string;
   name: string;
   imageUrl?: string;
-}): Promise<Item> => {
+}): Promise<ItemEntity> {
   const db = await getDb();
 
   const existing = await getItemByApiId(apiItem.apiId);
@@ -92,6 +115,8 @@ export const upsertItemFromApi = async (apiItem: {
     id: result.lastInsertRowId,
     apiId: apiItem.apiId,
     name: apiItem.name,
-    imageUrl: apiItem.imageUrl,
+    imageUrl: apiItem.imageUrl ?? undefined,
+    imagePath: undefined, // TODO: define
+    selfCreated: 0
   };
 };
