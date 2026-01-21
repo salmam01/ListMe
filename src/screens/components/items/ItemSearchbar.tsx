@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, TextInput, View } from 'react-native';
+import { SafeAreaView, StyleSheet, TextInput, View } from 'react-native';
 
 type Props = {
     query: string,
@@ -10,6 +10,10 @@ export default function ItemSearchbar({ query, onQueryChange } : Props) {
     return (
         <View style={styles.container}>
             <TextInput 
+                placeholder='Search for items'
+                clearButtonMode='always'
+                autoCapitalize='none'
+                autoCorrect={false}
                 style={styles.input}
                 value={query}
                 onChangeText={onQueryChange}
@@ -25,8 +29,9 @@ const styles = StyleSheet.create({
     },
     input: {
         borderWidth: 1,
-        borderRadius: 25,
+        borderRadius: 20,
         minHeight: 60,
+        paddingHorizontal: 20,
         backgroundColor: '#FFFFFF',
         borderColor: '#B0B0B0'
     }

@@ -8,6 +8,8 @@ export async function getQueryResults(query: string): Promise<ProductList> {
     const language = "en";
 
     const url = `${baseUrl}search?query=${encodeURIComponent(query)}
+                &query=${query}
+                &categories_tags_en=${query}
                 &fields=${fields}
                 &countries_tags_en=${countries}
                 &lc=${language}
