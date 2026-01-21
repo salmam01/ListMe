@@ -2,10 +2,11 @@ import React from 'react';
 import { Image, StyleSheet, Text, View, ActivityIndicator } from 'react-native';
 import { Item } from '../../../models/domain/Item';
 import { FlatList } from 'react-native-gesture-handler';
+import { Pressable } from 'react-native';
 
 type Props = {
     items: Item[],
-    onItemClicked: boolean,
+    onItemClicked: (item: Item) => void,
     isLoading: boolean
 };
 
@@ -24,7 +25,7 @@ export default function QueryResults({ items, onItemClicked, isLoading }: Props)
             scrollEnabled={true}
             keyExtractor={item => item.id}
             renderItem={({ item }) => 
-                <View style={styles.itemContainer}>                    
+                <Pressable style={styles.card} onPress={() => onItemClicked(item)}>                  
                     <Image 
                         source={
                             item.image
@@ -34,10 +35,10 @@ export default function QueryResults({ items, onItemClicked, isLoading }: Props)
                         style={styles.image}
                         resizeMode="contain"
                     />
-                    <Text style={styles.text} onPress={() => onItemClicked}>
+                    <Text style={styles.text} onPress={() => onItemClicked(item)}>
                         {item.name}
                     </Text>
-                </View>
+                </Pressable>
             }
         />
     );
@@ -57,6 +58,16 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'flex-start',
         padding: 10
+    },
+    card: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#fff',
+    margin: 8,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#ddd',
+    elevation: 4,
     },
     item: {
         padding: 5,

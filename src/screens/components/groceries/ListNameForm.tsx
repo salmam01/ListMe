@@ -11,6 +11,10 @@ export default function ListNameForm({ name, onChangeName }: Props) {
         <View style={styles.container}>
             <Text style={styles.label}>Name</Text>
             <TextInput 
+                placeholder='Name for new grocery list'
+                clearButtonMode='always'
+                autoCapitalize='none'
+                autoCorrect={false}
                 style={styles.input}
                 value={name}
                 onChangeText={onChangeName}
@@ -31,8 +35,9 @@ const styles = StyleSheet.create({
     },
     input: {
         borderWidth: 1,
-        borderRadius: 25,
+        borderRadius: 20,
         minHeight: 60,
+        paddingHorizontal: 20,
         backgroundColor: '#FFFFFF',
         borderColor: '#B0B0B0'
     }
