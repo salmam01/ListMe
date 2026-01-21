@@ -7,18 +7,8 @@ import { useNavigation } from '@react-navigation/native';
 export default function NewListScreen() {
     const navigator = useNavigation();
 
-    const [name, setName] = useState('');
     //  create = value, setCreate = updates value, useState = starting value
-    const [create, setCreate] = useState(false);
-
-    //  useEffect gets called everytime create changes
-    useEffect(() => {
-        if (!create) return;
-
-        navigator.navigate("AddItemsScreen");
-        //  temporary solution
-        setCreate(false); 
-    }, [create]);
+    const [name, setName] = useState('');
 
     return (
         <View style={styles.container}>
@@ -30,7 +20,8 @@ export default function NewListScreen() {
                 onChangeName={setName}
             />
             <CreateListButton
-                onClick={() => setCreate(true)}
+                isDisabled={name.length <= 0}
+                onClick={() => navigator.navigate("AddItemsScreen", { listName: name })}
             />
         </View>
     );

@@ -13,21 +13,22 @@ export default function AddItemsScreen() {
     const prevQuery = useRef<string | null>(null);
     const [createList, setCreateList] = useState(false);
     const [items, setItems] = useState<Item[]>([]);
+    const [selectedItems, setSelectedItems] = useState<Item[]>([]);
     const [isLoading, setIsLoading] = useState(false);
-    const [error, setError] = useState(false);
+    const [isError, setIsError] = useState(false);
 
     useEffect(() => {
         if (prevQuery.current == query) return;
         if (query.length < 2) return;
         setIsLoading(true);
-        setError(false);
+        setIsError(false);
 
         const handler = setTimeout(async () => {
             try {
                 const result = await getQueryResults(query);
                 setItems(parseItemDto(result));
             } catch (err) {
-                setError(true);
+                setIsError(true);
             } finally {
                 setIsLoading(false);
                 prevQuery.current = query;
@@ -37,6 +38,15 @@ export default function AddItemsScreen() {
         return () => clearTimeout(handler);
     }, [query]);
 
+    // When an item is clicked, add or remove it from the selectedItems list
+    const toggleItemSelection = (item: Item) => {
+        setSelectedItems(prev =>
+            prev.some(i => i.id == item.id)
+            ? prev.filter(i => i.id !== item.id)
+            : [...prev, item]
+        );
+    };
+
     return (
         <View>
             <ItemSearchbar 
@@ -45,10 +55,12 @@ export default function AddItemsScreen() {
             </ItemSearchbar>
             <QueryResults 
                 items={items}
-                onItemClicked={null}
+                selectedItems={selectedItems}
+                onItemClicked={toggleItemSelection}
                 isLoading={isLoading}>
             </QueryResults>
             <CreateListButton 
+                isDisabled={isLoading || isError}
                 onClick={() => setCreateList(true)}>
             </CreateListButton>
         </View>
