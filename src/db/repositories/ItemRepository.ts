@@ -1,0 +1,122 @@
+import { getDb } from '../Database';
+import { ItemEntity } from '../entities/ItemEntity';
+
+export async function getAllItems(): Promise<ItemEntity[] | null> {
+  const db = await getDb();
+
+  const rows = await db.getAllAsync<any>(
+    'SELECT * FROM items ORDER BY name DESC;'
+  );
+
+  // TODO: write a mapping method in parser
+  return rows.map(row => ({
+    id: row.id,
+    apiId: row.apiId,
+    name: row.name,
+    imageUrl: row.imageUrl ?? undefined,
+    imagePath: row.imagePath ?? undefined,
+    selfCreated: row.selfCreated
+  }));
+
+}
+
+// Get item by internal ID
+export async function getItemById(id: number): Promise<ItemEntity | null> {
+  const db = await getDb();
+
+  const result = await db.getFirstAsync<any>(
+    'SELECT * FROM items WHERE id = ?;',
+    [id]
+  );
+
+  if (!result) {
+    return null;
+  }
+
+  return {
+    id: result.id,
+    apiId: result.apiId,
+    name: result.name,
+    imageUrl: result.imageUrl ?? undefined,
+    imagePath: result.imagePath ?? undefined,
+    selfCreated: result.selfCreated
+  };
+};
+
+// Get item by API ID
+export async function getItemByApiId(apiId: string): Promise<ItemEntity | null> {
+  const db = await getDb();
+
+  const result = await db.getFirstAsync<any>(
+    'SELECT * FROM items WHERE apiId = ?;',
+    [apiId]
+  );
+
+  if (!result) {
+    return null;
+  }
+
+  return {
+    id: result.id,
+    apiId: result.apiId,
+    name: result.name,
+    imageUrl: result.imageUrl ?? undefined,
+    imagePath: result.imagePath ?? undefined,
+    selfCreated: result.selfCreated
+  };
+};
+
+// Insert or update item based on API ID or update existing
+export async function upsertItemFromApi(apiItem: {
+  apiId: string;
+  name: string;
+  imageUrl?: string;
+}): Promise<ItemEntity> {
+  const db = await getDb();
+
+  const existing = await getItemByApiId(apiItem.apiId);
+
+  // Update existing item
+  if (existing) {
+    await db.runAsync(
+      `
+      UPDATE items
+      SET name = ?, imageUrl = ?
+      WHERE apiId = ?;
+      `,
+      [
+        apiItem.name,
+        apiItem.imageUrl ?? null,
+        apiItem.apiId,
+      ]
+    );
+
+    return {
+      ...existing,
+      name: apiItem.name,
+      imageUrl: apiItem.imageUrl,
+    };
+  }
+
+  // Insert new item
+  const result = await db.runAsync(
+    `
+    INSERT INTO items (apiId, name, imageUrl)
+    VALUES (?, ?, ?);
+    `,
+    [
+      apiItem.apiId,
+      apiItem.name,
+      apiItem.imageUrl ?? null,
+    ]
+  );
+
+  return {
+    id: result.lastInsertRowId,
+    apiId: apiItem.apiId,
+    name: apiItem.name,
+    imageUrl: apiItem.imageUrl ?? undefined,
+    imagePath: undefined, // TODO: define
+    selfCreated: 0
+  };
+};
