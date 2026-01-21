@@ -13,7 +13,7 @@ export default function NewListScreen() {
 
     //  useEffect gets called everytime create changes
     useEffect(() => {
-        if(!create) return;
+        if (!create) return;
 
         navigator.navigate("AddItemsScreen");
         //  temporary solution

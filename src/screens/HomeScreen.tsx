@@ -6,7 +6,6 @@ import { useNavigation } from '@react-navigation/native';
 
 export default function HomeScreen() {
     const navigator = useNavigation();
-
     const[groceryListClick, setGroceryListClick] = useState(Boolean)
 
     return (
