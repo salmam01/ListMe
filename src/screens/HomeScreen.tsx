@@ -25,6 +25,5 @@ const styles = StyleSheet.create({
     alignItems: 'center', 
     justifyContent: 'center', 
     padding: 10,
-    backgroundColor: '#8F7FEE'
   }
 });

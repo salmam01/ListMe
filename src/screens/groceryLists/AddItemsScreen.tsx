@@ -6,6 +6,7 @@ import QueryResults from '../components/items/QueryResults';
 import { getQueryResults } from '../../services/api/ApiService';
 import { Item } from '../../models/domain/Item';
 import parseItemDto from '../../services/utils/Parser';
+import Background from '../components/Background';
 
 
 export default function AddItemsScreen() {
@@ -38,12 +39,13 @@ export default function AddItemsScreen() {
     }, [query]);
 
     return (
-        <View>
+   
+        <View style={{ flex: 1 }}>
             <ItemSearchbar 
                 query={query}
                 onQueryChange={setQuery}>
             </ItemSearchbar>
-            <QueryResults 
+            <QueryResults
                 items={items}
                 onItemClicked={null}
                 isLoading={isLoading}>
@@ -52,5 +54,6 @@ export default function AddItemsScreen() {
                 onClick={() => setCreateList(true)}>
             </CreateListButton>
         </View>
+
     );
 }

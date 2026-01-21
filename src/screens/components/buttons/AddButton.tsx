@@ -1,5 +1,6 @@
 import React from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Pressable } from 'react-native';
 
 type Props = {
     onClick: () => void;
@@ -8,27 +9,28 @@ type Props = {
 export default function AddButton({ onClick }: Props) {
     return (
         <View style={styles.container}>
-            <TouchableOpacity style={styles.button} onPress={onClick}>
-                <Text style={styles.text}>+</Text>
-            </TouchableOpacity>
+            <Pressable style={styles.button} onPress={onClick}>
+                <Text style={{ fontSize: 36, color: '#fff' }}>+</Text>
+            </Pressable>
         </View>
     );
 }
 
 const styles = StyleSheet.create ({
     container: {
-        flexDirection: 'row',
-        alignSelf: 'flex-end',
-        margin: 10
+        position: 'absolute',
+        right: 20,
+        bottom: 20,
     },
-    button: {
+        button: {
+        width: 64,
+        height: 64,
+        borderRadius: 32,
         backgroundColor: '#FE9F4D',
-        borderWidth: 2.5,
-        borderRadius: 50,
-        borderColor: '#f8d4afa6',
+
         justifyContent: 'center',
         alignItems: 'center',
-        paddingHorizontal: 25
+
     },
     text: {
         fontSize: 60,
