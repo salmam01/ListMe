@@ -1,10 +1,13 @@
 import React, { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { GroceryList } from '../../models/domain/GroceryList';
+import { useGroceryListContext } from '../../contexts/GroceryListContext';
 
 export default function ListDetailScreen() {
-    const [name, setName] = useState('Example')
-    const [groceryList, setGroceryList] = useState<GroceryList | null>(null)
+    const {
+        selectedList,
+        setSelectedList
+    } = useGroceryListContext();
 
     return (
         <View style={styles.container}>

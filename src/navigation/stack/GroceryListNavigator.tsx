@@ -5,6 +5,7 @@ import MainListsScreen from '../../screens/groceryLists/MainListsScreen';
 import NewListScreen from '../../screens/groceryLists/NewListScreen';
 import AddItemsToListScreen from '../../screens/groceryLists/AddItemsToListScreen';
 import Background from '../../screens/components/Background';
+import { GroceryListProvider } from '../../screens/components/providers/GroceryListsProvider';
 
 const Stack = createStackNavigator<GroceryListStack>();
 
@@ -21,28 +22,30 @@ export type GroceryListNav<T extends keyof GroceryListStack> =
 //  TODO: change from strings to typed code
 export default function GroceryListNavigator() {
     return (
-        <Background>
-            <Stack.Navigator id='1' screenOptions={{ 
-                headerShown: true,
-                cardStyle: { backgroundColor: 'transparent' }
-            }}>
-                <Stack.Screen 
-                    name='MainListsScreen' 
-                    component={MainListsScreen} 
-                />
-                <Stack.Screen 
-                    name='ListDetailScreen' 
-                    component={ListDetailScreen} 
-                />
-                <Stack.Screen 
-                    name='NewListScreen' 
-                    component={NewListScreen} 
-                />
-                <Stack.Screen 
-                    name='AddItemsToListScreen' 
-                    component={AddItemsToListScreen} 
-                />
-            </Stack.Navigator>
-        </Background>
+        <GroceryListProvider>
+            <Background>
+                <Stack.Navigator id='1' screenOptions={{ 
+                    headerShown: true,
+                    cardStyle: { backgroundColor: 'transparent' }
+                }}>
+                    <Stack.Screen 
+                        name='MainListsScreen' 
+                        component={MainListsScreen} 
+                    />
+                    <Stack.Screen 
+                        name='ListDetailScreen' 
+                        component={ListDetailScreen} 
+                    />
+                    <Stack.Screen 
+                        name='NewListScreen' 
+                        component={NewListScreen} 
+                    />
+                    <Stack.Screen 
+                        name='AddItemsToListScreen' 
+                        component={AddItemsToListScreen} 
+                    />
+                </Stack.Navigator>
+            </Background>
+        </GroceryListProvider>
     );
 }

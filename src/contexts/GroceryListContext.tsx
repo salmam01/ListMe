@@ -4,10 +4,15 @@ import { GroceryList } from "../models/domain/GroceryList";
 export type GroceryListState = {
     groceryLists: GroceryList[];
     refreshLists: () => Promise<void>;
+    
     selectedList?: GroceryList;
     setSelectedList?: (list?: GroceryList) => void;
+
     newListName?: string;
     setNewListName?: (name: string) => void;
+    
+    isLoading: boolean;
+    setIsLoading: (value: boolean) => void;
 }
 
 export const GroceryListContext = createContext<GroceryListState | undefined>(

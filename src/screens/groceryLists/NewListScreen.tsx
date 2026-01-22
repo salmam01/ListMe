@@ -4,21 +4,26 @@ import CreateListButton from "../components/buttons/CreateListButton";
 import ListNameForm from "../components/groceryLists/ListNameForm";
 import { useNavigation } from "@react-navigation/native";
 import { GroceryListNav } from "../../navigation/stack/GroceryListNavigator";
+import { useGroceryListContext } from "../../contexts/GroceryListContext";
 
 export default function NewListScreen() {
   const navigator = useNavigation<GroceryListNav<'NewListScreen'>>();
-  const [name, setName] = useState("");
+
+  const {
+    newListName,
+    setNewListName
+  } = useGroceryListContext();
 
   return (
 
       <View style={styles.container}>
         <Text style={styles.title}>Create new Grocery List</Text>
         <ListNameForm 
-          name={name} 
-          onChangeName={setName}  
+          name={newListName} 
+          onChangeName={setNewListName}  
         />
         <CreateListButton 
-          isDisabled={name.length <= 0}
+          isDisabled={newListName.length <= 0}
           onClick={() => navigator.navigate('AddItemsToListScreen')} 
         />
       </View>
