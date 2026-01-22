@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { View, Text, StyleSheet } from "react-native";
 import CreateListButton from "../components/buttons/CreateListButton";
-import ListNameForm from "../components/groceries/ListNameForm";
+import ListNameForm from "../components/groceryLists/ListNameForm";
 import { useNavigation } from "@react-navigation/native";
 
 export default function NewListScreen() {

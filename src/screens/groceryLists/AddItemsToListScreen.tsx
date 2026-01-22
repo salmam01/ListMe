@@ -8,7 +8,7 @@ import { Item } from '../../models/domain/Item';
 import { mapDtoToItem } from '../../services/utils/Mapper';
 
 
-export default function AddItemsScreen() {
+export default function AddItemsToListScreen() {
     const [query, setQuery] = useState('');
     const prevQuery = useRef<string | null>(null);
     const [createList, setCreateList] = useState(false);
