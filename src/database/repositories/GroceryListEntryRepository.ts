@@ -99,13 +99,13 @@ export async function getItemsForList(
     groceryListId: row.groceryListId,
     purchased: row.purchased === 1,
     quantity: row.quantity,
-    item: {
+    item: [{
       id: row.itemId,
       apiId: row.apiId,
       name: row.name,
       imageUrl: row.imageUrl ?? undefined,
       imagePath: row.imagePath ?? undefined,
       selfCreated: row.selfCreated
-    },
+    }],
   }));
 };
