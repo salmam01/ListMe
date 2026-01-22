@@ -8,7 +8,7 @@ export async function getAllItems(): Promise<ItemEntity[] | null> {
     'SELECT * FROM items ORDER BY name DESC;'
   );
 
-  // TODO: write a mapping method in parser
+  // TODO: write a mapping method in parser?
   return rows.map(row => ({
     id: row.id,
     apiId: row.apiId,
@@ -17,7 +17,6 @@ export async function getAllItems(): Promise<ItemEntity[] | null> {
     imagePath: row.imagePath ?? undefined,
     selfCreated: row.selfCreated
   }));
-
 }
 
 // Get item by internal ID

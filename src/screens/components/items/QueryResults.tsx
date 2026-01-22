@@ -6,18 +6,20 @@ import { Pressable } from 'react-native';
 
 type Props = {
     items: Item[],
+    selectedItems: Item[],
     onItemClicked: (item: Item) => void,
     isLoading: boolean
 };
 
-export default function QueryResults({ items, onItemClicked, isLoading }: Props) {
+export default function QueryResults({ items, selectedItems, onItemClicked, isLoading }: Props) {
     if (isLoading) {
         return (
             <View style={styles.loadingContainer}>
-                <ActivityIndicator size={'large'} color={'#5500dc'}></ActivityIndicator>
+                <ActivityIndicator size={'large'} color={'#5500dc'}/>
             </View>
         );
     }
+
     return (
         <FlatList 
             data={items}
@@ -35,15 +37,16 @@ export default function QueryResults({ items, onItemClicked, isLoading }: Props)
                         style={styles.image}
                         resizeMode="contain"
                     />
-                    <Text style={styles.text} onPress={() => onItemClicked(item)}>
-                        {item.name}
+                    <Text
+                        style={styles.text}
+                        onPress={() => onItemClicked(item)}>
+                            {item.name}
                     </Text>
                 </Pressable>
             }
         />
     );
 }
-
 
 const styles = StyleSheet.create({
     loadingContainer: {

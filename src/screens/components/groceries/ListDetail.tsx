@@ -5,7 +5,7 @@ type Props = {
     name: string;
 }
 
-export default function GroceryListDetail( { name }: Props) {
+export default function ListDetail( { name }: Props) {
     return (
         <View style={styles.container}>
             <Text>{name}</Text>

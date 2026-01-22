@@ -14,16 +14,18 @@ export const getDb = async (): Promise<SQLite.SQLiteDatabase> => {
 export const initDb = async (): Promise<void> => {
   const db = await getDb();
   try {
+
     await createGroceryListsTable(db);
     await createItemsTable(db);
     await createGroceryListItemsTable(db);
     await createGroceryListsIndexTable(db);
     await createGroceryListItemsIndexTable(db);
+
   } catch (error) {
-    console.error('Error creating table', error);
+    console.error('Error creating tables.', error);
   }
 
-  console.log('Database initialized successfully');
+  console.log('Database initialized successfully.');
 };
 
 export async function createGroceryListsTable(db: SQLite.SQLiteDatabase): Promise<void> {
