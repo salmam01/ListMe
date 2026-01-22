@@ -6,8 +6,6 @@ import { useNavigation } from '@react-navigation/native';
 
 export default function NewListScreen() {
     const navigator = useNavigation();
-
-    //  create = value, setCreate = updates value, useState = starting value
     const [name, setName] = useState('');
 
     return (
@@ -21,7 +19,7 @@ export default function NewListScreen() {
             />
             <CreateListButton
                 isDisabled={name.length <= 0}
-                onClick={() => navigator.navigate("AddItemsScreen", { listName: name })}
+                onClick={() => navigator.navigate("AddItemsScreen")}
             />
         </View>
     );

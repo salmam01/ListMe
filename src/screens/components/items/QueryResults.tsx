@@ -14,7 +14,7 @@ export default function QueryResults({ items, selectedItems, onItemClicked, isLo
     if (isLoading) {
         return (
             <View style={styles.loadingContainer}>
-                <ActivityIndicator size={'large'} color={'#5500dc'}></ActivityIndicator>
+                <ActivityIndicator size={'large'} color={'#5500dc'}/>
             </View>
         );
     }

@@ -11,7 +11,7 @@ export default function ListNameForm({ name, onChangeName }: Props) {
         <View style={styles.container}>
             <Text style={styles.label}>Name</Text>
             <TextInput 
-                placeholder='Name your grocery list'
+                placeholder='Name your Grocery List'
                 clearButtonMode='always'
                 autoCapitalize='none'
                 autoCorrect={false}

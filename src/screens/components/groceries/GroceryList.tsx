@@ -1,26 +1,25 @@
 import React from 'react';
 import { GroceryList } from '../../../models/domain/GroceryList';
 import { FlatList, StyleSheet, Text, View } from 'react-native';
+import { Item } from '../../../models/domain/Item';
 
 type Props = {
     groceryList: GroceryList;
-    onItemClick: () => void
+    onItemClick: (selectedItem: Item) => void
 }
 
 export default function GroceryList({ groceryList, onItemClick }: Props) {
     return (
         <View style={styles.container}>
             return (
-                <FlatList data={[
-                    {key: "Grocery List 1"},
-                    {key: "Grocery List 2"},
-                    {key: "Grocery List 3"}
-                ]}
+                <FlatList data={
+                    groceryList.items
+                }
                 renderItem={({item}) => 
                     <Text 
                         style={styles.item}
-                        onPress={onItemClick}>
-                        {item.key}
+                        onPress={() => onItemClick(item)}>
+                            {item.name}
                     </Text>}
                 />
             );

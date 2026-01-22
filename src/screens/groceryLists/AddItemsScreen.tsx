@@ -5,7 +5,7 @@ import ItemSearchbar from '../components/items/ItemSearchbar';
 import QueryResults from '../components/items/QueryResults';
 import { getQueryResults } from '../../services/api/ApiService';
 import { Item } from '../../models/domain/Item';
-import parseItemDto from '../../services/utils/Parser';
+import { mapDtoToItem } from '../../services/utils/Mapper';
 
 
 export default function AddItemsScreen() {
@@ -26,7 +26,7 @@ export default function AddItemsScreen() {
         const handler = setTimeout(async () => {
             try {
                 const result = await getQueryResults(query);
-                setItems(parseItemDto(result));
+                setItems(mapDtoToItem(result));
             } catch (err) {
                 setIsError(true);
             } finally {
