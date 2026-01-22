@@ -1,11 +1,12 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { View, Text, StyleSheet } from "react-native";
 import CreateListButton from "../components/buttons/CreateListButton";
 import ListNameForm from "../components/groceryLists/ListNameForm";
 import { useNavigation } from "@react-navigation/native";
+import { GroceryListNav } from "../../navigation/stack/GroceryListNavigator";
 
 export default function NewListScreen() {
-  const navigator = useNavigation();
+  const navigator = useNavigation<GroceryListNav<'NewListScreen'>>();
   const [name, setName] = useState("");
 
   return (
@@ -18,7 +19,7 @@ export default function NewListScreen() {
         />
         <CreateListButton 
           isDisabled={name.length <= 0}
-          onClick={() => navigator.navigate("AddItemsScreen")} 
+          onClick={() => navigator.navigate('AddItemsToListScreen')} 
         />
       </View>
 

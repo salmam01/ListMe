@@ -7,9 +7,10 @@ import { GroceryList } from '../../models/domain/GroceryList';
 import { getAllGroceryLists } from '../../database/repositories/GroceryListRepository';
 import { mapEntitiesToGroceryLists } from '../../services/utils/Mapper';
 import { GroceryListContext } from '../../contexts/GroceryListContext';
+import { GroceryListNav } from '../../navigation/stack/GroceryListNavigator';
 
 export default function MainListsScreen() {
-  const navigator = useNavigation();
+  const navigator = useNavigation<GroceryListNav<'MainListsScreen'>>();
   const [isLoading, setIsLoading] = useState(false);
   const [groceryLists, setGroceryLists] = useState<GroceryList[]>([]);
   const [selectedList, setSelectedList] = useState<GroceryList>();
@@ -44,10 +45,10 @@ export default function MainListsScreen() {
           groceryLists={groceryLists}
           onListClicked={(list) => {
             setSelectedList(list);
-            navigator.navigate("ListDetailScreen")
+            navigator.navigate('ListDetailScreen')
           }} 
         />
-        <AddButton onClick={() => navigator.navigate("NewListScreen")} />
+        <AddButton onClick={() => navigator.navigate('NewListScreen')} />
       </View>
     </GroceryListContext.Provider>
   );

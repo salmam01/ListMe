@@ -1,5 +1,5 @@
 import { NavigationContainer } from '@react-navigation/native';
-import Tabs from './src/navigation/tab/Tabs';
+import TabNavigator from './src/navigation/tab/TabNavigator';
 import { useEffect, useState } from 'react';
 import { initDb } from './src/database/Database';
 
@@ -23,7 +23,7 @@ export default function App() {
 
   return (
       <NavigationContainer>
-        <Tabs/>
+        <TabNavigator/>
       </NavigationContainer>
   );
 }
