@@ -5,10 +5,10 @@ import { GroceryList } from '../../../models/domain/GroceryList';
 type Props = {
   isLoading: boolean;
   groceryLists: GroceryList[];
-  onGroceryListClick: (groceryList: GroceryList) => void;
+  onListClicked: (groceryList: GroceryList) => void;
 }
 
-export default function ListsOverview({ isLoading, groceryLists, onGroceryListClick }: Props) {
+export default function ListsOverview({ isLoading, groceryLists, onListClicked }: Props) {
   if (isLoading) {
     return (
         <View style={styles.loadingContainer}>
@@ -31,7 +31,7 @@ export default function ListsOverview({ isLoading, groceryLists, onGroceryListCl
       renderItem={({item: groceryList}) => 
         <Text 
           style={styles.item}
-          onPress={() => onGroceryListClick(groceryList)}>
+          onPress={() => onListClicked(groceryList)}>
             {groceryList.name}
         </Text>}
     />
@@ -53,7 +53,7 @@ const styles = StyleSheet.create({
     fontSize: 20,
     fontStyle: 'italic',
     padding: 20,
-    color: '#bab6b6',
+    color: '#cfcccc',
     textAlign: 'center'
   },
   item: {

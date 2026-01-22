@@ -36,7 +36,7 @@ export default function HomeScreen() {
         <ListsOverview
           isLoading={isLoading}
           groceryLists={groceryLists}
-          onGroceryListClick={setSelectedList} 
+          onListClicked={setSelectedList} 
         />
         <AddButton onClick={() => navigator.navigate("NewListScreen")} />
       </View>
