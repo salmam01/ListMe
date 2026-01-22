@@ -5,7 +5,7 @@ import { Item } from '../../models/domain/Item';
 import { getAllItems } from '../../database/repositories/ItemRepository';
 import { mapEntitiesToItems } from '../../services/utils/Mapper';
 
-export default function ItemsScreen() {
+export default function MainItemsScreen() {
     const [items, setItems] = useState<Item[]>([]);
     const [isLoading, setIsLoading] = useState(false);
     const [selectedItem, setSelectedItem] = useState<Item>();

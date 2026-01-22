@@ -1,24 +1,30 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { View, Text, StyleSheet } from "react-native";
 import CreateListButton from "../components/buttons/CreateListButton";
-import ListNameForm from "../components/groceries/ListNameForm";
+import ListNameForm from "../components/groceryLists/ListNameForm";
 import { useNavigation } from "@react-navigation/native";
+import { GroceryListNav } from "../../navigation/stack/GroceryListNavigator";
+import { useGroceryListContext } from "../../contexts/GroceryListContext";
 
 export default function NewListScreen() {
-  const navigator = useNavigation();
-  const [name, setName] = useState("");
+  const navigator = useNavigation<GroceryListNav<'NewListScreen'>>();
+
+  const {
+    newListName,
+    setNewListName
+  } = useGroceryListContext();
 
   return (
 
       <View style={styles.container}>
         <Text style={styles.title}>Create new Grocery List</Text>
         <ListNameForm 
-          name={name} 
-          onChangeName={setName}  
+          name={newListName} 
+          onChangeName={setNewListName}  
         />
         <CreateListButton 
-          isDisabled={name.length <= 0}
-          onClick={() => navigator.navigate("AddItemsScreen")} 
+          isDisabled={newListName.length <= 0}
+          onClick={() => navigator.navigate('AddItemsToListScreen')} 
         />
       </View>
 

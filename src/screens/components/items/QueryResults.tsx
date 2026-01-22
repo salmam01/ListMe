@@ -63,14 +63,14 @@ const styles = StyleSheet.create({
         padding: 10
     },
     card: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#fff',
-    margin: 8,
-    borderRadius: 8,
-    borderWidth: 1,
-    borderColor: '#ddd',
-    elevation: 4,
+        flexDirection: 'row',
+        alignItems: 'center',
+        backgroundColor: '#fff',
+        margin: 8,
+        borderRadius: 8,
+        borderWidth: 1,
+        borderColor: '#ddd',
+        elevation: 4,
     },
     item: {
         padding: 5,

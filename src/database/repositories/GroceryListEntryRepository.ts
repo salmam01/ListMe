@@ -1,7 +1,6 @@
 import { getDb } from '../Database';
 import { GroceryListEntryEntity } from '../entities/GroceryListEntryEntity';
 
-
 // Add item to grocery list, if not already present
 export async function addItemToList(
   groceryListId: number,
