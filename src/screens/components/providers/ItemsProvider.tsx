@@ -52,6 +52,7 @@ export function ItemProvider({ children }: { children: React.ReactNode }) {
         setIsLoading,
         deleteItemById,
         updateItemName,
+
       }}
     >
       {children}

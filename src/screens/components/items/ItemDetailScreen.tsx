@@ -5,8 +5,9 @@ import {
   StyleSheet,
   Image,
   Alert,
-  TextInput,
   Pressable,
+  Modal,
+  TextInput,
 } from "react-native";
 import { useItemContext } from "../../../contexts/ItemContext";
 import { useNavigation } from "@react-navigation/native";
@@ -16,6 +17,7 @@ export default function ItemDetailScreen() {
   const { selectedItem, deleteItemById, updateItemName } = useItemContext();
 
   const [editName, setEditName] = useState(selectedItem?.name ?? "");
+  const [modalVisible, setModalVisible] = useState(false);
 
   if (!selectedItem) {
     return (
@@ -26,10 +28,10 @@ export default function ItemDetailScreen() {
   }
 
   const confirmDelete = () => {
-    Alert.alert("Item löschen", "Möchtest du dieses Item wirklich löschen?", [
-      { text: "Abbrechen", style: "cancel" },
+    Alert.alert("Delete Item", "Are you sure you want to delete this item?", [
+      { text: "Cancel", style: "cancel" },
       {
-        text: "Löschen",
+        text: "Delete",
         style: "destructive",
         onPress: async () => {
           await deleteItemById(selectedItem.id);
@@ -39,44 +41,77 @@ export default function ItemDetailScreen() {
     ]);
   };
 
-const saveName = async () => {
-  const newName = editName.trim();
+  const saveName = async () => {
+    const newName = editName.trim();
 
-  if (!newName) return;
-  if (newName === selectedItem.name) return;
+    if (!newName || newName === selectedItem.name) {
+      setModalVisible(false);
+      setEditName(selectedItem.name);
+      return;
+    }
 
-  await updateItemName(selectedItem.id, newName);
-};
+    await updateItemName(selectedItem.id, newName);
+    setModalVisible(false);
+  };
 
   return (
     <View style={styles.container}>
-      <Text style={styles.name}>{editName}</Text>
+      <Text style={styles.text}>{editName}</Text>
 
-
-      {selectedItem.image && (
-        <Image
-          source={{ uri: selectedItem.image }}
-          style={styles.image}
-          resizeMode="cover"
-        />
-      )}
-
-      <TextInput
-        value={editName}
-        onChangeText={setEditName}
-        onBlur={saveName}
-        style={styles.input}
+      <Image
+        source={
+          selectedItem.image
+            ? { uri: selectedItem.image }
+            : require("../../../assets/app-icon.png")
+        }
+        style={styles.image}
+        resizeMode="cover"
       />
 
       {selectedItem.selfCreated !== undefined && (
         <Text style={styles.meta}>
-          Quelle: {selectedItem.selfCreated ? "Own Item" : "API"}
+          Source: {selectedItem.selfCreated ? "Self Created Item" : "API"}
         </Text>
       )}
 
-      <Pressable style={styles.deleteButton} onPress={confirmDelete}>
-        <Text style={styles.deleteText}>Item löschen</Text>
+      <Pressable
+        style={styles.Button}
+        onPress={() => {
+          setEditName(selectedItem.name);
+          setModalVisible(true);
+        }}
+      >
+        <Text>Change Name</Text>
       </Pressable>
+
+      <Pressable style={styles.Button} onPress={confirmDelete}>
+        <Text>Delete Item</Text>
+      </Pressable>
+
+            <Modal visible={modalVisible} transparent animationType="fade">
+        <View style={styles.modalOverlay}>
+          <View style={styles.modalBox}>
+            <Text style={styles.modalTitle}>Neuen Namen setzen</Text>
+
+            <TextInput
+              value={editName}
+              onChangeText={setEditName}
+              autoFocus
+              style={styles.modalInput}
+            />
+
+            <View style={styles.modalActions}>
+              <Pressable onPress={() => setModalVisible(false)}>
+                <Text>Abbrechen</Text>
+              </Pressable>
+
+              <Pressable onPress={saveName}>
+                <Text style={styles.saveText}>Speichern</Text>
+              </Pressable>
+            </View>
+          </View>
+        </View>
+      </Modal>
     </View>
   );
 }
@@ -93,7 +128,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     marginBottom: 20,
   },
-  name: {
+  text: {
     fontSize: 30,
     fontWeight: "600",
     margin: 5,
@@ -111,26 +146,50 @@ const styles = StyleSheet.create({
   },
   errorText: {
     fontSize: 16,
-    color: "#999",
+    color: "#f00",
   },
-  input: {
-    fontSize: 22,
+  Button: {
+    marginTop: 20,
+    backgroundColor: "#FE9F4D",
+    borderWidth: 2,
+    borderRadius: 15,
+    borderColor: "#f8d4afa6",
+    justifyContent: "center",
+    alignItems: "center",
+    padding: 10,
+    paddingHorizontal: 25,
+    width: "60%",
+  },
+    modalOverlay: {
+    flex: 1,
+    backgroundColor: "rgba(0,0,0,0.4)",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  modalBox: {
+    width: "85%",
+    backgroundColor: "white",
+    borderRadius: 16,
+    padding: 20,
+  },
+  modalTitle: {
+    fontSize: 18,
     fontWeight: "600",
-    borderBottomWidth: 1,
-    borderColor: "#ccc",
     marginBottom: 10,
     textAlign: "center",
-    width: "100%",
   },
-  deleteButton: {
-    marginTop: 30,
-    paddingVertical: 12,
-    paddingHorizontal: 20,
-    backgroundColor: "#ff4d4d",
-    borderRadius: 8,
+  modalInput: {
+    borderBottomWidth: 1,
+    borderColor: "#ccc",
+    fontSize: 18,
+    marginBottom: 20,
   },
-  deleteText: {
-    color: "white",
+  modalActions: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+  },
+  saveText: {
+    color: "#FE9F4D",
     fontWeight: "600",
   },
 });

@@ -2,6 +2,7 @@ import * as ImagePicker from 'expo-image-picker';
 import * as FileSystem from 'expo-file-system';
 
 export class ImageService {
+  
   // Directory for storing item images
   private static readonly IMAGE_DIR = `${FileSystem.documentDirectory}items/`;
 
@@ -13,7 +14,7 @@ export class ImageService {
     }
   }
 
-  // Kamera-Berechtigung anfordern
+  // Camera permission request
   static async requestCameraPermission(): Promise<boolean> {
     const { status } = await ImagePicker.requestCameraPermissionsAsync();
     return status === 'granted';
@@ -91,7 +92,7 @@ export class ImageService {
     }
   }
 
-  // Überprüfen ob Bild existiert
+  // check if image exists
   static async imageExists(imagePath: string): Promise<boolean> {
     try {
       const fileInfo = await FileSystem.getInfoAsync(imagePath);

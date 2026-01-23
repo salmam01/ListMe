@@ -5,10 +5,10 @@ export async function getAllItems(): Promise<ItemEntity[]> {
   const db = await getDb();
 
   const rows = await db.getAllAsync<any>(
-    'SELECT * FROM items ORDER BY name ASC;'
+    'SELECT * FROM items ORDER BY LOWER(name) ASC;'
   );
 
-  // TODO: write a mapping method in parser?
+  // TODO: write a mapping method in parser? --> Done for Items
   return rows.map(row => ({
     id: row.id,
     apiId: row.apiId ?? null,

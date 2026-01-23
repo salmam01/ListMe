@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState } from "react";
 import {
   View,
   Text,
@@ -9,12 +9,12 @@ import {
   Alert,
   ActivityIndicator,
   ScrollView,
-} from 'react-native';
-import { ImageService } from '../../services/images/ImageService';
-import { createCustomItem } from '../../database/repositories/ItemRepository';
+} from "react-native";
+import { ImageService } from "../../services/images/ImageService";
+import { createCustomItem } from "../../database/repositories/ItemRepository";
 
 export default function CreateItemScreen({ navigation }: any) {
-  const [itemName, setItemName] = useState('');
+  const [itemName, setItemName] = useState("");
   const [imagePath, setImagePath] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
 
@@ -25,7 +25,7 @@ export default function CreateItemScreen({ navigation }: any) {
         setImagePath(path);
       }
     } catch (error) {
-      Alert.alert('Error', 'Camera could not be opened');
+      Alert.alert("Error", "Camera could not be opened");
       console.error(error);
     }
   };
@@ -37,7 +37,7 @@ export default function CreateItemScreen({ navigation }: any) {
         setImagePath(path);
       }
     } catch (error) {
-      Alert.alert('Error', 'Gallery could not be opened');
+      Alert.alert("Error", "Gallery could not be opened");
       console.error(error);
     }
   };
@@ -48,25 +48,22 @@ export default function CreateItemScreen({ navigation }: any) {
 
   const handleCreateItem = async () => {
     if (!itemName.trim()) {
-      Alert.alert('Error', 'Please enter a name for the item');
+      Alert.alert("Error", "Please enter a name for the item");
       return;
     }
 
     setIsLoading(true);
     try {
-      const newItem = await createCustomItem(
-        itemName.trim(),
-        imagePath || ''
-      );
+      const newItem = await createCustomItem(itemName.trim(), imagePath || "");
 
-      Alert.alert('Success', 'Item was created', [
+      Alert.alert("Success", "Item was created", [
         {
-          text: 'OK',
+          text: "OK",
           onPress: () => navigation.goBack(),
         },
       ]);
     } catch (error) {
-      Alert.alert('Error', 'Item could not be created');
+      Alert.alert("Error", "Item could not be created");
       console.error(error);
     } finally {
       setIsLoading(false);
@@ -74,34 +71,30 @@ export default function CreateItemScreen({ navigation }: any) {
   };
 
   const showImageOptions = () => {
-    Alert.alert(
-      'Add Photo',
-      'Where do you want to take the photo from?',
-      [
-        {
-          text: 'Camera',
-          onPress: handleTakePhoto,
-        },
-        {
-          text: 'Gallery',
-          onPress: handlePickFromGallery,
-        },
-        {
-          text: 'Cancel',
-          style: 'cancel',
-        },
-      ]
-    );
+    Alert.alert("Add Photo", "Where do you want to take the photo from?", [
+      {
+        text: "Camera",
+        onPress: handleTakePhoto,
+      },
+      {
+        text: "Gallery",
+        onPress: handlePickFromGallery,
+      },
+      {
+        text: "Cancel",
+        style: "cancel",
+      },
+    ]);
   };
 
   return (
     <ScrollView style={styles.container}>
       <View style={styles.content}>
-        <Text style={styles.title}>Neues Item erstellen</Text>
+        <Text style={styles.headtext}>Create new Item</Text>
 
         {/* Name Input */}
         <View style={styles.inputContainer}>
-          <Text style={styles.label}>Name *</Text>
+          <Text style={styles.label}>Name (required)</Text>
           <TextInput
             style={styles.input}
             placeholder="Enter Item Name"
@@ -112,9 +105,9 @@ export default function CreateItemScreen({ navigation }: any) {
         </View>
 
         {/* Image Section */}
-        <View style={styles.photoContainer}>
-          <Text style={styles.label}>Foto (optional)</Text>
-          
+        <View>
+          <Text style={styles.label}>Picture (optional)</Text>
+
           {imagePath ? (
             <View style={styles.imagePreviewContainer}>
               <Image
@@ -134,7 +127,7 @@ export default function CreateItemScreen({ navigation }: any) {
                 onPress={showImageOptions}
                 disabled={isLoading}
               >
-                <Text style={styles.changePhotoText}>Foto ändern</Text>
+                <Text style={styles.changePhotoText}>Change Picture</Text>
               </TouchableOpacity>
             </View>
           ) : (
@@ -144,7 +137,7 @@ export default function CreateItemScreen({ navigation }: any) {
               disabled={isLoading}
             >
               <Text style={styles.addPhotoIcon}>📷</Text>
-              <Text style={styles.addPhotoText}>Foto hinzufügen</Text>
+              <Text style={styles.addPhotoText}>Add Picture</Text>
             </TouchableOpacity>
           )}
         </View>
@@ -152,17 +145,17 @@ export default function CreateItemScreen({ navigation }: any) {
         {/* action button */}
         <View style={styles.buttonContainer}>
           <TouchableOpacity
-            style={[styles.button, styles.cancelButton]}
+            style={[styles.Button]}
             onPress={() => navigation.goBack()}
             disabled={isLoading}
           >
-            <Text style={styles.cancelButtonText}>Abbrechen</Text>
+            <Text>Cancel</Text>
           </TouchableOpacity>
 
           <TouchableOpacity
             style={[
-              styles.button,
-              styles.createButton,
+              styles.Button,
+              ,
               (!itemName.trim() || isLoading) && styles.buttonDisabled,
             ]}
             onPress={handleCreateItem}
@@ -171,7 +164,7 @@ export default function CreateItemScreen({ navigation }: any) {
             {isLoading ? (
               <ActivityIndicator color="#fff" />
             ) : (
-              <Text style={styles.createButtonText}>Erstellen</Text>
+              <Text>Create</Text>
             )}
           </TouchableOpacity>
         </View>
@@ -183,122 +176,107 @@ export default function CreateItemScreen({ navigation }: any) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+  },
+  Button: {
+    flex: 1,
+    marginTop: 20,
+    backgroundColor: "#FE9F4D",
+    borderWidth: 2,
+    borderRadius: 15,
+    borderColor: "#f8d4afa6",
+    justifyContent: "center",
+    alignItems: "center",
+paddingVertical: 12,       
   },
   content: {
     padding: 20,
   },
-  title: {
-    fontSize: 24,
-    fontWeight: 'bold',
+  headtext: {
+    fontSize: 30,
+    fontWeight: "600",
+    margin: 5,
+    color: "#FE9F4D",
+    textAlign: "center",
     marginBottom: 30,
-    color: '#333',
   },
+
   inputContainer: {
     marginBottom: 25,
   },
   label: {
     fontSize: 16,
-    fontWeight: '600',
+    fontWeight: "600",
     marginBottom: 8,
-    color: '#333',
+    color: "#FE9F4D",
   },
   input: {
-    backgroundColor: '#fff',
+    backgroundColor: "#ffffff",
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: "#ddd",
     borderRadius: 8,
     padding: 12,
     fontSize: 16,
   },
-  photoContainer: {
-    marginBottom: 30,
-  },
   addPhotoButton: {
-    backgroundColor: '#fff',
+    backgroundColor: "#ffffff",
     borderWidth: 2,
-    borderColor: '#007AFF',
-    borderStyle: 'dashed',
+    borderColor: "#FE9F4D",
+    borderStyle: "dashed",
     borderRadius: 8,
     padding: 30,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
   },
   addPhotoIcon: {
-    fontSize: 40,
+    fontSize: 50,
     marginBottom: 8,
   },
   addPhotoText: {
-    color: '#007AFF',
+    color: "#FE9F4D",
     fontSize: 16,
-    fontWeight: '600',
+    fontWeight: "600",
   },
   imagePreviewContainer: {
-    alignItems: 'center',
+    alignItems: "center",
   },
   imagePreview: {
-    width: '100%',
+    width: "100%",
     height: 250,
     borderRadius: 8,
-    backgroundColor: '#f0f0f0',
+    backgroundColor: "#ffffff",
   },
   removeButton: {
-    position: 'absolute',
+    position: "absolute",
     top: 10,
     right: 10,
-    backgroundColor: 'rgba(0, 0, 0, 0.6)',
+    backgroundColor: "rgba(0, 0, 0, 0.6)",
     width: 30,
     height: 30,
     borderRadius: 15,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
   },
   removeButtonText: {
-    color: '#fff',
+    color: "#ffffff",
     fontSize: 18,
-    fontWeight: 'bold',
+    fontWeight: "bold",
   },
   changePhotoButton: {
     marginTop: 12,
     padding: 10,
   },
   changePhotoText: {
-    color: '#007AFF',
+    color: "#FE9F4D",
     fontSize: 14,
-    fontWeight: '600',
+    fontWeight: "600",
   },
   buttonContainer: {
-    flexDirection: 'row',
+    flexDirection: "row",
     gap: 12,
-    marginTop: 20,
-  },
-  button: {
-    flex: 1,
-    padding: 16,
-    borderRadius: 8,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  cancelButton: {
-    backgroundColor: '#fff',
-    borderWidth: 1,
-    borderColor: '#ddd',
-  },
-  cancelButtonText: {
-    color: '#333',
-    fontSize: 16,
-    fontWeight: '600',
-  },
-  createButton: {
-    backgroundColor: '#007AFF',
-  },
-  createButtonText: {
-    color: '#fff',
-    fontSize: 16,
-    fontWeight: '600',
   },
   buttonDisabled: {
-    backgroundColor: '#ccc',
-    opacity: 0.6,
+    backgroundColor: "#ffffff",
+    opacity: 0.7,
   },
+
 });
