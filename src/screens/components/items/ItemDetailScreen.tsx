@@ -56,7 +56,7 @@ export default function ItemDetailScreen() {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.text}>{editName}</Text>
+      <Text style={styles.text}>{selectedItem.name}</Text>
 
       <Image
         source={
@@ -88,7 +88,7 @@ export default function ItemDetailScreen() {
         <Text>Delete Item</Text>
       </Pressable>
 
-            <Modal visible={modalVisible} transparent animationType="fade">
+      <Modal visible={modalVisible} transparent animationType="fade">
         <View style={styles.modalOverlay}>
           <View style={styles.modalBox}>
             <Text style={styles.modalTitle}>Neuen Namen setzen</Text>
@@ -160,7 +160,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 25,
     width: "60%",
   },
-    modalOverlay: {
+  modalOverlay: {
     flex: 1,
     backgroundColor: "rgba(0,0,0,0.4)",
     justifyContent: "center",

@@ -1,41 +1,30 @@
-import * as SQLite from 'expo-sqlite';
+import * as SQLite from "expo-sqlite";
 
-let db: SQLite.SQLiteDatabase | null = null;
 let dbPromise: Promise<SQLite.SQLiteDatabase> | null = null;
 
-export async function getDb(): Promise<SQLite.SQLiteDatabase> {
-  if (db) {
-    return db;
-  }
-
+export function getDb(): Promise<SQLite.SQLiteDatabase> {
   if (!dbPromise) {
     dbPromise = (async () => {
-      const database = await SQLite.openDatabaseAsync("listMe.db");
-      await database.execAsync("PRAGMA foreign_keys = ON;");
-      db = database;
-      return database;
+      const db = await SQLite.openDatabaseAsync("listMe.db");
+      await db.execAsync("PRAGMA foreign_keys = ON;");
+      return db;
     })();
   }
 
   return dbPromise;
 }
 
-export const initDb = async (): Promise<void> => {
+export async function initDb(): Promise<void> {
   const db = await getDb();
-  try {
 
-    await createGroceryListsTable(db);
-    await createItemsTable(db);
-    await createGroceryListItemsTable(db);
-    await createGroceryListsIndexTable(db);
-    await createGroceryListItemsIndexTable(db);
+  await createGroceryListsTable(db);
+  await createItemsTable(db);
+  await createGroceryListItemsTable(db);
+  await createGroceryListsIndexTable(db);
+  await createGroceryListItemsIndexTable(db);
 
-  } catch (error) {
-    console.error('Error creating tables.', error);
-  }
-
-  console.log('Database initialized successfully.');
-};
+  console.log("Database initialized successfully.");
+}
 
 export async function createGroceryListsTable(db: SQLite.SQLiteDatabase): Promise<void> {
   await db.execAsync(
