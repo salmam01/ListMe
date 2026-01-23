@@ -1,20 +1,20 @@
 import { getDb } from '../Database';
 import { ItemEntity } from '../entities/ItemEntity';
 
-export async function getAllItems(): Promise<ItemEntity[] | null> {
+export async function getAllItems(): Promise<ItemEntity[]> {
   const db = await getDb();
 
   const rows = await db.getAllAsync<any>(
-    'SELECT * FROM items ORDER BY name DESC;'
+    'SELECT * FROM items ORDER BY LOWER(name) ASC;'
   );
 
-  // TODO: write a mapping method in parser?
+  // TODO: write a mapping method in parser? --> Done for Items
   return rows.map(row => ({
     id: row.id,
-    apiId: row.apiId,
+    apiId: row.apiId ?? null,
     name: row.name,
-    imageUrl: row.imageUrl ?? undefined,
-    imagePath: row.imagePath ?? undefined,
+    imageUrl: row.imageUrl ?? null,
+    imagePath: row.imagePath ?? null,
     selfCreated: row.selfCreated
   }));
 }
@@ -36,8 +36,8 @@ export async function getItemById(id: number): Promise<ItemEntity | null> {
     id: result.id,
     apiId: result.apiId,
     name: result.name,
-    imageUrl: result.imageUrl ?? undefined,
-    imagePath: result.imagePath ?? undefined,
+    imageUrl: result.imageUrl ?? null,
+    imagePath: result.imagePath ?? null,
     selfCreated: result.selfCreated
   };
 };
@@ -59,8 +59,8 @@ export async function getItemByApiId(apiId: string): Promise<ItemEntity | null> 
     id: result.id,
     apiId: result.apiId,
     name: result.name,
-    imageUrl: result.imageUrl ?? undefined,
-    imagePath: result.imagePath ?? undefined,
+    imageUrl: result.imageUrl ?? null,
+    imagePath: result.imagePath ?? null,
     selfCreated: result.selfCreated
   };
 };
@@ -114,8 +114,8 @@ export async function upsertItemFromApi(apiItem: {
     id: result.lastInsertRowId,
     apiId: apiItem.apiId,
     name: apiItem.name,
-    imageUrl: apiItem.imageUrl ?? undefined,
-    imagePath: undefined, // TODO: define
+    imageUrl: apiItem.imageUrl ?? null,
+    imagePath: null, // TODO: define
     selfCreated: 0
   };
 };
@@ -144,8 +144,8 @@ export async function createCustomItem(
     id: result.lastInsertRowId,
     apiId: null,
     name: name,
-    imageUrl: imagePath ?? undefined,
-    imagePath: imagePath ?? undefined,
+    imageUrl: null,
+    imagePath: imagePath,
     selfCreated: 1
   };
 };
@@ -174,5 +174,22 @@ export async function deleteItem(id: number): Promise<void> {
   await db.runAsync(
     'DELETE FROM items WHERE id = ?;',
     [id]
+  );
+}
+
+// update item name by ID
+export async function updateItemName(
+  id: number,
+  name: string
+): Promise<void> {
+  const db = await getDb();
+
+  await db.runAsync(
+    `
+    UPDATE items
+    SET name = ?
+    WHERE id = ?;
+    `,
+    [name, id]
   );
 }
