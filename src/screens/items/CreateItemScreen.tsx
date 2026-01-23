@@ -92,7 +92,7 @@ export default function CreateItemScreen({ navigation }: any) {
       <View style={styles.content}>
         <Text style={styles.headtext}>Create new Item</Text>
 
-        {/* Name Input */}
+        {/* Input Name */}
         <View style={styles.inputContainer}>
           <Text style={styles.label}>Name (required)</Text>
           <TextInput
@@ -104,7 +104,7 @@ export default function CreateItemScreen({ navigation }: any) {
           />
         </View>
 
-        {/* Image Section */}
+        {/* select Image */}
         <View>
           <Text style={styles.label}>Picture (optional)</Text>
 
@@ -142,7 +142,7 @@ export default function CreateItemScreen({ navigation }: any) {
           )}
         </View>
 
-        {/* action button */}
+        {/* Buttons in the end */}
         <View style={styles.buttonContainer}>
           <TouchableOpacity
             style={[styles.Button]}
