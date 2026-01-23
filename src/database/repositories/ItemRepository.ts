@@ -118,8 +118,6 @@ export async function upsertItemFromApi(apiItem: {
     imagePath: undefined, // TODO: define
     selfCreated: 0
   };
-
-
 };
 
 // Create a custom item with local image
@@ -146,7 +144,7 @@ export async function createCustomItem(
     id: result.lastInsertRowId,
     apiId: null,
     name: name,
-    imageUrl: null,
+    imageUrl: imagePath ?? undefined,
     imagePath: imagePath ?? undefined,
     selfCreated: 1
   };
