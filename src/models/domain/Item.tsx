@@ -3,4 +3,5 @@ export type Item = {
     sourceId: string,
     name: string,
     image?: string
+    selfCreated?: boolean; //idee
 };

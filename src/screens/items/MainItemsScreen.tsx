@@ -1,45 +1,43 @@
-import React, { useEffect, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
-import ItemsOverview from '../components/items/ItemsOverview';
-import { Item } from '../../models/domain/Item';
-import { getAllItems } from '../../database/repositories/ItemRepository';
-import { mapEntitiesToItems } from '../../services/utils/Mapper';
+import React, { useEffect } from "react";
+import { StyleSheet, View } from "react-native";
+import ItemsOverview from "../components/items/ItemsOverview";
+import AddButton from "../components/buttons/AddButton";
+import { useNavigation } from "@react-navigation/native";
+import { useItemContext } from "../../contexts/ItemContext";
+import { ItemStackNav } from "../../navigation/stack/ItemStackNavigator";
+import { useFocusEffect } from "@react-navigation/native";
+import { useCallback } from "react";
 
 export default function MainItemsScreen() {
-    const [items, setItems] = useState<Item[]>([]);
-    const [isLoading, setIsLoading] = useState(false);
-    const [selectedItem, setSelectedItem] = useState<Item>();
+  const navigator = useNavigation<ItemStackNav<"MainItemsScreen">>();
+  const { items, isLoading, refreshItems, setSelectedItem } = useItemContext();
 
-    //  Get Items from Database
-    useEffect(() => {
-        setIsLoading(true);
+  useFocusEffect(
+    useCallback(() => {
+      refreshItems();
+    }, []),
+  );
 
-        const fetchItems = async () => {
-            const items = await getAllItems();
-            setItems(mapEntitiesToItems(items));
-
-            setIsLoading(false);
-        };
-
-        fetchItems();
-    }, []);
-
-
-    return (
-        <View style={styles.container}>
-            <ItemsOverview 
-                isLoading={isLoading}
-                onItemClicked={setSelectedItem}
-                items={items}/>
-        </View>
-    );
+  return (
+    <View style={styles.container}>
+      <ItemsOverview
+        isLoading={isLoading}
+        items={items}
+        onItemClicked={(item) => {
+          setSelectedItem(item);
+          navigator.navigate("ItemDetailScreen");
+        }}
+      />
+      <AddButton onClick={() => navigator.navigate("CreateItemScreen")} />
+    </View>
+  );
 }
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1, 
-    alignItems: 'center', 
-    justifyContent: 'center', 
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "center",
     padding: 10,
-  }
+  },
 });

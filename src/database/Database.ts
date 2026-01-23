@@ -1,15 +1,24 @@
 import * as SQLite from 'expo-sqlite';
 
 let db: SQLite.SQLiteDatabase | null = null;
+let dbPromise: Promise<SQLite.SQLiteDatabase> | null = null;
 
-export const getDb = async (): Promise<SQLite.SQLiteDatabase> => {
-  if (!db) {
-    db = await SQLite.openDatabaseAsync('listMe.db');
-    await db.execAsync('PRAGMA foreign_keys = ON;');
+export async function getDb(): Promise<SQLite.SQLiteDatabase> {
+  if (db) {
+    return db;
   }
 
-  return db;
-};
+  if (!dbPromise) {
+    dbPromise = (async () => {
+      const database = await SQLite.openDatabaseAsync("listMe.db");
+      await database.execAsync("PRAGMA foreign_keys = ON;");
+      db = database;
+      return database;
+    })();
+  }
+
+  return dbPromise;
+}
 
 export const initDb = async (): Promise<void> => {
   const db = await getDb();

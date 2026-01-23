@@ -24,8 +24,9 @@ export function mapEntitiesToGroceryLists(entities: GroceryListEntity[]): Grocer
 export function mapEntitiesToItems(entities: ItemEntity[]): Item[] {
     return entities.map(entity => ({
         id: entity.id.toString(),
-        sourceId: entity.apiId.toString(),
+        sourceId: entity.apiId ?? entity.id.toString(),
         name: entity.name,
-        image: entity.imagePath ?? undefined
+        image: entity.imagePath ?? entity.imageUrl ?? undefined,
+        selfCreated: !!entity.selfCreated
     }));
 }
