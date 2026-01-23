@@ -119,3 +119,60 @@ export async function upsertItemFromApi(apiItem: {
     selfCreated: 0
   };
 };
+
+// Create a custom item with local image
+export async function createCustomItem(
+  name: string,
+  imagePath: string
+): Promise<ItemEntity> {
+  const db = await getDb();
+  
+  const result = await db.runAsync(
+    `
+    INSERT INTO items (apiId, name, imagePath, selfCreated)
+    VALUES (?, ?, ?, ?);
+    `,
+    [
+      null,
+      name,
+      imagePath ?? null,
+      1
+    ]
+  );
+  
+  return {
+    id: result.lastInsertRowId,
+    apiId: null,
+    name: name,
+    imageUrl: imagePath ?? undefined,
+    imagePath: imagePath ?? undefined,
+    selfCreated: 1
+  };
+};
+
+// Update item image path
+export async function updateItemImage(
+  id: number,
+  imagePath: string
+): Promise<void> {
+  const db = await getDb();
+  
+  await db.runAsync(
+    `
+    UPDATE items
+    SET imagePath = ?
+    WHERE id = ?;
+    `,
+    [imagePath, id]
+  );
+}
+
+// delete item by ID
+export async function deleteItem(id: number): Promise<void> {
+  const db = await getDb();
+  
+  await db.runAsync(
+    'DELETE FROM items WHERE id = ?;',
+    [id]
+  );
+}
