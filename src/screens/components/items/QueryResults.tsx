@@ -25,13 +25,13 @@ export default function QueryResults({ items, selectedItems, onItemClicked, isLo
             data={items}
             contentContainerStyle={styles.listContainer}
             scrollEnabled={true}
-            keyExtractor={item => item.id}
+            keyExtractor={item => item.id?.toString() ?? Math.random().toString()}
             renderItem={({ item }) => 
                 <Pressable style={styles.card} onPress={() => onItemClicked(item)}>                  
                     <Image 
                         source={
-                            item.image
-                                ? { uri: item.image } : 
+                            item.imageUrl
+                                ? { uri: item.imageUrl } : 
                                 require("../../../assets/Placeholder.png")
                         }
                         style={styles.image}

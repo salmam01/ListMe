@@ -1,14 +1,23 @@
 import * as SQLite from 'expo-sqlite';
 
 let db: SQLite.SQLiteDatabase | null = null;
+let dbPromise: Promise<SQLite.SQLiteDatabase> | null = null;
 
-export const getDb = async (): Promise<SQLite.SQLiteDatabase> => {
-  if (!db) {
-    db = await SQLite.openDatabaseAsync('listMe.db');
-    await db.execAsync('PRAGMA foreign_keys = ON;');
+export async function getDb(): Promise<SQLite.SQLiteDatabase> {
+  if (db) {
+    return db;
   }
 
-  return db;
+  if (!dbPromise) {
+    dbPromise = (async () => {
+      const database = await SQLite.openDatabaseAsync("listMe.db");
+      await database.execAsync("PRAGMA foreign_keys = ON;");
+      db = database;
+      return database;
+    })();
+  }
+
+  return await dbPromise;
 };
 
 export const initDb = async (): Promise<void> => {
@@ -41,7 +50,7 @@ export async function createItemsTable(db: SQLite.SQLiteDatabase): Promise<void>
   await db.execAsync(
     `CREATE TABLE IF NOT EXISTS items (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
-      apiId TEXT UNIQUE,
+      sourceId TEXT UNIQUE,
       name TEXT NOT NULL,
       imageUrl TEXT,
       imagePath TEXT,

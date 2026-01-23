@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import ItemsOverview from '../components/items/ItemsOverview';
 import { Item } from '../../models/domain/Item';
 import { getAllItems } from '../../database/repositories/ItemRepository';
-import { mapEntitiesToItems } from '../../services/utils/Mapper';
+import { mapEntitiesToItems } from '../../services/utils/EntityMapper';
 
 export default function MainItemsScreen() {
     const [items, setItems] = useState<Item[]>([]);

@@ -5,13 +5,13 @@ import ItemSearchbar from '../components/items/ItemSearchbar';
 import QueryResults from '../components/items/QueryResults';
 import { getQueryResults } from '../../services/api/ApiService';
 import { Item } from '../../models/domain/Item';
-import { mapDtoToItem } from '../../services/utils/Mapper';
 import { useNavigation } from '@react-navigation/native';
 import { GroceryListNav } from '../../navigation/stack/GroceryListNavigator';
 import { useGroceryListContext } from '../../contexts/GroceryListContext';
 import { createGroceryList } from '../../database/repositories/GroceryListRepository';
 import { addItemToList } from '../../database/repositories/GroceryListEntryRepository';
-import { upsertItemFromApi } from '../../database/repositories/ItemRepository';
+import { upsertItem } from '../../database/repositories/ItemRepository';
+import { mapDtoToItem } from '../../services/utils/DtoMapper';
 import SelectedListItems from '../components/groceryLists/SelectedListItems';
 
 
@@ -73,23 +73,20 @@ export default function AddItemsToListScreen() {
 
             //  Create new Items and retrieve DB entities
             const dbItemList = await Promise.all(
-                selectedItems.map(item => {
-                    return upsertItemFromApi({
-                        apiId: item.sourceId,
+                selectedItems.map(item =>
+                    upsertItem({
+                        sourceId: item.sourceId,
                         name: item.name,
-                        imageUrl: item.image
+                        imageUrl: item.imageUrl,
+                        imagePath: item.imagePath,
+                        selfCreated: item.selfCreated
                     })
-                })
+                )
             );
 
             //  Create a new GroceryListEntry
             await Promise.all(
-                dbItemList.map(item =>
-                    addItemToList(
-                        newList.id,
-                        item.id
-                    )
-                )
+                dbItemList.map(item => addItemToList(newList.id, item.id))
             );
 
             //  Refresh UI & return to main screen
@@ -103,23 +100,25 @@ export default function AddItemsToListScreen() {
     }
 
     return (
-   
         <View style={{ flex: 1 }}>
             <ItemSearchbar 
                 query={query}
-                onQueryChange={setQuery}>
-            </ItemSearchbar>
-            <QueryResults
-                items={items}
-                selectedItems={selectedItems}
-                onItemClicked={toggleItemSelection}
-                isLoading={isLoading}>
-            </QueryResults>
+                onQueryChange={setQuery}
+            />
+            {query.length === 0 ? (
+                <SelectedListItems selectedItems={selectedItems} />
+            ) : (
+                <QueryResults
+                    items={items}
+                    selectedItems={selectedItems}
+                    onItemClicked={toggleItemSelection}
+                    isLoading={isLoading}
+                />
+            )}
             <CreateListButton 
                 isDisabled={isLoading || isError || selectedItems.length === 0}
-                onClick={createNewGroceryList}>
-            </CreateListButton>
+                onClick={createNewGroceryList}
+            />
         </View>
-
     );
 }

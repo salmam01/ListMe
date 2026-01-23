@@ -77,14 +77,16 @@ export async function getItemsForList(
   const rows = await db.getAllAsync<any>(
     `
     SELECT
-      gli.id                AS connectionId,
-      gli.groceryListId     AS groceryListId,
-      gli.purchased         AS purchased,
-      gli.quantity          AS quantity,
-      i.id                  AS itemId,
-      i.apiId               AS apiId,
-      i.name                AS name,
-      i.imageUrl            AS imageUrl
+      gli.id            AS connectionId,
+      gli.groceryListId AS groceryListId,
+      gli.purchased     AS purchased,
+      gli.quantity      AS quantity,
+      i.id              AS itemId,
+      i.sourceId        AS sourceId,
+      i.name            AS name,
+      i.imageUrl        AS imageUrl,
+      i.imagePath       AS imagePath,
+      i.selfCreated     AS selfCreated
     FROM grocery_list_items gli
     JOIN items i ON i.id = gli.itemId
     WHERE gli.groceryListId = ?
@@ -98,13 +100,13 @@ export async function getItemsForList(
     groceryListId: row.groceryListId,
     purchased: row.purchased === 1,
     quantity: row.quantity,
-    item: [{
+    item: {
       id: row.itemId,
-      apiId: row.apiId,
+      sourceId: row.sourceId,
       name: row.name,
       imageUrl: row.imageUrl ?? undefined,
       imagePath: row.imagePath ?? undefined,
       selfCreated: row.selfCreated
-    }],
+    },
   }));
 };

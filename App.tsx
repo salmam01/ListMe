@@ -2,6 +2,8 @@ import { NavigationContainer } from '@react-navigation/native';
 import TabNavigator from './src/navigation/tab/TabNavigator';
 import { useEffect, useState } from 'react';
 import { initDb } from './src/database/Database';
+import { View } from 'react-native';
+import { ActivityIndicator } from 'react-native';
 
 export default function App() {
   const[isDbReady, setIsDbReady] = useState(false)
@@ -18,7 +20,11 @@ export default function App() {
   }, [])
 
   if (!isDbReady) {
-    // TODO: handle 
+    return (
+      <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
+        <ActivityIndicator size="large" />
+      </View>
+    );
   }
 
   return (

@@ -1,4 +1,4 @@
-import { getAllItems, getItemById, getItemByApiId, upsertItemFromApi } from '../../database/repositories/ItemRepository';
+import { getAllItems, getItemById, getItemBySourceId, upsertItem } from '../../database/repositories/ItemRepository';
 import * as Database from '../../database/Database';
 
 jest.mock('../../database/Database');
@@ -120,7 +120,7 @@ describe('ItemRepository', () => {
             };
             mockDb.getFirstAsync.mockResolvedValueOnce(mockRow);
 
-            const result = await getItemByApiId('api123');
+            const result = await getItemBySourceId('api123');
 
             expect(mockDb.getFirstAsync).toHaveBeenCalledWith(
                 'SELECT * FROM items WHERE apiId = ?;',
@@ -139,7 +139,7 @@ describe('ItemRepository', () => {
         it('should return null if item is not found', async () => {
             mockDb.getFirstAsync.mockResolvedValueOnce(null);
 
-            const result = await getItemByApiId('nonexistent');
+            const result = await getItemBySourceId('nonexistent');
 
             expect(result).toBeNull();
         });
@@ -156,7 +156,7 @@ describe('ItemRepository', () => {
                 imageUrl: 'https://example.com/cheese.jpg'
             };
 
-            const result = await upsertItemFromApi(apiItem);
+            const result = await upsertItem(apiItem);
 
             expect(mockDb.runAsync).toHaveBeenCalledWith(
                 expect.stringContaining('INSERT INTO items'),
@@ -190,7 +190,7 @@ describe('ItemRepository', () => {
                 imageUrl: 'https://example.com/new-milk.jpg'
             };
 
-            const result = await upsertItemFromApi(apiItem);
+            const result = await upsertItem(apiItem);
 
             expect(mockDb.runAsync).toHaveBeenCalledWith(
                 expect.stringContaining('UPDATE items'),
@@ -215,7 +215,7 @@ describe('ItemRepository', () => {
                 name: 'Product without image'
             };
 
-            const result = await upsertItemFromApi(apiItem);
+            const result = await upsertItem(apiItem);
 
             expect(mockDb.runAsync).toHaveBeenCalledWith(
                 expect.stringContaining('INSERT INTO items'),

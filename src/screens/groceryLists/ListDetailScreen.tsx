@@ -1,17 +1,29 @@
 import React, { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { GroceryList } from '../../models/domain/GroceryList';
 import { useGroceryListContext } from '../../contexts/GroceryListContext';
+import { Item } from '../../models/domain/Item';
+import ListDetails from '../components/groceryLists/ListDetails';
+import ListItems from '../components/groceryLists/ListItems';
+import AddButton from '../components/buttons/AddButton';
 
 export default function ListDetailScreen() {
     const {
         selectedList,
-        setSelectedList
+        listItems
     } = useGroceryListContext();
 
     return (
         <View style={styles.container}>
-            
+            <ListDetails 
+                list={selectedList}
+            />
+            <ListItems
+                items={listItems}
+                onItemClick={null} // TODO: toggle purchased
+            />
+            <AddButton
+                onClick={null} // TODO: add items to already existing grocery list
+            />
         </View>
     );
 }

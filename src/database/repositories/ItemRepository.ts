@@ -11,7 +11,7 @@ export async function getAllItems(): Promise<ItemEntity[] | null> {
   // TODO: write a mapping method in parser?
   return rows.map(row => ({
     id: row.id,
-    apiId: row.apiId,
+    sourceId: row.source,
     name: row.name,
     imageUrl: row.imageUrl ?? undefined,
     imagePath: row.imagePath ?? undefined,
@@ -34,7 +34,7 @@ export async function getItemById(id: number): Promise<ItemEntity | null> {
 
   return {
     id: result.id,
-    apiId: result.apiId,
+    sourceId: result.sourceId,
     name: result.name,
     imageUrl: result.imageUrl ?? undefined,
     imagePath: result.imagePath ?? undefined,
@@ -43,12 +43,12 @@ export async function getItemById(id: number): Promise<ItemEntity | null> {
 };
 
 // Get item by API ID
-export async function getItemByApiId(apiId: string): Promise<ItemEntity | null> {
+export async function getItemBySourceId(sourceId: string): Promise<ItemEntity | null> {
   const db = await getDb();
 
   const result = await db.getFirstAsync<any>(
-    'SELECT * FROM items WHERE apiId = ?;',
-    [apiId]
+    'SELECT * FROM items WHERE sourceId = ?;',
+    [sourceId]
   );
 
   if (!result) {
@@ -57,7 +57,7 @@ export async function getItemByApiId(apiId: string): Promise<ItemEntity | null> 
 
   return {
     id: result.id,
-    apiId: result.apiId,
+    sourceId: result.sourceId,
     name: result.name,
     imageUrl: result.imageUrl ?? undefined,
     imagePath: result.imagePath ?? undefined,
@@ -66,57 +66,60 @@ export async function getItemByApiId(apiId: string): Promise<ItemEntity | null> 
 };
 
 // Insert or update item based on API ID or update existing
-export async function upsertItemFromApi(apiItem: {
-  apiId: string;
-  name: string;
-  imageUrl?: string;
+export async function upsertItem(item: {
+  sourceId: string,
+  name: string,
+  imageUrl?: string,
+  imagePath?: string,
+  selfCreated: boolean
 }): Promise<ItemEntity> {
   const db = await getDb();
 
-  const existing = await getItemByApiId(apiItem.apiId);
+  const existing = await getItemBySourceId(item.sourceId);
 
   // Update existing item
   if (existing) {
     await db.runAsync(
       `
       UPDATE items
-      SET name = ?, imageUrl = ?
-      WHERE apiId = ?;
+      SET name = ?, imageUrl = ?, itemPath = ?
+      WHERE sourceId = ?;
       `,
       [
-        apiItem.name,
-        apiItem.imageUrl ?? null,
-        apiItem.apiId,
+        item.name,
+        item.imageUrl ?? null,
+        item.sourceId
       ]
     );
 
     return {
       ...existing,
-      name: apiItem.name,
-      imageUrl: apiItem.imageUrl,
+      name: item.name,
+      imageUrl: item.imageUrl,
     };
   }
 
   // Insert new item
   const result = await db.runAsync(
     `
-    INSERT INTO items (apiId, name, imageUrl)
-    VALUES (?, ?, ?);
+    INSERT INTO items (sourceId, name, imageUrl, imagePath)
+    VALUES (?, ?, ?, ?);
     `,
     [
-      apiItem.apiId,
-      apiItem.name,
-      apiItem.imageUrl ?? null,
+      item.sourceId,
+      item.name,
+      item.imageUrl ?? null,
+      item.imagePath ?? null
     ]
   );
 
   return {
     id: result.lastInsertRowId,
-    apiId: apiItem.apiId,
-    name: apiItem.name,
-    imageUrl: apiItem.imageUrl ?? undefined,
-    imagePath: undefined, // TODO: define
-    selfCreated: 0
+    sourceId: item.sourceId,
+    name: item.name,
+    imageUrl: item.imageUrl ?? undefined,
+    imagePath: item.imagePath ?? undefined,
+    selfCreated: item.selfCreated ? 1 : 0
   };
 };
 
@@ -126,10 +129,10 @@ export async function createCustomItem(
   imagePath: string
 ): Promise<ItemEntity> {
   const db = await getDb();
-  
+
   const result = await db.runAsync(
     `
-    INSERT INTO items (apiId, name, imagePath, selfCreated)
+    INSERT INTO items (sourceId, name, imagePath, selfCreated)
     VALUES (?, ?, ?, ?);
     `,
     [
@@ -139,10 +142,10 @@ export async function createCustomItem(
       1
     ]
   );
-  
+
   return {
     id: result.lastInsertRowId,
-    apiId: null,
+    sourceId: null,
     name: name,
     imageUrl: imagePath ?? undefined,
     imagePath: imagePath ?? undefined,
@@ -156,7 +159,7 @@ export async function updateItemImage(
   imagePath: string
 ): Promise<void> {
   const db = await getDb();
-  
+
   await db.runAsync(
     `
     UPDATE items
@@ -170,7 +173,7 @@ export async function updateItemImage(
 // delete item by ID
 export async function deleteItem(id: number): Promise<void> {
   const db = await getDb();
-  
+
   await db.runAsync(
     'DELETE FROM items WHERE id = ?;',
     [id]

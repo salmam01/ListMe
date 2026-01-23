@@ -1,10 +1,13 @@
-import React, { useEffect } from 'react';
+import React, { useCallback, useEffect } from 'react';
 import ListsOverview from '../components/groceryLists/ListsOverview';
 import { View, StyleSheet } from 'react-native';
 import AddButton from '../components/buttons/AddButton';
-import { useNavigation } from '@react-navigation/native';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { useGroceryListContext } from '../../contexts/GroceryListContext';
 import { GroceryListNav } from '../../navigation/stack/GroceryListNavigator';
+import { GroceryList } from '../../models/domain/GroceryList';
+import { getItemsForList } from '../../database/repositories/GroceryListEntryRepository';
+import { mapEntityEntriesToItems } from '../../services/utils/EntityMapper';
 
 export default function MainListsScreen() {
   const navigator = useNavigation<GroceryListNav<'MainListsScreen'>>();
@@ -12,24 +15,36 @@ export default function MainListsScreen() {
     groceryLists,
     refreshLists,
     setSelectedList,
+    setListItems,
     isLoading
   } = useGroceryListContext();
 
   //  Get Grocery Lists from Database
-  useEffect(() => {
-    refreshLists();
-  }, []);
+  useFocusEffect(
+    useCallback(() => {
+      refreshLists();
+    }, [])
+  );
 
+  const fetchListItems = async (list: GroceryList) => {
+    try {
+      setSelectedList(list);
+      const itemEntities = await getItemsForList(list.id);
+      setListItems(mapEntityEntriesToItems(itemEntities));
+
+      navigator.navigate('ListDetailScreen');
+    } catch (err) {
+      console.error("Failed to fetch items for grocery list.");
+      //  TODO: show error to user
+    }
+  }
 
   return (
     <View style={styles.container}>
       <ListsOverview
         isLoading={isLoading}
         groceryLists={groceryLists}
-        onListClicked={(list) => {
-          setSelectedList(list);
-          navigator.navigate('ListDetailScreen')
-        }} 
+        onListClicked={fetchListItems}
       />
       <AddButton onClick={() => navigator.navigate('NewListScreen')} />
     </View>

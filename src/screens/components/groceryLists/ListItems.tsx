@@ -4,18 +4,26 @@ import { FlatList, StyleSheet, Text, View } from 'react-native';
 import { Item } from '../../../models/domain/Item';
 
 type Props = {
-    groceryList: GroceryList;
+    items: Item[];
     onItemClick: (selectedItem: Item) => void
 }
 
-export default function GroceryList({ groceryList, onItemClick }: Props) {
+export default function ListItems({ items, onItemClick }: Props) {
+    if (items.length == 0) {
+        return (
+            <View style={styles.container}>
+                <Text style={styles.placeholderText}>No Items in list. Click "+" to add one!</Text>
+            </View>
+        );
+    }
+
     return (
         <View style={styles.container}>
             return (
                 <FlatList data={
-                    groceryList.items
+                    items
                 }
-                renderItem={({item}) => 
+                renderItem={({ item }) => 
                     <Text 
                         style={styles.item}
                         onPress={() => onItemClick(item)}>
@@ -45,5 +53,12 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderColor: '#B0B0B0',
     borderRadius: 50
+  },
+  placeholderText: {
+    fontSize: 20,
+    fontStyle: 'italic',
+    padding: 20,
+    color: '#cfcccc',
+    textAlign: 'center'
   },
 });
