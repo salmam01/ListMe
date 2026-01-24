@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect } from 'react';
 import ListsOverview from '../components/groceryLists/ListsOverview';
 import { View, StyleSheet } from 'react-native';
-import AddButton from '../components/buttons/AddButton';
+import ActionButton from '../components/buttons/ActionButton';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { useGroceryListContext } from '../../contexts/GroceryListContext';
 import { GroceryListNav } from '../../navigation/stack/GroceryListNavigator';
@@ -46,7 +46,15 @@ export default function MainListsScreen() {
         groceryLists={groceryLists}
         onListClicked={fetchListItems}
       />
-      <AddButton onClick={() => navigator.navigate('NewListScreen')} />
+      <View style={styles.buttonContainer}>
+        <ActionButton 
+          style={styles.actionButton}
+          textStyle={styles.actionButtonText}
+          action='add'
+          onClick={() => navigator.navigate('NewListScreen')} 
+        />
+      </View>
+
     </View>
   );
 }
@@ -57,5 +65,22 @@ const styles = StyleSheet.create({
     alignItems: 'center', 
     justifyContent: 'center', 
     padding: 10,
+  },
+  buttonContainer: {
+      position: 'absolute',
+      right: 20,
+      bottom: 20,
+  },
+  actionButton: {
+      width: 64,
+      height: 64,
+      borderRadius: 32,
+      backgroundColor: '#FE9F4D',
+      justifyContent: 'center',
+      alignItems: 'center'
+  },
+  actionButtonText: {
+      fontSize: 28,
+      color: '#fff'
   }
 });

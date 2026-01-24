@@ -40,7 +40,7 @@ export async function getItemById(id: number): Promise<ItemEntity | null> {
     imagePath: result.imagePath ?? undefined,
     selfCreated: result.selfCreated
   };
-};
+}
 
 // Get item by API ID
 export async function getItemBySourceId(sourceId: string): Promise<ItemEntity | null> {
@@ -63,7 +63,7 @@ export async function getItemBySourceId(sourceId: string): Promise<ItemEntity | 
     imagePath: result.imagePath ?? undefined,
     selfCreated: result.selfCreated
   };
-};
+}
 
 // Insert or update item based on API ID or update existing
 export async function upsertItem(item: {
@@ -121,7 +121,7 @@ export async function upsertItem(item: {
     imagePath: item.imagePath ?? undefined,
     selfCreated: item.selfCreated ? 1 : 0
   };
-};
+}
 
 // Create a custom item with local image
 export async function createCustomItem(
@@ -151,7 +151,7 @@ export async function createCustomItem(
     imagePath: imagePath ?? undefined,
     selfCreated: 1
   };
-};
+}
 
 // Update item image path
 export async function updateItemImage(

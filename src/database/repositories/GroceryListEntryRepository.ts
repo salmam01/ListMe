@@ -17,7 +17,7 @@ export async function addItemToList(
     `,
     [groceryListId, itemId, quantity]
   );
-};
+}
 
 // Remove item from grocery list
 export async function removeItemFromList(
@@ -29,7 +29,7 @@ export async function removeItemFromList(
     'DELETE FROM grocery_list_items WHERE id = ?;',
     [groceryListItemId]
   );
-};
+}
 
 // Check or uncheck an item in a grocery list
 export async function togglePurchased(
@@ -48,7 +48,7 @@ export async function togglePurchased(
     `,
     [groceryListItemId]
   );
-};
+}
 
 // Set quantity of an item in a grocery list
 export async function updateQuantity(
@@ -65,7 +65,7 @@ export async function updateQuantity(
     `,
     [quantity, groceryListItemId]
   );
-};
+}
 
 
 // Get all items for a grocery list with unchecked first and checked last
@@ -109,4 +109,4 @@ export async function getItemsForList(
       selfCreated: row.selfCreated
     },
   }));
-};
+}

@@ -17,7 +17,7 @@ export async function createGroceryList(
     id: result.lastInsertRowId,
     name
   };
-};
+}
 
 
 // Get all grocery lists
@@ -32,7 +32,7 @@ export async function getAllGroceryLists(): Promise<GroceryListEntity[]> {
     id: row.id,
     name: row.name
   }));
-};
+}
 
 // Delete a grocery list by ID
 export async function deleteGroceryList(
@@ -44,4 +44,4 @@ export async function deleteGroceryList(
     'DELETE FROM grocery_lists WHERE id = ?;',
     [groceryListId]
   );
-};
+}
