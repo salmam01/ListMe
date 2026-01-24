@@ -1,12 +1,10 @@
 import React, { useState } from "react";
-import { ItemContext } from "../../../contexts/ItemContext";
-import { Item } from "../../../models/domain/Item";
-import { getAllItems } from "../../../database/repositories/ItemRepository";
-import { mapEntitiesToItems } from "../../../services/utils/Mapper";
-import {
-  deleteItem as deleteItemRepo,
-  updateItemName as updateItemNameRepo,
-} from "../../../database/repositories/ItemRepository";
+import { Item } from "../../models/domain/Item";
+import { deleteItem, getAllItems, updateItemName } from "../../database/repositories/ItemRepository";
+import { mapEntitiesToItems } from "../../services/utils/EntityMapper";
+import { ItemContext } from "../ItemContext";
+
+// TODO: fix
 
 export function ItemProvider({ children }: { children: React.ReactNode }) {
   const [items, setItems] = useState<Item[]>([]);
@@ -29,14 +27,14 @@ export function ItemProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
-  const deleteItemById = async (id: string) => {
-    await deleteItemRepo(Number(id));
+  const deleteItemById = async (id: number) => {
+    await deleteItem(id);
     setSelectedItem(undefined);
     await refreshItems();
   };
 
-  const updateItemName = async (id: string, name: string) => {
-    await updateItemNameRepo(Number(id), name);
+  const editItemName = async (id: number, name: string) => {
+    await updateItemName(id, name);
     setSelectedItem((prev) => (prev ? { ...prev, name } : prev));
     await refreshItems();
   };
@@ -51,8 +49,7 @@ export function ItemProvider({ children }: { children: React.ReactNode }) {
         isLoading,
         setIsLoading,
         deleteItemById,
-        updateItemName,
-
+        updateItemName: editItemName,
       }}
     >
       {children}

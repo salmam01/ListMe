@@ -6,22 +6,52 @@ import ListItems from '../components/groceryLists/ListItems';
 import ActionButton from '../components/buttons/ActionButton';
 import { useNavigation } from '@react-navigation/native';
 import { GroceryListNav } from '../../navigation/stack/GroceryListNavigator';
-import { deleteGroceryList } from '../../database/repositories/GroceryListRepository';
+import { deleteGroceryList, getGroceryListById, updateGroceryListName } from '../../database/repositories/GroceryListRepository';
 import { removeItemFromList, togglePurchased } from '../../database/repositories/GroceryListEntryRepository';
+import ChangeNameModal from '../components/ChangeNameModal';
+import { mapEntityToGroceryList } from '../../services/utils/EntityMapper';
 
 export default function ListDetailScreen() {
     const navigator = useNavigation<GroceryListNav<'ListDetailScreen'>>();
-    
+
+    const [newName, setNewName] = useState('');
+    const [modalVisible, setModalVisible] = useState(false);
     const {
         selectedList,
+        setSelectedList,
         listItems,
         refreshListItems,
         refreshLists
     } = useGroceryListContext();
 
-    const editListName = async() => {
-
+    const refreshList = async() => {
+        const list = await getGroceryListById(selectedList.id);
+        setSelectedList(mapEntityToGroceryList(list));
     };
+
+    const saveNewName = async() => {
+        const newNameTrim = newName.trim();
+
+        if (!newNameTrim || newNameTrim === selectedList.name) {
+            setModalVisible(false);
+            setNewName(selectedList.name);
+            return;
+        }
+
+        await updateGroceryListName(selectedList.id, newName);
+        setModalVisible(false);
+        refreshList();
+    };
+
+    const openModal = () => {
+        setNewName(selectedList.name);
+        setModalVisible(true);
+    };
+
+    const closeModal = () => {
+        setNewName(selectedList.name);
+        setModalVisible(false);
+    }
 
     const deleteList = async() => {
         Alert.alert("Delete Item", "Are you sure you want to delete this Grocery List?", [
@@ -55,16 +85,26 @@ export default function ListDetailScreen() {
     return (
         <View style={styles.container}>
             <ListDetails 
-                onEdit={editListName}
+                onEdit={openModal}
                 onDelete={deleteList}
                 list={selectedList}
             />
+
+            <ChangeNameModal 
+                newName={newName}
+                setNewName={setNewName}
+                saveNewName={saveNewName}
+                closeModal={closeModal}
+                isModalVisible={modalVisible}
+            />
+
             <ListItems
                 items={listItems}
                 onItemClick={null} // TODO: toggle purchased
                 onPurchasedToggle={toggleItemPurchased}
                 onDelete={deleteItemFromList}
             />
+
             <View style={styles.buttonContainer}>
                 <ActionButton
                     action='add'

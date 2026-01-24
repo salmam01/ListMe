@@ -11,9 +11,8 @@ export type ItemState = {
   isLoading: boolean;
   setIsLoading: (value: boolean) => void;
 
-  deleteItemById: (itemId: string) => Promise<void>;
-  updateItemName: (itemId: string, newName: string) => Promise<void>;
-  
+  deleteItemById: (itemId: number) => Promise<void>;
+  updateItemName: (itemId: number, newName: string) => Promise<void>;
 };
 
 export const ItemContext =

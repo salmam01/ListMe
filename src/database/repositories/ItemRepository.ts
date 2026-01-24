@@ -186,7 +186,7 @@ export async function deleteItem(id: number): Promise<void> {
 // update item name by ID
 export async function updateItemName(
   id: number,
-  name: string
+  newName: string
 ): Promise<void> {
   const db = await getDb();
 
@@ -196,6 +196,6 @@ export async function updateItemName(
     SET name = ?
     WHERE id = ?;
     `,
-    [name, id]
+    [newName, id]
   );
 }

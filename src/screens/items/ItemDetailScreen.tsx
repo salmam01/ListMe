@@ -6,18 +6,22 @@ import {
   Image,
   Alert,
   Pressable,
-  Modal,
-  TextInput,
 } from "react-native";
-import { useItemContext } from "../../../contexts/ItemContext";
+import { useItemContext } from "../../contexts/ItemContext";
 import { useNavigation } from "@react-navigation/native";
+import ChangeNameModal from "../components/ChangeNameModal";
 
 export default function ItemDetailScreen() {
   const navigation = useNavigation();
-  const { selectedItem, deleteItemById, updateItemName } = useItemContext();
 
-  const [editName, setEditName] = useState(selectedItem?.name ?? "");
-  const [modalVisible, setModalVisible] = useState(false);
+  const [newName, setNewName] = useState('');
+  const [isModalVisible, setIsModalVisible] = useState(false);
+  const { 
+    selectedItem,
+    deleteItemById, 
+    updateItemName 
+  } = useItemContext();
+
 
   if (!selectedItem) {
     return (
@@ -41,18 +45,33 @@ export default function ItemDetailScreen() {
     ]);
   };
 
-  const saveName = async () => {
-    const newName = editName.trim();
+  const saveNewName = async () => {
+    const newNameTrimmed = newName.trim();
 
-    if (!newName || newName === selectedItem.name) {
-      setModalVisible(false);
-      setEditName(selectedItem.name);
+    if (!newNameTrimmed || newNameTrimmed === selectedItem.name) {
+      setIsModalVisible(false);
+      setNewName(selectedItem.name);
       return;
     }
 
-    await updateItemName(selectedItem.id, newName);
-    setModalVisible(false);
+    try {
+      await updateItemName(selectedItem.id, newName);
+      setIsModalVisible(false);
+    } catch (err) {
+      console.error("Failed to update item name:", err);
+      Alert.alert("Error", "Could not update item name.");
+    }
   };
+
+  const openModal = () => {
+    setNewName(selectedItem.name);
+    setIsModalVisible(true);
+  };
+
+  const closeModal = () => {
+    setNewName(selectedItem.name);
+    setIsModalVisible(false);
+  }
 
   return (
     <View style={styles.container}>
@@ -60,9 +79,9 @@ export default function ItemDetailScreen() {
 
       <Image
         source={
-          selectedItem.image
-            ? { uri: selectedItem.image }
-            : require("../../../assets/app-icon.png")
+          selectedItem.imageUrl
+            ? { uri: selectedItem.imageUrl }
+            : require("../../assets/Placeholder.png")
         }
         style={styles.image}
         resizeMode="cover"
@@ -76,42 +95,23 @@ export default function ItemDetailScreen() {
 
       <Pressable
         style={styles.Button}
-        onPress={() => {
-          setEditName(selectedItem.name);
-          setModalVisible(true);
-        }}
+        onPress={openModal}
       >
         <Text>Change Name</Text>
       </Pressable>
 
+      <ChangeNameModal 
+        newName={newName}
+        setNewName={setNewName}
+        saveNewName={saveNewName}
+        closeModal={closeModal}
+        isModalVisible={isModalVisible}
+      />
+
       <Pressable style={styles.Button} onPress={confirmDelete}>
         <Text>Delete Item</Text>
       </Pressable>
-
-      <Modal visible={modalVisible} transparent animationType="fade">
-        <View style={styles.modalOverlay}>
-          <View style={styles.modalBox}>
-            <Text style={styles.modalTitle}>Neuen Namen setzen</Text>
-
-            <TextInput
-              value={editName}
-              onChangeText={setEditName}
-              autoFocus
-              style={styles.modalInput}
-            />
-
-            <View style={styles.modalActions}>
-              <Pressable onPress={() => setModalVisible(false)}>
-                <Text>Abbrechen</Text>
-              </Pressable>
-
-              <Pressable onPress={saveName}>
-                <Text style={styles.saveText}>Speichern</Text>
-              </Pressable>
-            </View>
-          </View>
-        </View>
-      </Modal>
+      
     </View>
   );
 }
@@ -159,37 +159,5 @@ const styles = StyleSheet.create({
     padding: 10,
     paddingHorizontal: 25,
     width: "60%",
-  },
-  modalOverlay: {
-    flex: 1,
-    backgroundColor: "rgba(0,0,0,0.4)",
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  modalBox: {
-    width: "85%",
-    backgroundColor: "white",
-    borderRadius: 16,
-    padding: 20,
-  },
-  modalTitle: {
-    fontSize: 18,
-    fontWeight: "600",
-    marginBottom: 10,
-    textAlign: "center",
-  },
-  modalInput: {
-    borderBottomWidth: 1,
-    borderColor: "#ccc",
-    fontSize: 18,
-    marginBottom: 20,
-  },
-  modalActions: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-  },
-  saveText: {
-    color: "#FE9F4D",
-    fontWeight: "600",
-  },
+  }
 });

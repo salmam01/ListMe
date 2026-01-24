@@ -1,7 +1,5 @@
-import React, { useEffect } from "react";
 import { StyleSheet, View } from "react-native";
 import ItemsOverview from "../components/items/ItemsOverview";
-import AddButton from "../components/buttons/ActionButton";
 import { useNavigation } from "@react-navigation/native";
 import { useItemContext } from "../../contexts/ItemContext";
 import { ItemStackNav } from "../../navigation/stack/ItemStackNavigator";

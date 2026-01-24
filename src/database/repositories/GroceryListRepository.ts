@@ -19,6 +19,25 @@ export async function createGroceryList(
   };
 }
 
+// Get Grocery List by ID
+export async function getGroceryListById(id: number): Promise<GroceryListEntity | null> {
+  const db = await getDb();
+
+  const result = await db.getFirstAsync<any>(
+    'SELECT * FROM grocery_lists WHERE id = ?;',
+    [id]
+  );
+
+  if (!result) {
+    return null;
+  }
+
+  return {
+    id: result.id,
+    name: result.name
+  }
+}
+
 
 // Get all grocery lists
 export async function getAllGroceryLists(): Promise<GroceryListEntity[]> {
@@ -43,5 +62,22 @@ export async function deleteGroceryList(
   await db.runAsync(
     'DELETE FROM grocery_lists WHERE id = ?;',
     [groceryListId]
+  );
+}
+
+// update item name by ID
+export async function updateGroceryListName(
+  id: number,
+  newName: string
+): Promise<void> {
+  const db = await getDb();
+
+  await db.runAsync(
+    `
+    UPDATE grocery_lists
+    SET name = ?
+    WHERE id = ?;
+    `,
+    [newName, id]
   );
 }

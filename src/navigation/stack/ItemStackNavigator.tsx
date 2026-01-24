@@ -3,8 +3,8 @@ import React from 'react';
 import MainItemsScreen from '../../screens/items/MainItemsScreen';
 import Background from '../../screens/components/Background';
 import CreateItemScreen from '../../screens/items/CreateItemScreen';
-import ItemDetailScreen from '../../screens/components/items/ItemDetailScreen';
-import { ItemProvider } from '../../screens/components/providers/ItemsProvider';
+import ItemDetailScreen from '../../screens/items/ItemDetailScreen';
+import { ItemProvider } from '../../contexts/providers/ItemsProvider';
 
 const Stack = createStackNavigator<ItemStack>();
 
@@ -12,7 +12,7 @@ export type ItemStack = {
     MainItemsScreen: undefined;
     CreateItemScreen: undefined;
     ItemDetailScreen: undefined;
-}
+};
 
 export type ItemStackNav<T extends keyof ItemStack> =
   StackNavigationProp<ItemStack, T>;
