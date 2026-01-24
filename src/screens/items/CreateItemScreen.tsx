@@ -12,11 +12,19 @@ import {
 } from "react-native";
 import { ImageService } from "../../services/images/ImageService";
 import { createCustomItem } from "../../database/repositories/ItemRepository";
+import { useItemContext } from "../../contexts/ItemContext";
 
 export default function CreateItemScreen({ navigation }: any) {
   const [itemName, setItemName] = useState("");
   const [imagePath, setImagePath] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
+
+  const {
+    isError,
+    setIsError,
+    errorMessage,
+    setErrorMessage
+  } = useItemContext();
 
   const handleTakePhoto = async () => {
     try {

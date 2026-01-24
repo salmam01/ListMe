@@ -14,19 +14,17 @@ export default function NewListScreen() {
   } = useGroceryListContext();
 
   return (
-
-      <View style={styles.container}>
-        <Text style={styles.title}>Create new Grocery List</Text>
-        <ListNameForm 
-          name={newListName} 
-          onChangeName={setNewListName}  
-        />
-        <CreateListButton 
-          isDisabled={newListName.length <= 0}
-          onClick={() => navigator.navigate('AddItemsToListScreen')} 
-        />
-      </View>
-
+    <View style={styles.container}>
+      <Text style={styles.title}>Create new Grocery List</Text>
+      <ListNameForm 
+        name={newListName} 
+        onChangeName={setNewListName}  
+      />
+      <CreateListButton 
+        isDisabled={newListName.length <= 0}
+        onClick={() => navigator.navigate('AddItemsToListScreen')} 
+      />
+    </View>
   );
 }
 

@@ -12,20 +12,27 @@ export type ItemState = {
   setIsLoading: (value: boolean) => void;
 
   deleteItemById: (itemId: number) => Promise<void>;
-  updateItemName: (itemId: number, newName: string) => Promise<void>;
+
+  editItemName: (itemId: number, newName: string) => Promise<void>;
+
+  isError: boolean;
+  setIsError: (value: boolean) => void;
+
+  errorMessage: string;
+  setErrorMessage: (message: string) => void;
 };
 
 export const ItemContext =
   createContext<ItemState | undefined>(undefined);
 
 export function useItemContext() {
-  const ctx = useContext(ItemContext);
+  const itemState = useContext(ItemContext);
 
-  if (!ctx) {
+  if (!itemState) {
     throw new Error(
       "useItemContext must be used inside ItemProvider"
     );
   }
 
-  return ctx;
+  return itemState;
 }

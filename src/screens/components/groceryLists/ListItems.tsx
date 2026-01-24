@@ -16,7 +16,7 @@ export default function ListItems({ items, onPurchasedToggle, onDelete }: Props)
         return (
             <View style={styles.container}>
                 <Text style={styles.placeholderText}>
-                    No Items in list. Click "+" to add one!
+                    No items in grocery list. Click "+" to add some!
                 </Text>
             </View>
         );

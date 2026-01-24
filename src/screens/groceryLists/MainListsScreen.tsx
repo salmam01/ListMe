@@ -6,6 +6,7 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { useGroceryListContext } from '../../contexts/GroceryListContext';
 import { GroceryListNav } from '../../navigation/stack/GroceryListNavigator';
 import { GroceryList } from '../../models/domain/GroceryList';
+import ErrorToast from '../components/ErrorToast';
 
 export default function MainListsScreen() {
   const navigator = useNavigation<GroceryListNav<'MainListsScreen'>>();
@@ -13,9 +14,12 @@ export default function MainListsScreen() {
     groceryLists,
     refreshLists,
     setSelectedList,
-    setListItems,
     refreshListItems,
-    isLoading
+    isLoading,
+    isError,
+    setIsError,
+    errorMessage,
+    setErrorMessage
   } = useGroceryListContext();
 
   //  Get Grocery Lists from Database
@@ -26,18 +30,23 @@ export default function MainListsScreen() {
   );
 
   const fetchListItems = async (list: GroceryList) => {
+    setIsError(false);
+
     try {
       setSelectedList(list);
       refreshListItems(list.id);
       navigator.navigate('ListDetailScreen');
+
     } catch (err) {
       console.error("Failed to fetch items for grocery list.");
-      //  TODO: show error to user
+      setErrorMessage("An error occurred.");
+      setIsError(true);
     }
   }
 
   return (
     <View style={styles.container}>
+      {isError && <ErrorToast message={errorMessage}/>}
       <ListsOverview
         isLoading={isLoading}
         groceryLists={groceryLists}
@@ -51,7 +60,6 @@ export default function MainListsScreen() {
           onClick={() => navigator.navigate('NewListScreen')} 
         />
       </View>
-
     </View>
   );
 }

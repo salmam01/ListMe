@@ -19,7 +19,7 @@ export default function ItemDetailScreen() {
   const { 
     selectedItem,
     deleteItemById, 
-    updateItemName 
+    editItemName 
   } = useItemContext();
 
 
@@ -55,7 +55,7 @@ export default function ItemDetailScreen() {
     }
 
     try {
-      await updateItemName(selectedItem.id, newName);
+      await editItemName(selectedItem.id, newName);
       setIsModalVisible(false);
     } catch (err) {
       console.error("Failed to update item name:", err);
