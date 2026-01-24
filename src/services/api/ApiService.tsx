@@ -7,8 +7,9 @@ export async function getQueryResults(query: string): Promise<ProductList> {
 
     const params = new URLSearchParams({
         search_terms: query,
+        categories_tags_en: query,
         fields: "code,product_name,image_small_url,image_url",
-        countries_tags: "austria",
+        countries_tags_en: "austria",
         lc: "en",
         page: "1",
         page_size: "10",

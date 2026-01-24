@@ -27,6 +27,7 @@ export default function AddItemsToListScreen() {
     const {
         newListName,
         refreshLists,
+        setNewListName,
         isLoading,
         setIsLoading
     } = useGroceryListContext();
@@ -91,6 +92,7 @@ export default function AddItemsToListScreen() {
 
             //  Refresh UI & return to main screen
             await refreshLists();
+            setNewListName('');
             navigator.navigate('MainListsScreen');
             
         } catch (err) {

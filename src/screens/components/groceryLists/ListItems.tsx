@@ -37,6 +37,8 @@ export default function ListItems({ items, onItemClick, onPurchasedToggle, onDel
                                 style={styles.checkmark}
                             />
                         </TouchableOpacity>
+                        
+                        {/* TODO: Add item image path here */}
 
                         <View style={styles.textContainer}>
                             <Text 
