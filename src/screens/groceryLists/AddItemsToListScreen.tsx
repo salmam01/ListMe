@@ -13,6 +13,7 @@ import { addItemToList } from '../../database/repositories/GroceryListEntryRepos
 import { upsertItem } from '../../database/repositories/ItemRepository';
 import { mapDtoToItem } from '../../services/utils/DtoMapper';
 import SelectedListItems from '../components/groceryLists/SelectedListItems';
+import { ImageService } from '../../services/images/ImageService';
 
 
 export default function AddItemsToListScreen() {
@@ -74,15 +75,20 @@ export default function AddItemsToListScreen() {
 
             //  Create new Items and retrieve DB entities
             const dbItemList = await Promise.all(
-                selectedItems.map(item =>
-                    upsertItem({
+                selectedItems.map(async item =>{
+                    let imagePath: string | null = null;
+
+                    if (item.imageUrl) {
+                        imagePath = await ImageService.saveImageFromUrl(item.imageUrl);
+                    }
+                    return upsertItem({
                         sourceId: item.sourceId,
                         name: item.name,
                         imageUrl: item.imageUrl,
-                        imagePath: item.imagePath,
+                        imagePath: imagePath,
                         selfCreated: item.selfCreated
                     })
-                )
+                })
             );
 
             //  Create a new GroceryListEntry
