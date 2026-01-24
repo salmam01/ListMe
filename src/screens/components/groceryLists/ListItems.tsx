@@ -1,0 +1,116 @@
+import React from 'react';
+import { FlatList, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Item } from '../../../models/domain/Item';
+import ActionButton from '../buttons/ActionButton';
+import Icon from 'react-native-vector-icons/MaterialIcons';
+
+
+type Props = {
+    items: Item[];
+    onItemClick: (selectedItem: Item) => void;
+    onPurchasedToggle: (itemId: number) => void;
+    onDelete: (itemId: number) => void;
+};
+
+export default function ListItems({ items, onItemClick, onPurchasedToggle, onDelete }: Props) {
+    if (items.length == 0) {
+        return (
+            <View style={styles.container}>
+                <Text style={styles.placeholderText}>
+                    No Items in list. Click "+" to add one!
+                </Text>
+            </View>
+        );
+    }
+
+    return (
+        <View style={styles.container}>
+            <FlatList 
+                data={items}
+                renderItem={({ item }) => 
+                    <View style={styles.itemContainer}>
+                        <TouchableOpacity onPress={() => onPurchasedToggle(item.id)}>
+                            <Icon
+                                name={item.purchased ? 'check-box' : 'check-box-outline-blank'}
+                                size={40}
+                                color="#4CAF50"
+                                style={styles.checkmark}
+                            />
+                        </TouchableOpacity>
+                        
+                        {/* TODO: Add item image path here */}
+
+                        <View style={styles.textContainer}>
+                            <Text 
+                                style={styles.itemName}
+                                onPress={() => onItemClick(item)}>
+                                    {item.name}
+                            </Text>
+                            <Text
+                                style={styles.quantityText}>
+                                Quantity: {item.quantity}
+                            </Text>
+                        </View>
+
+                        <ActionButton
+                            style={styles.deleteButton}
+                            action='delete'
+                            onClick={() => onDelete(item.id)}
+                        />
+                    </View>
+                }/>
+        </View>
+    );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    paddingHorizontal: 10,
+  },
+  itemContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    width: '100%',
+    minWidth: '95%',
+    backgroundColor: '#FFFFFF',
+    borderWidth: 2,
+    borderColor: '#B0B0B0',
+    borderRadius: 50,
+    marginVertical: 10,
+    paddingHorizontal: 10,
+    paddingVertical: 12,
+  },
+  checkmark: {
+    marginRight: 10,
+    borderRadius: 15
+  },
+  textContainer: {
+    flex: 1,
+    justifyContent: 'center',
+  },
+  itemName: {
+    fontSize: 18,
+    fontWeight: '500',
+  },
+  quantityText: {
+    fontSize: 14,
+    color: '#555',
+  },
+  deleteButton: {
+    marginLeft: 10,
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: '#FE9F4D',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  placeholderText: {
+    fontSize: 20,
+    fontStyle: 'italic',
+    padding: 20,
+    color: '#cfcccc',
+    textAlign: 'center',
+  },
+});

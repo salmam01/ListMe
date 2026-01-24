@@ -4,8 +4,8 @@ import { Item } from '../../../models/domain/Item';
 import { FlatList } from 'react-native';
 
 type Props = {
-    selectedItems: Item[];
-}
+  selectedItems: Item[];
+};
 
 export default function SelectedListItems({ selectedItems }: Props) {
     return (
@@ -14,7 +14,7 @@ export default function SelectedListItems({ selectedItems }: Props) {
             renderItem={({ item }) => 
             <Text 
                 style={styles.item}>
-                {item.name}
+                  {item.name}
             </Text>}
         />
     );

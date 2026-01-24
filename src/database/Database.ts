@@ -39,7 +39,7 @@ export async function createItemsTable(db: SQLite.SQLiteDatabase): Promise<void>
   await db.execAsync(
     `CREATE TABLE IF NOT EXISTS items (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
-      apiId TEXT UNIQUE,
+      sourceId TEXT UNIQUE,
       name TEXT NOT NULL,
       imageUrl TEXT,
       imagePath TEXT,

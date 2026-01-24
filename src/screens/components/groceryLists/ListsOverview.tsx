@@ -6,7 +6,7 @@ type Props = {
   isLoading: boolean;
   groceryLists: GroceryList[];
   onListClicked: (groceryList: GroceryList) => void;
-}
+};
 
 export default function ListsOverview({ isLoading, groceryLists, onListClicked }: Props) {
   if (isLoading) {

@@ -1,5 +1,6 @@
 import { createContext, useContext } from "react";
 import { GroceryList } from "../models/domain/GroceryList";
+import { Item } from "../models/domain/Item";
 
 export type GroceryListState = {
     groceryLists: GroceryList[];
@@ -8,11 +9,21 @@ export type GroceryListState = {
     selectedList?: GroceryList;
     setSelectedList?: (list?: GroceryList) => void;
 
+    listItems?: Item[];
+    setListItems?: (items: Item[]) => void;
+    refreshListItems: (listId: number) => void;
+
     newListName?: string;
     setNewListName?: (name: string) => void;
     
     isLoading: boolean;
     setIsLoading: (value: boolean) => void;
+
+    isError: boolean;
+    setIsError: (value: boolean) => void;
+
+    errorMessage: string;
+    setErrorMessage: (message: string) => void;
 }
 
 export const GroceryListContext = createContext<GroceryListState | undefined>(

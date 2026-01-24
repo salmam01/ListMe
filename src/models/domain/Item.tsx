@@ -1,7 +1,12 @@
 export type Item = {
-    id: string,
-    sourceId: string,
-    name: string,
-    image?: string
-    selfCreated?: boolean; //idee
+    id: number;
+    sourceId: string;
+
+    name: string;
+    imageUrl?: string;
+    imagePath?: string;
+    selfCreated: boolean;
+
+    purchased?: boolean;
+    quantity?: number;
 };

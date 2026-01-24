@@ -1,10 +1,11 @@
-import React, { useEffect } from 'react';
+import React, { useCallback, useEffect } from 'react';
 import ListsOverview from '../components/groceryLists/ListsOverview';
 import { View, StyleSheet } from 'react-native';
-import AddButton from '../components/buttons/AddButton';
-import { useNavigation } from '@react-navigation/native';
+import ActionButton from '../components/buttons/ActionButton';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { useGroceryListContext } from '../../contexts/GroceryListContext';
 import { GroceryListNav } from '../../navigation/stack/GroceryListNavigator';
+import { GroceryList } from '../../models/domain/GroceryList';
 
 export default function MainListsScreen() {
   const navigator = useNavigation<GroceryListNav<'MainListsScreen'>>();
@@ -12,26 +13,45 @@ export default function MainListsScreen() {
     groceryLists,
     refreshLists,
     setSelectedList,
+    setListItems,
+    refreshListItems,
     isLoading
   } = useGroceryListContext();
 
   //  Get Grocery Lists from Database
-  useEffect(() => {
-    refreshLists();
-  }, []);
+  useFocusEffect(
+    useCallback(() => {
+      refreshLists();
+    }, [])
+  );
 
+  const fetchListItems = async (list: GroceryList) => {
+    try {
+      setSelectedList(list);
+      refreshListItems(list.id);
+      navigator.navigate('ListDetailScreen');
+    } catch (err) {
+      console.error("Failed to fetch items for grocery list.");
+      //  TODO: show error to user
+    }
+  }
 
   return (
     <View style={styles.container}>
       <ListsOverview
         isLoading={isLoading}
         groceryLists={groceryLists}
-        onListClicked={(list) => {
-          setSelectedList(list);
-          navigator.navigate('ListDetailScreen')
-        }} 
+        onListClicked={fetchListItems}
       />
-      <AddButton onClick={() => navigator.navigate('NewListScreen')} />
+      <View style={styles.buttonContainer}>
+        <ActionButton 
+          style={styles.actionButton}
+          textStyle={styles.actionButtonText}
+          action='add'
+          onClick={() => navigator.navigate('NewListScreen')} 
+        />
+      </View>
+
     </View>
   );
 }
@@ -42,5 +62,22 @@ const styles = StyleSheet.create({
     alignItems: 'center', 
     justifyContent: 'center', 
     padding: 10,
+  },
+  buttonContainer: {
+      position: 'absolute',
+      right: 20,
+      bottom: 20,
+  },
+  actionButton: {
+      width: 64,
+      height: 64,
+      borderRadius: 32,
+      backgroundColor: '#FE9F4D',
+      justifyContent: 'center',
+      alignItems: 'center'
+  },
+  actionButtonText: {
+      fontSize: 30,
+      color: '#fff'
   }
 });

@@ -1,6 +1,6 @@
 export interface ItemEntity {
   id: number;
-  apiId: string | null;
+  sourceId: string | null;
   name: string;
   imageUrl: string | null;
   imagePath: string | null;

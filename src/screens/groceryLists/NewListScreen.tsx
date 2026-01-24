@@ -1,4 +1,3 @@
-import React, { useState } from "react";
 import { View, Text, StyleSheet } from "react-native";
 import CreateListButton from "../components/buttons/CreateListButton";
 import ListNameForm from "../components/groceryLists/ListNameForm";
