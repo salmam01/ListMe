@@ -5,7 +5,7 @@ import { FlatList } from 'react-native';
 
 type Props = {
   selectedItems: Item[];
-}
+};
 
 export default function SelectedListItems({ selectedItems }: Props) {
     return (

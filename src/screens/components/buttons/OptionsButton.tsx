@@ -3,7 +3,7 @@ import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 type Props = {
 
-}
+};
 
 export default function OptionsButton(Props) {
     return (

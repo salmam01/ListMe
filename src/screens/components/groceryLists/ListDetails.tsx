@@ -7,7 +7,7 @@ type Props = {
   list: GroceryList;
   onEdit: () => void;
   onDelete: () => void;
-}
+};
 
 export default function ListDetails( { list, onEdit, onDelete }: Props) {
   return (

@@ -2,13 +2,14 @@ import { useState } from "react";
 import { GroceryListContext } from "../GroceryListContext";
 import { GroceryList } from "../../models/domain/GroceryList";
 import { getAllGroceryLists } from "../../database/repositories/GroceryListRepository";
-import { mapEntitiesToGroceryLists } from "../../services/utils/EntityMapper";
+import { mapEntitiesToGroceryLists, mapEntityEntriesToItems } from "../../services/utils/EntityMapper";
 import { Item } from "../../models/domain/Item";
+import { getItemsForList } from "../../database/repositories/GroceryListEntryRepository";
 
 export function GroceryListProvider({ children }: { children: React.ReactNode }) {
   const [groceryLists, setGroceryLists] = useState<GroceryList[]>([]);
   const [selectedList, setSelectedList] = useState<GroceryList>();
-  const [listItems, setListItems] = useState<Item[]>();
+  const [listItems, setListItems] = useState<Item[]>([]);
   const [newListName, setNewListName] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
@@ -17,9 +18,26 @@ export function GroceryListProvider({ children }: { children: React.ReactNode })
   const refreshLists = async () => {
     setIsLoading(true);
 
-    const lists = await getAllGroceryLists();
-    setGroceryLists(mapEntitiesToGroceryLists(lists));
+    try {
+      const lists = await getAllGroceryLists();
+      setGroceryLists(mapEntitiesToGroceryLists(lists));
+    } catch (err) {
+      console.error("Failed to fetch grocery lists.", err);
+    }
     
+    setIsLoading(false);
+  };
+
+  const refreshListItems = async (listId: number) => {
+    setIsLoading(true);
+    
+    try {
+      const itemEntities = await getItemsForList(listId);
+      setListItems(mapEntityEntriesToItems(itemEntities));
+    } catch (err) {
+      console.error("Failed to fetch items for list.", err);
+    }
+
     setIsLoading(false);
   };
 
@@ -29,6 +47,7 @@ export function GroceryListProvider({ children }: { children: React.ReactNode })
       refreshLists,
       selectedList,
       setSelectedList,
+      refreshListItems,
       listItems,
       setListItems,
       newListName,

@@ -7,19 +7,18 @@ import ActionButton from '../components/buttons/ActionButton';
 import { useNavigation } from '@react-navigation/native';
 import { GroceryListNav } from '../../navigation/stack/GroceryListNavigator';
 import { deleteGroceryList } from '../../database/repositories/GroceryListRepository';
+import { removeItemFromList } from '../../database/repositories/GroceryListEntryRepository';
 
 export default function ListDetailScreen() {
     const navigator = useNavigation<GroceryListNav<'ListDetailScreen'>>();
     
     const {
         selectedList,
+        setSelectedList,
         listItems,
+        refreshListItems,
         refreshLists
     } = useGroceryListContext();
-
-    const addItemsToList = async() => {
-
-    };
 
     const editListName = async() => {
 
@@ -40,8 +39,13 @@ export default function ListDetailScreen() {
         ]);
     };
 
-    const deleteItemsFromList = async() => {
+    const addItemsToList = async() => {
 
+    };
+
+    const deleteItemFromList = async(itemId: number) => {
+        await removeItemFromList(itemId);
+        refreshListItems(selectedList.id);
     };
 
     return (
@@ -53,7 +57,7 @@ export default function ListDetailScreen() {
             />
             <ListItems
                 items={listItems}
-                onDelete={deleteItemsFromList}
+                onDelete={deleteItemFromList}
                 onItemClick={null} // TODO: toggle purchased
             />
             <View style={styles.buttonContainer}>
@@ -87,7 +91,7 @@ const styles = StyleSheet.create({
         alignItems: 'center'
     },
     actionButtonText: {
-        fontSize: 28,
+        fontSize: 35,
         color: '#fff'
     }
 })

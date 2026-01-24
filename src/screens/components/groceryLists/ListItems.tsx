@@ -1,5 +1,4 @@
 import React from 'react';
-import { GroceryList } from '../../../models/domain/GroceryList';
 import { FlatList, StyleSheet, Text, View } from 'react-native';
 import { Item } from '../../../models/domain/Item';
 import ActionButton from '../buttons/ActionButton';
@@ -7,24 +6,24 @@ import ActionButton from '../buttons/ActionButton';
 type Props = {
     items: Item[];
     onItemClick: (selectedItem: Item) => void
-    onDelete: () => void;
-}
+    onDelete: (itemID: number) => void;
+};
 
 export default function ListItems({ items, onItemClick, onDelete }: Props) {
     if (items.length == 0) {
         return (
             <View style={styles.container}>
-                <Text style={styles.placeholderText}>No Items in list. Click "+" to add one!</Text>
+                <Text style={styles.placeholderText}>
+                    No Items in list. Click "+" to add one!
+                </Text>
             </View>
         );
     }
 
     return (
         <View style={styles.container}>
-            return (
-                <FlatList data={
-                    items
-                }
+            <FlatList 
+                data={items}
                 renderItem={({ item }) => 
                     <View style={styles.itemContainer}>
                         <Text 
@@ -35,11 +34,10 @@ export default function ListItems({ items, onItemClick, onDelete }: Props) {
                         <ActionButton
                             style={styles.deleteButton}
                             action='delete'
-                            onClick={onDelete}
+                            onClick={() => onDelete(item.id)}
                         />
                     </View>
                 }/>
-            );
         </View>
     );
 }
@@ -59,13 +57,13 @@ const styles = StyleSheet.create({
     borderColor: '#B0B0B0',
     borderRadius: 50,
     alignSelf: 'center',
+    marginVertical: 20,
+    padding: 10
   },
   item: {
-    padding: 20,
-    marginTop: 20,
-    minWidth: 375,
     fontSize: 18,
-    textAlign: 'center'
+    textAlign: 'center',
+    marginLeft: 5
   },
   placeholderText: {
     fontSize: 20,
@@ -75,10 +73,10 @@ const styles = StyleSheet.create({
     textAlign: 'center'
   },
   deleteButton: {
-    margin: 5,
+    marginLeft: 20,
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: '#FE9F4D',
+    backgroundColor: '#FE9F4D'
   }
 });

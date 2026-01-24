@@ -11,6 +11,7 @@ export type GroceryListState = {
 
     listItems?: Item[];
     setListItems?: (items: Item[]) => void;
+    refreshListItems: (listId: number) => void;
 
     newListName?: string;
     setNewListName?: (name: string) => void;

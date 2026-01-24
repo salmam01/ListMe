@@ -16,6 +16,7 @@ export default function MainListsScreen() {
     refreshLists,
     setSelectedList,
     setListItems,
+    refreshListItems,
     isLoading
   } = useGroceryListContext();
 
@@ -29,9 +30,7 @@ export default function MainListsScreen() {
   const fetchListItems = async (list: GroceryList) => {
     try {
       setSelectedList(list);
-      const itemEntities = await getItemsForList(list.id);
-      setListItems(mapEntityEntriesToItems(itemEntities));
-
+      refreshListItems(list.id);
       navigator.navigate('ListDetailScreen');
     } catch (err) {
       console.error("Failed to fetch items for grocery list.");
@@ -80,7 +79,7 @@ const styles = StyleSheet.create({
       alignItems: 'center'
   },
   actionButtonText: {
-      fontSize: 28,
+      fontSize: 30,
       color: '#fff'
   }
 });

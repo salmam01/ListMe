@@ -20,7 +20,9 @@ export default function ItemsOverview({ isLoading, items, onItemClicked }: Props
   if (items.length == 0 || items == undefined) {
     return (
       <View style={styles.container}>
-        <Text style={styles.placeholderText}>No Items available. Click "+" to create one!</Text>
+        <Text style={styles.placeholderText}>
+          No Items available. Click "+" to create one!
+        </Text>
       </View>
     );
   }
