@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { View } from 'react-native';
 import CreateListButton from '../components/buttons/CreateListButton';
 import ItemSearchbar from '../components/items/ItemSearchbar';
-import QueryResults from '../components/items/QueryResults';
+import QueryResults from '../components/groceryLists/QueryResults';
 import { getQueryResults } from '../../services/api/ApiService';
 import { Item } from '../../models/domain/Item';
 import { useNavigation } from '@react-navigation/native';
@@ -13,6 +13,8 @@ import { addItemToList } from '../../database/repositories/GroceryListEntryRepos
 import { upsertItem } from '../../database/repositories/ItemRepository';
 import { mapDtoToItem } from '../../services/utils/DtoMapper';
 import SelectedListItems from '../components/groceryLists/SelectedListItems';
+import ErrorToast from '../components/ErrorToast';
+import ListItems from '../components/groceryLists/ListItems';
 
 
 export default function AddItemsToListScreen() {
@@ -22,14 +24,18 @@ export default function AddItemsToListScreen() {
     const prevQuery = useRef<string | null>(null);
     const [items, setItems] = useState<Item[]>([]);
     const [selectedItems, setSelectedItems] = useState<Item[]>([]);
-    const [isError, setIsError] = useState(false);
+    const [noItemsFound, setNoItemsFound] = useState(false);
 
     const {
         newListName,
         refreshLists,
         setNewListName,
         isLoading,
-        setIsLoading
+        setIsLoading,
+        isError,
+        setIsError,
+        errorMessage,
+        setErrorMessage
     } = useGroceryListContext();
 
     useEffect(() => {
@@ -39,12 +45,21 @@ export default function AddItemsToListScreen() {
         const fetchItems = setTimeout(async () => {
             setIsLoading(true);
             setIsError(false);
+            setNoItemsFound(false);
     
             try {
                 const result = await getQueryResults(query);
-                setItems(mapDtoToItem(result));
+                const mappedItems = mapDtoToItem(result);
+                setItems(mappedItems);
+
+                if (mappedItems.length == 0) {
+                    setNoItemsFound(true);
+                }
+
             } catch (err) {
                 setIsError(true);
+                setNoItemsFound(true);
+                setErrorMessage("An error occurred while loading grocery lists.");
             } finally {
                 setIsLoading(false);
                 prevQuery.current = query;
@@ -55,17 +70,33 @@ export default function AddItemsToListScreen() {
         return () => clearTimeout(fetchItems);
     }, [query]);
 
-    // When an item is clicked, add or remove it from the selectedItems list
-    const toggleItemSelection = (item: Item) => {
-        setSelectedItems(prev =>
-            prev.some(i => i.id == item.id)
-            ? prev.filter(i => i.id !== item.id)
-            : [...prev, item]
+    // Returns a new array including the item we want to add
+    const addToSelectedItems = (item: Item) => {
+        const existingItem = selectedItems.find(
+            selectedItem => selectedItem.sourceId === item.sourceId
+        );
+
+        // item.quantity + 1 instead of adding it to the list again
+        if (existingItem) {
+            existingItem.quantity = existingItem.quantity + 1;
+            setSelectedItems([...selectedItems]);
+            return;
+        }
+
+        setSelectedItems([...selectedItems, { ...item, quantity: 1 }]);
+    };
+
+    // Returns a new array excluding the item we want to remove
+    const removeFromSelectedItems = (itemToRemove: Item) => {
+        setSelectedItems(prevItems => 
+            prevItems.filter(
+                item => item !== itemToRemove
+            )
         );
     };
 
     const createNewGroceryList = async () => {
-        if (selectedItems.length === 0) return;
+        if (selectedItems.length == 0) return;
         setIsError(false);
 
         try {
@@ -97,24 +128,32 @@ export default function AddItemsToListScreen() {
             
         } catch (err) {
             console.error("Failed to create new Grocery list", err);
+            setErrorMessage("An error occurred while creating new grocery list.");
             setIsError(true);
         }
     }
 
     return (
         <View style={{ flex: 1 }}>
+            {isError && 
+                <ErrorToast message={errorMessage}/>
+            }
             <ItemSearchbar 
                 query={query}
                 onQueryChange={setQuery}
             />
             {query.length === 0 ? (
-                <SelectedListItems selectedItems={selectedItems} />
+                <SelectedListItems 
+                    selectedItems={selectedItems} 
+                    onRemove={removeFromSelectedItems}
+                />
             ) : (
                 <QueryResults
                     items={items}
                     selectedItems={selectedItems}
-                    onItemClicked={toggleItemSelection}
+                    onItemClicked={addToSelectedItems}
                     isLoading={isLoading}
+                    noItemsFound={noItemsFound}
                 />
             )}
             <CreateListButton 

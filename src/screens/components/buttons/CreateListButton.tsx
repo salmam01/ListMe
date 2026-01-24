@@ -10,7 +10,10 @@ export default function CreateListButton({ isDisabled, onClick }: Props) {
     return (
         <View style={styles.container}>
             <TouchableOpacity 
-                style={styles.button} 
+                style={[
+                    styles.button,
+                    { backgroundColor: isDisabled ? '#ccc' : '#FE9F4D' }
+                ]} 
                 onPress={onClick}
                 disabled={isDisabled}>
                 <Text style={styles.text}>Create</Text>

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { GroceryListContext } from "../GroceryListContext";
 import { GroceryList } from "../../models/domain/GroceryList";
 import { getAllGroceryLists } from "../../database/repositories/GroceryListRepository";
@@ -40,6 +40,17 @@ export function GroceryListProvider({ children }: { children: React.ReactNode })
 
     setIsLoading(false);
   };
+
+  useEffect(() => {
+    if (!isError) return;
+
+    const timer = setTimeout(() => {
+      setIsError(false);
+      setErrorMessage('');
+    }, 3000);
+
+    return () => clearTimeout(timer);
+  }, [isError]);
 
   return (
     <GroceryListContext.Provider value={{

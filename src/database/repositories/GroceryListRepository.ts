@@ -2,7 +2,7 @@ import { getDb } from '../Database';
 import { GroceryListEntity } from '../entities/GroceryListEntity';
 
 
-// Create a new grocery list
+// Create a new grocery list, DB auto increments IDs
 export async function createGroceryList(
   name: string
 ): Promise<GroceryListEntity> {
@@ -20,7 +20,9 @@ export async function createGroceryList(
 }
 
 // Get Grocery List by ID
-export async function getGroceryListById(id: number): Promise<GroceryListEntity | null> {
+export async function getGroceryListById(
+  id: number
+): Promise<GroceryListEntity | null> {
   const db = await getDb();
 
   const result = await db.getFirstAsync<any>(
@@ -38,9 +40,9 @@ export async function getGroceryListById(id: number): Promise<GroceryListEntity 
   }
 }
 
-
 // Get all grocery lists
-export async function getAllGroceryLists(): Promise<GroceryListEntity[]> {
+export async function getAllGroceryLists()
+  : Promise<GroceryListEntity[]> {
   const db = await getDb();
 
   const rows = await db.getAllAsync<any>(

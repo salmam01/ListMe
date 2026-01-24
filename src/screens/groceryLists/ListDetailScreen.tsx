@@ -25,8 +25,12 @@ export default function ListDetailScreen() {
     } = useGroceryListContext();
 
     const refreshList = async() => {
-        const list = await getGroceryListById(selectedList.id);
-        setSelectedList(mapEntityToGroceryList(list));
+        try {
+            const list = await getGroceryListById(selectedList.id);
+            setSelectedList(mapEntityToGroceryList(list));
+        } catch (err) {
+            console.log("An error ocurred while refreshing grocery list information: ", err);
+        }
     };
 
     const saveNewName = async() => {
@@ -37,10 +41,13 @@ export default function ListDetailScreen() {
             setNewName(selectedList.name);
             return;
         }
-
-        await updateGroceryListName(selectedList.id, newName);
-        setModalVisible(false);
-        refreshList();
+        try {
+            await updateGroceryListName(selectedList.id, newName);
+            setModalVisible(false);
+            refreshList();
+        } catch (err) {
+            console.log("An error ocurred while editing grocery list name: ", err);
+        }
     };
 
     const openModal = () => {
@@ -54,15 +61,19 @@ export default function ListDetailScreen() {
     }
 
     const deleteList = async() => {
-        Alert.alert("Delete Item", "Are you sure you want to delete this Grocery List?", [
+        Alert.alert("Delete Grocery List", "Are you sure you want to delete this Grocery List?", [
         { text: "Cancel", style: "cancel" },
             {
                 text: "Delete",
                 style: "destructive",
                 onPress: async () => {
-                    await deleteGroceryList(selectedList.id);
-                    navigator.navigate('MainListsScreen');
-                    refreshLists();
+                    try {
+                        await deleteGroceryList(selectedList.id);
+                        navigator.navigate('MainListsScreen');
+                        refreshLists();
+                    } catch (err) {
+                        console.log("An error ocurred while deleting grocery list: ", err);
+                    }
                 },
             },
         ]);
@@ -73,13 +84,22 @@ export default function ListDetailScreen() {
     };
 
     const toggleItemPurchased = async(itemId: number) => {
-        await togglePurchased(itemId);
-        refreshListItems(selectedList.id);
+        try {
+            await togglePurchased(itemId);
+            refreshListItems(selectedList.id);
+        } catch (err) {
+            console.log("An error ocurred while setting item to purchased: ", err);
+        }
     };
 
     const deleteItemFromList = async(itemId: number) => {
-        await removeItemFromList(itemId);
-        refreshListItems(selectedList.id);
+        try {
+            await removeItemFromList(itemId);
+            refreshListItems(selectedList.id);
+        } catch (err) {
+            console.log("An error ocurred while deleting items from list: ", err);
+        }
+
     };
 
     return (
@@ -100,7 +120,6 @@ export default function ListDetailScreen() {
 
             <ListItems
                 items={listItems}
-                onItemClick={null} // TODO: toggle purchased
                 onPurchasedToggle={toggleItemPurchased}
                 onDelete={deleteItemFromList}
             />
