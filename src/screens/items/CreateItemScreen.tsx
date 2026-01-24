@@ -13,6 +13,7 @@ import {
 import { ImageService } from "../../services/images/ImageService";
 import { createCustomItem } from "../../database/repositories/ItemRepository";
 import { useItemContext } from "../../contexts/ItemContext";
+import ErrorToast from "../components/ErrorToast";
 
 export default function CreateItemScreen({ navigation }: any) {
   const [itemName, setItemName] = useState("");
@@ -23,10 +24,11 @@ export default function CreateItemScreen({ navigation }: any) {
     isError,
     setIsError,
     errorMessage,
-    setErrorMessage
+    setErrorMessage,
   } = useItemContext();
 
   const handleTakePhoto = async () => {
+    setIsError(false);
     try {
       const path = await ImageService.takePhoto();
       if (path) {
@@ -35,10 +37,13 @@ export default function CreateItemScreen({ navigation }: any) {
     } catch (error) {
       Alert.alert("Error", "Camera could not be opened");
       console.error(error);
+      setErrorMessage("An error occurred.");
+      setIsError(true);
     }
   };
 
   const handlePickFromGallery = async () => {
+    setIsError(false);
     try {
       const path = await ImageService.pickImageFromGallery();
       if (path) {
@@ -47,6 +52,8 @@ export default function CreateItemScreen({ navigation }: any) {
     } catch (error) {
       Alert.alert("Error", "Gallery could not be opened");
       console.error(error);
+      setErrorMessage("An error occurred.");
+      setIsError(true);
     }
   };
 
@@ -55,6 +62,7 @@ export default function CreateItemScreen({ navigation }: any) {
   };
 
   const handleCreateItem = async () => {
+    setIsError(false);
     if (!itemName.trim()) {
       Alert.alert("Error", "Please enter a name for the item");
       return;
@@ -73,30 +81,39 @@ export default function CreateItemScreen({ navigation }: any) {
     } catch (error) {
       Alert.alert("Error", "Item could not be created");
       console.error(error);
+      setErrorMessage("An error occurred.");
+      setIsError(true);
     } finally {
       setIsLoading(false);
     }
   };
 
   const showImageOptions = () => {
-    Alert.alert("Add Photo", "Where do you want to take the photo from?", [
-      {
-        text: "Camera",
-        onPress: handleTakePhoto,
-      },
-      {
-        text: "Gallery",
-        onPress: handlePickFromGallery,
-      },
-      {
-        text: "Cancel",
-        style: "cancel",
-      },
-    ]);
+    setIsError(false);
+    try {
+      Alert.alert("Add Photo", "Where do you want to take the photo from?", [
+        {
+          text: "Camera",
+          onPress: handleTakePhoto,
+        },
+        {
+          text: "Gallery",
+          onPress: handlePickFromGallery,
+        },
+        {
+          text: "Cancel",
+          style: "cancel",
+        },
+      ]);
+    } catch (error) {
+      setErrorMessage("An error occurred.");
+      setIsError(true);
+    }
   };
 
   return (
     <ScrollView style={styles.container}>
+      {isError && <ErrorToast message={errorMessage}/>}
       <View style={styles.content}>
         <Text style={styles.headtext}>Create new Item</Text>
 
