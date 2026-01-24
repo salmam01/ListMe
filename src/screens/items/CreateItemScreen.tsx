@@ -186,7 +186,7 @@ const styles = StyleSheet.create({
     borderColor: "#f8d4afa6",
     justifyContent: "center",
     alignItems: "center",
-paddingVertical: 12,       
+    paddingVertical: 12,
   },
   content: {
     padding: 20,
@@ -278,5 +278,4 @@ paddingVertical: 12,
     backgroundColor: "#ffffff",
     opacity: 0.7,
   },
-
 });
