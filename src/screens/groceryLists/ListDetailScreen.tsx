@@ -7,14 +7,13 @@ import ActionButton from '../components/buttons/ActionButton';
 import { useNavigation } from '@react-navigation/native';
 import { GroceryListNav } from '../../navigation/stack/GroceryListNavigator';
 import { deleteGroceryList } from '../../database/repositories/GroceryListRepository';
-import { removeItemFromList } from '../../database/repositories/GroceryListEntryRepository';
+import { removeItemFromList, togglePurchased } from '../../database/repositories/GroceryListEntryRepository';
 
 export default function ListDetailScreen() {
     const navigator = useNavigation<GroceryListNav<'ListDetailScreen'>>();
     
     const {
         selectedList,
-        setSelectedList,
         listItems,
         refreshListItems,
         refreshLists
@@ -43,6 +42,11 @@ export default function ListDetailScreen() {
 
     };
 
+    const toggleItemPurchased = async(itemId: number) => {
+        await togglePurchased(itemId);
+        refreshListItems(selectedList.id);
+    };
+
     const deleteItemFromList = async(itemId: number) => {
         await removeItemFromList(itemId);
         refreshListItems(selectedList.id);
@@ -57,8 +61,9 @@ export default function ListDetailScreen() {
             />
             <ListItems
                 items={listItems}
-                onDelete={deleteItemFromList}
                 onItemClick={null} // TODO: toggle purchased
+                onPurchasedToggle={toggleItemPurchased}
+                onDelete={deleteItemFromList}
             />
             <View style={styles.buttonContainer}>
                 <ActionButton

@@ -6,8 +6,6 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { useGroceryListContext } from '../../contexts/GroceryListContext';
 import { GroceryListNav } from '../../navigation/stack/GroceryListNavigator';
 import { GroceryList } from '../../models/domain/GroceryList';
-import { getItemsForList } from '../../database/repositories/GroceryListEntryRepository';
-import { mapEntityEntriesToItems } from '../../services/utils/EntityMapper';
 
 export default function MainListsScreen() {
   const navigator = useNavigation<GroceryListNav<'MainListsScreen'>>();
