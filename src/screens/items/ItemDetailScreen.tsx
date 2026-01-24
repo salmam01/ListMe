@@ -79,13 +79,16 @@ export default function ItemDetailScreen() {
 
       <Image
         source={
-          selectedItem.imageUrl
-            ? { uri: selectedItem.imageUrl }
+          selectedItem.imagePath
+            ? { uri: selectedItem.imagePath }
             : require("../../assets/Placeholder.png")
+            
+
         }
         style={styles.image}
         resizeMode="cover"
       />
+
 
       {selectedItem.selfCreated !== undefined && (
         <Text style={styles.meta}>
