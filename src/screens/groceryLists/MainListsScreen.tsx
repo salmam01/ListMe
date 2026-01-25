@@ -26,6 +26,7 @@ export default function MainListsScreen() {
   //  Get Grocery Lists from Database
   useFocusEffect(
     useCallback(() => {
+      setSelectedList(undefined);
       refreshLists();
     }, [])
   );

@@ -238,7 +238,11 @@ export default function AddItemsToListScreen() {
 
         // Return to ListDetailScreen & don't forget to clear selected list when user exits 
         refreshListItems(selectedList.id);
-        navigator.replace('ListDetailScreen');
+        if (!selectedList) {
+            navigator.navigate('MainListsScreen');
+        } else {
+            navigator.replace('ListDetailScreen');
+        }
     };
 
     useFocusEffect(

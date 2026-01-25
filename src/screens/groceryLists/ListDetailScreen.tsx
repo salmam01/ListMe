@@ -93,6 +93,7 @@ export default function ListDetailScreen() {
                     try {
                         await deleteGroceryList(selectedList.id);
                         navigator.navigate('MainListsScreen');
+                        //setSelectedList(undefined);
                         refreshLists();
 
                     } catch (err) {
@@ -174,6 +175,7 @@ export default function ListDetailScreen() {
         }, [selectedList?.id])
     );
 
+    if (!selectedList) return;
     return (
         <View style={styles.container}>
             {isError && 
