@@ -5,12 +5,12 @@ import { Image } from 'react-native';
 
 type Props = {
   isLoading: boolean;
-  items: Item[];
+  data: Item[];
   showImage?: boolean;
   onItemClicked: (item: Item) => void;
 }
 
-export default function ItemsOverview({ isLoading, items, showImage, onItemClicked }: Props) {
+export default function ItemsOverview({ isLoading, data: items, showImage, onItemClicked }: Props) {
   if (isLoading) {
     return (
         <View style={styles.loadingContainer}>
@@ -34,7 +34,7 @@ export default function ItemsOverview({ isLoading, items, showImage, onItemClick
       data={items}
       renderItem={({item}) => 
         <View style={styles.itemContainer}>
-          <Image
+          {showImage && <Image
             source={
               item.imagePath
                 ? { uri: item.imagePath } 
@@ -42,7 +42,7 @@ export default function ItemsOverview({ isLoading, items, showImage, onItemClick
             }
             style={styles.image}
             resizeMode="contain"
-          />
+          />}
           <Text 
             style={styles.itemName}
             onPress={() => onItemClicked(item)}>
@@ -74,7 +74,7 @@ const styles = StyleSheet.create({
   itemContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    width: '100%',
+    width: '95%',
     minWidth: '95%',
     backgroundColor: '#FFFFFF',
     borderWidth: 2,
@@ -85,12 +85,13 @@ const styles = StyleSheet.create({
     paddingVertical: 12
   },
   itemName: {
+    marginHorizontal: 5,
     fontSize: 18,
-    fontWeight: '400'
+    fontWeight: '500'
   },
   image: {
     width: 50,
     height: 50,
-    marginRight: 10
+    marginHorizontal: 5
   }
 });

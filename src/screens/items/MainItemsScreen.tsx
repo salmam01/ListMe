@@ -1,5 +1,4 @@
 import { Alert, StyleSheet, View } from "react-native";
-import ItemsOverview from "../components/lists/ItemsOverview";
 import { useNavigation } from "@react-navigation/native";
 import { useItemContext } from "../../states/contexts/ItemContext";
 import { ItemStackNav } from "../../navigation/stack/ItemStackNavigator";
@@ -9,6 +8,7 @@ import ActionButton from "../components/buttons/ActionButton";
 import { SearchBar } from "react-native-screens";
 import { deleteAllItems } from "../../database/repositories/ItemRepository";
 import ErrorBanner from "../components/banners/ErrorBanner";
+import ItemsOverview from "../components/lists/ItemsOverview";
 
 export default function MainItemsScreen() {
   const navigator = useNavigation<ItemStackNav<"MainItemsScreen">>();
@@ -71,7 +71,8 @@ export default function MainItemsScreen() {
 
       <ItemsOverview
         isLoading={isLoading}
-        items={items}
+        data={items}
+        showImage={true}
         onItemClicked={(item) => {
           setSelectedItem(item);
           navigator.navigate("ItemDetailScreen");

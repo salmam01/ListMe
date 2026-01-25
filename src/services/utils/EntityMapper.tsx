@@ -2,6 +2,7 @@ import { GroceryListEntity } from "../../database/entities/GroceryListEntity";
 import { GroceryListEntryEntity } from "../../database/entities/GroceryListEntryEntity";
 import { ItemEntity } from "../../database/entities/ItemEntity";
 import { GroceryList } from "../../models/domain/GroceryList";
+import { ItemEntry } from "../../models/domain/GroceryListEntry";
 import { Item } from "../../models/domain/Item";
 
 export function mapEntityToGroceryList(
@@ -39,18 +40,16 @@ export function mapEntitiesToItems(
     }));
 }
 
-//  Maps Array of Grocery List Entry Entities to Item Domain Model
-export function mapEntityEntriesToItems(
+//  Maps Array of Grocery List Entry Entities to Item Entry Domain Model
+export function mapEntityEntriesToItemEntry(
     entities: GroceryListEntryEntity[]
-): Item[] {
+): ItemEntry[] {
   return entities.map(entity => ({
-    id: entity.item.id,
-    sourceId: entity.item.sourceId ?? undefined,
+    entryId: entity.id,
     name: entity.item.name,
-    imageUrl: entity.item.imageUrl ?? undefined,
     imagePath: entity.item.imagePath ?? undefined,
-    selfCreated: entity.item.selfCreated === 1,
-    purchased: entity.purchased,
+    selfCreated: !!entity.item.selfCreated,
+    purchased: !!entity.purchased,
     quantity: entity.quantity
   }));
 } 

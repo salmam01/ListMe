@@ -1,13 +1,13 @@
 import React from 'react';
 import { FlatList, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { Item } from '../../../models/domain/Item';
 import ActionButton from '../buttons/ActionButton';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import { Image } from 'react-native';
+import { ItemEntry } from '../../../models/domain/GroceryListEntry';
 
 
 type Props = {
-    items: Item[];
+    items: ItemEntry[];
     onPurchasedToggle: (itemId: number) => void;
     onDelete: (itemId: number) => void;
 };
@@ -28,11 +28,11 @@ export default function ListItems({ items, onPurchasedToggle, onDelete }: Props)
             <FlatList 
                 data={items}
                 scrollEnabled={true}
-                keyExtractor={(item) => item.id.toString()}
+                keyExtractor={(item) => item.entryId.toString()}
                 extraData={items}
                 renderItem={({ item }) => 
                     <View style={styles.itemContainer}>
-                        <TouchableOpacity onPress={() => onPurchasedToggle(item.id)}>
+                        <TouchableOpacity onPress={() => onPurchasedToggle(item.entryId)}>
                             <Icon
                                 name={item.purchased ? 'check-box' : 'check-box-outline-blank'}
                                 size={40}
@@ -65,7 +65,7 @@ export default function ListItems({ items, onPurchasedToggle, onDelete }: Props)
                         <ActionButton
                             style={styles.deleteButton}
                             action='delete'
-                            onClick={() => onDelete(item.id)}
+                            onClick={() => onDelete(item.entryId)}
                         />
                     </View>
                 }/>
