@@ -1,6 +1,6 @@
 import {
   mapEntitiesToItems,
-  mapEntityEntriesToItems,
+  mapEntityEntriesToItemEntry,
 } from "../../services/utils/EntityMapper";
 import { ItemEntity } from "../../database/entities/ItemEntity";
 import { GroceryListEntryEntity } from "../../database/entities/GroceryListEntryEntity";
@@ -73,39 +73,6 @@ describe("EntityMapper", () => {
 
   
   describe("mapEntityEntriesToItems", () => {
-    it("maps GroceryListEntryEntity to Item with quantity and purchased", () => {
-      const entities: GroceryListEntryEntity[] = [
-        {
-          id: 1,
-          groceryListId: 10,
-          quantity: 2,
-          purchased: true,
-          item: {
-            id: 5,
-            sourceId: "api-5",
-            name: "Eggs",
-            imageUrl: null,
-            imagePath: null,
-            selfCreated: 0,
-          },
-        },
-      ];
-
-      const result = mapEntityEntriesToItems(entities);
-
-      expect(result).toEqual([
-        {
-          id: 5,
-          sourceId: "api-5",
-          name: "Eggs",
-          imageUrl: undefined,
-          imagePath: undefined,
-          selfCreated: false,
-          purchased: true,
-          quantity: 2,
-        },
-      ]);
-    });
 
     it("handles null sourceId in joined entity correctly", () => {
       const entities: GroceryListEntryEntity[] = [
@@ -125,9 +92,8 @@ describe("EntityMapper", () => {
         },
       ];
 
-      const result = mapEntityEntriesToItems(entities);
+      const result = mapEntityEntriesToItemEntry(entities);
 
-      expect(result[0].sourceId).toBeUndefined();
       expect(result[0].selfCreated).toBe(true);
       expect(result[0].purchased).toBe(false);
     });

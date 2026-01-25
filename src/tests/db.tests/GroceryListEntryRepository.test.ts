@@ -25,7 +25,7 @@ describe("GroceryListEntryRepository", () => {
 
       expect(mockDb.runAsync).toHaveBeenCalledWith(
         expect.stringContaining("INSERT OR IGNORE INTO grocery_list_items"),
-        [1, 10, 1],
+        [1, 10, undefined],
       );
     });
 

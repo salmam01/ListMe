@@ -23,7 +23,7 @@ describe("ItemRepository", () => {
       const mockRows = [
         {
           id: 1,
-          sourceId: "null",
+          sourceId: null,
           name: "Apples",
           imageUrl: null,
           imagePath: null,
