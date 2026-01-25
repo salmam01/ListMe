@@ -11,6 +11,7 @@ export default function ItemDetailScreen() {
 
   const [newName, setNewName] = useState("");
   const [isModalVisible, setIsModalVisible] = useState(false);
+  const [expanded, setExpanded] = useState(false);
   const {
     selectedItem,
     deleteItemById,
@@ -85,17 +86,29 @@ export default function ItemDetailScreen() {
   return (
     <View style={styles.container}>
       {isError && <ErrorBanner message={errorMessage} />}
-      <Text style={styles.text}>{selectedItem.name}</Text>
+      <Text style={styles.text} numberOfLines={expanded ? undefined : 2}>
+        {selectedItem.name}
+      </Text>
 
-      <Image
-        source={
-          selectedItem.imagePath
-            ? { uri: selectedItem.imagePath }
-            : require("../../assets/Placeholder.png")
-        }
-        style={styles.image}
-        resizeMode="cover"
-      />
+      {selectedItem.name.length > 60 && (
+        <Pressable onPress={() => setExpanded((v) => !v)}>
+          <Text style={styles.more}>
+            {expanded ? "show less" : "show more"}
+          </Text>
+        </Pressable>
+      )}
+
+      <View style={styles.imageContainer}>
+        <Image
+          source={
+            selectedItem.imagePath
+              ? { uri: selectedItem.imagePath }
+              : require("../../assets/Placeholder.png")
+          }
+          style={styles.image}
+          resizeMode="contain"
+        />
+      </View>
 
       {selectedItem.selfCreated !== undefined && (
         <Text style={styles.meta}>
@@ -140,10 +153,15 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   image: {
-    width: 220,
-    height: 220,
-    borderRadius: 12,
-    marginBottom: 20,
+    width: 300,
+    height: 300,
+    borderRadius: 2,
+  },
+  imageContainer: {
+    backgroundColor: "#e1e1e1",
+    borderRadius: 14,
+    padding: 8,
+    marginVertical: 16,
   },
   text: {
     fontSize: 30,
@@ -166,7 +184,7 @@ const styles = StyleSheet.create({
     color: "#f00",
   },
   Button: {
-    marginTop: 20,
+    marginTop: 10,
     backgroundColor: "#FE9F4D",
     borderWidth: 2,
     borderRadius: 15,
@@ -188,5 +206,10 @@ const styles = StyleSheet.create({
     padding: 10,
     paddingHorizontal: 25,
     width: "60%",
+  },
+  more: {
+    color: "#FFD27D",
+    fontSize: 14,
+    marginBottom: 0,
   },
 });
