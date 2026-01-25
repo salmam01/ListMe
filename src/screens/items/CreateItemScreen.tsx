@@ -7,71 +7,25 @@ import {
   Alert,
   ScrollView,
 } from "react-native";
+import { createCustomItem } from "../../database/repositories/ItemRepository";
 import { useItemContext } from "../../states/contexts/ItemContext";
+import { ImageService } from "../../services/images/ImageService";
 import ErrorBanner from "../components/banners/ErrorBanner";
 import ImagePickerField from "../components/lists/ImagePicker";
 import ConfirmCancelButtons from "../components/buttons/ConfirmCancelButtons";
-import { ImageService } from "../../services/images/ImageService";
-import { createCustomItem } from "../../database/repositories/ItemRepository";
-import { useItemContext } from "../../states/contexts/ItemContext";
-import ErrorBanner from "../components/banners/ErrorBanner";
 
 export default function CreateItemScreen({ navigation }: any) {
   const [itemName, setItemName] = useState("");
   const [imagePath, setImagePath] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
 
-  const {
-    isError,
-    setIsError,
-    errorMessage,
-    setErrorMessage,
-  } = useItemContext();
-
-  const handleTakePhoto = async () => {
-    setIsError(false);
-    try {
-      const path = await ImageService.takePhoto();
-      if (path) {
-        setImagePath(path);
-      }
-
-    } catch (error) {
-      Alert.alert("Error", "Camera could not be opened");
-      console.error("An error occurred while taking a photo: ", error);
-      setErrorMessage("An error occurred.");
-      setIsError(true);
-    }
-  };
-
-  const handlePickFromGallery = async () => {
-    setIsError(false);
-    try {
-      const path = await ImageService.pickImageFromGallery();
-      if (path) {
-        setImagePath(path);
-      }
-
-    } catch (error) {
-      Alert.alert("Error", "Gallery could not be opened");
-      console.error("An error occurred while picking an image from the gallery: ", error);
-      setErrorMessage("An error occurred.");
-      setIsError(true);
-    }
-  };
-
-  const handleRemovePhoto = () => {
-    setImagePath(null);
-  };
   const { isError, setIsError, errorMessage, setErrorMessage } =
     useItemContext();
 
   const handleCreateItem = async () => {
     setIsError(false);
 
-
     if (!itemName.trim()) {
-      console.log("Empty item name.");
       Alert.alert("Error", "Please enter a name for the item");
       return;
     }
@@ -86,13 +40,11 @@ export default function CreateItemScreen({ navigation }: any) {
           onPress: () => navigation.goBack(),
         },
       ]);
-
     } catch (error) {
       Alert.alert("Error", "Item could not be created");
-      console.error("An error occured while creating a new item: ", error);
+      console.error(error);
       setErrorMessage("An error occurred.");
       setIsError(true);
-
     } finally {
       setIsLoading(false);
     }
@@ -128,7 +80,8 @@ export default function CreateItemScreen({ navigation }: any) {
 
   return (
     <ScrollView style={styles.container}>
-      {isError && <ErrorBanner message={errorMessage}/>}
+      {isError && <ErrorBanner message={errorMessage} />}
+
       <View style={styles.content}>
         <Text style={styles.headtext}>Create new Item</Text>
 

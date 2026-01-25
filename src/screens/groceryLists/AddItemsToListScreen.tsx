@@ -62,6 +62,7 @@ export default function AddItemsToListScreen() {
                 }
                 else {
                     const result = await searchForItems(query);
+                    
                     if (result.length == 0) {
                         setNoItemsFound(true);
                     }
@@ -217,7 +218,7 @@ export default function AddItemsToListScreen() {
 
                 // Return to ListDetailScreen & don't forget to clear selected list when user exits 
                 refreshListItems(selectedList.id);
-                navigator.navigate('ListDetailScreen');
+                navigator.replace('ListDetailScreen');
             }
 
         } catch (err) {
