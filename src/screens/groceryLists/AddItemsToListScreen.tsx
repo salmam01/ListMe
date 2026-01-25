@@ -69,6 +69,7 @@ export default function AddItemsToListScreen() {
 
                     setItems(result);
                 }
+                prevQuery.current = query;
 
             } catch (err) {
                 setIsError(true);
@@ -78,7 +79,6 @@ export default function AddItemsToListScreen() {
 
             } finally {
                 setIsLoading(false);
-                prevQuery.current = query;
             }
     
         }, 1000);
@@ -111,7 +111,7 @@ export default function AddItemsToListScreen() {
         );
     };
 
-    const createNewGroceryList = async () => {
+    const onCreateClicked = async () => {
         if (selectedItems.length == 0) return;
         setIsError(false);
         setIsLoading(true);
@@ -119,106 +119,11 @@ export default function AddItemsToListScreen() {
         try {
             // If no list is selected, we are creating a new list
             if (!selectedList) {
-                //  Create new GroceryList
-                const newList = await createGroceryList(newListName);
+                await createNewGroceryList();
                 
-                //  Create new Items and retrieve DB entities
-                const dbItemList = await Promise.all(
-                    selectedItems.map(async item =>{
-                        let imagePath: string | null = null;
-    
-                        if (item.imageUrl) {
-                            imagePath = await ImageService.saveImageFromUrl(item.imageUrl);
-                        }
-                        return upsertItem({
-                            sourceId: item.sourceId,
-                            name: item.name,
-                            imageUrl: item.imageUrl,
-                            imagePath: imagePath,
-                            selfCreated: item.selfCreated
-                        })
-                    })
-                );
-    
-                //  Create a new GroceryListEntry
-                await Promise.all(
-                selectedItems.map(async selectedItem => {
-                    const dbItem = dbItemList.find(
-                    dbItem => dbItem.sourceId === selectedItem.sourceId
-                    );
-
-                    if (!dbItem) return;
-
-                    await addItemToList(
-                        newList.id,
-                        dbItem.id,
-                        selectedItem.quantity
-                    );
-                })
-                );
-                
-                //  Refresh UI & return to main screen
-                await refreshLists();
-                navigator.navigate('MainListsScreen');
-
             // If a list is selected, we are adding items, not creating a new list
             } else {
-                // Add items to database
-                const dbItemList = await Promise.all(
-                    selectedItems.map(async item =>{
-                        let imagePath: string | null = null;
-    
-                        if (item.imageUrl) {
-                            imagePath = await ImageService.saveImageFromUrl(item.imageUrl);
-                        }
-                        return upsertItem({
-                            sourceId: item.sourceId,
-                            name: item.name,
-                            imageUrl: item.imageUrl,
-                            imagePath: imagePath,
-                            selfCreated: item.selfCreated
-                        })
-                    })
-                );
-
-                // Check if items already exists in in grocery list enty  
-                await Promise.all(
-                    dbItemList.map(async item => {
-                        const existingEntry = await checkIfItemInList(selectedList.id, item.id);
-
-                        if (existingEntry) {
-                            // If item is already in list, increment quantity
-                            const selectedItem = selectedItems.find(
-                                si => si.sourceId === item.sourceId
-                            );
-
-                            const addedQuantity = selectedItem?.quantity ?? 1;
-
-                            await updateQuantity(
-                                existingEntry.id,
-                                existingEntry.quantity + addedQuantity
-                            );
-
-                        } else {
-                            // If item not in list, add new entry
-                            const selectedItem = selectedItems.find(
-                                si => si.sourceId === item.sourceId
-                            );
-
-                            const quantity = selectedItem?.quantity ?? 1;
-
-                            await addItemToList(
-                                selectedList.id,
-                                item.id,
-                                quantity
-                            );
-                        }
-                    })
-                );
-
-                // Return to ListDetailScreen & don't forget to clear selected list when user exits 
-                refreshListItems(selectedList.id);
-                navigator.replace('ListDetailScreen');
+                await addToExistingList();
             }
 
         } catch (err) {
@@ -231,6 +136,109 @@ export default function AddItemsToListScreen() {
             setSelectedItems([]);
             setNewListName('');
         }
+    };
+
+    const createNewGroceryList = async() => {
+        //  Create new GroceryList
+        const newList = await createGroceryList(newListName);
+        
+        //  Create new Items and retrieve DB entities
+        const dbItemList = await Promise.all(
+            selectedItems.map(async item =>{
+                let imagePath: string | null = null;
+
+                if (item.imageUrl) {
+                    imagePath = await ImageService.saveImageFromUrl(item.imageUrl);
+                }
+                return upsertItem({
+                    sourceId: item.sourceId,
+                    name: item.name,
+                    imageUrl: item.imageUrl,
+                    imagePath: imagePath,
+                    selfCreated: item.selfCreated
+                })
+            })
+        );
+
+        //  Create a new GroceryListEntry
+        await Promise.all(
+        selectedItems.map(async selectedItem => {
+            const dbItem = dbItemList.find(
+            dbItem => dbItem.sourceId === selectedItem.sourceId
+            );
+
+            if (!dbItem) return;
+
+            await addItemToList(
+                newList.id,
+                dbItem.id,
+                selectedItem.quantity
+            );
+        })
+        );
+        
+        //  Refresh UI & return to main screen
+        await refreshLists();
+        navigator.navigate('MainListsScreen');
+    };
+
+    const addToExistingList = async() => {
+        // Add items to database
+        const dbItemList = await Promise.all(
+            selectedItems.map(async item =>{
+                let imagePath: string | null = null;
+
+                if (item.imageUrl) {
+                    imagePath = await ImageService.saveImageFromUrl(item.imageUrl);
+                }
+                return upsertItem({
+                    sourceId: item.sourceId,
+                    name: item.name,
+                    imageUrl: item.imageUrl,
+                    imagePath: imagePath,
+                    selfCreated: item.selfCreated
+                })
+            })
+        );
+
+        // Check if items already exists in in grocery list enty  
+        await Promise.all(
+            dbItemList.map(async item => {
+                const existingEntry = await checkIfItemInList(selectedList.id, item.id);
+
+                if (existingEntry) {
+                    // If item is already in list, increment quantity
+                    const selectedItem = selectedItems.find(
+                        si => si.sourceId === item.sourceId
+                    );
+
+                    const addedQuantity = selectedItem?.quantity ?? 1;
+
+                    await updateQuantity(
+                        existingEntry.id,
+                        existingEntry.quantity + addedQuantity
+                    );
+
+                } else {
+                    // If item not in list, add new entry
+                    const selectedItem = selectedItems.find(
+                        si => si.sourceId === item.sourceId
+                    );
+
+                    const quantity = selectedItem?.quantity ?? 1;
+
+                    await addItemToList(
+                        selectedList.id,
+                        item.id,
+                        quantity
+                    );
+                }
+            })
+        );
+
+        // Return to ListDetailScreen & don't forget to clear selected list when user exits 
+        refreshListItems(selectedList.id);
+        navigator.replace('ListDetailScreen');
     };
 
     useFocusEffect(
@@ -268,7 +276,7 @@ export default function AddItemsToListScreen() {
             <CreateListButton 
                 isDisabled={isLoading || selectedItems.length === 0}
                 action={selectedList ? "Add Items" : "Create"}
-                onClick={createNewGroceryList}
+                onClick={onCreateClicked}
             />
         </View>
     );

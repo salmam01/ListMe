@@ -141,10 +141,8 @@ export async function searchForSelfCreatedItems(query: string): Promise<ItemEnti
     selfCreated: row.selfCreated
   }));
 }
-
-// Insert or update item based on API ID or update existing
 export async function upsertItem(item: {
-  sourceId: string,
+  sourceId: string | null,
   name: string,
   imageUrl?: string,
   imagePath?: string,
@@ -152,22 +150,21 @@ export async function upsertItem(item: {
 }): Promise<ItemEntity> {
   const db = await getDb();
 
-  const existing = await getItemBySourceId(item.sourceId);
+  let existing: ItemEntity | null = null;
 
-  // Update existing item
+  if (item.sourceId) {
+    existing = await getItemBySourceId(item.sourceId);
+  } else if (item.selfCreated) {
+    existing = await db.getFirstAsync<ItemEntity>(
+      `SELECT * FROM items WHERE selfCreated = 1 AND name = ?;`,
+      [item.name]
+    );
+  }
+
   if (existing) {
     await db.runAsync(
-      `
-      UPDATE items
-      SET name = ?, imageUrl = ?, imagePath = ?
-      WHERE sourceId = ?;
-      `,
-      [
-        item.name,
-        item.imageUrl ?? null,
-        item.imagePath ?? null,
-        item.sourceId
-      ]
+      `UPDATE items SET name = ?, imageUrl = ?, imagePath = ? WHERE id = ?;`,
+      [item.name, item.imageUrl ?? null, item.imagePath ?? null, existing.id]
     );
 
     return {
@@ -178,18 +175,15 @@ export async function upsertItem(item: {
     };
   }
 
-  // Insert new item
   const result = await db.runAsync(
-    `
-    INSERT INTO items (sourceId, name, imageUrl, imagePath, selfCreated)
-    VALUES (?, ?, ?, ?, ?);
-    `,
+    `INSERT INTO items (sourceId, name, imageUrl, imagePath, selfCreated)
+     VALUES (?, ?, ?, ?, ?);`,
     [
       item.sourceId,
       item.name,
       item.imageUrl ?? null,
       item.imagePath ?? null,
-      item.selfCreated
+      item.selfCreated ? 1 : 0
     ]
   );
 

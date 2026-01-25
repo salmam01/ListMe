@@ -49,7 +49,6 @@ export default function ListItems({ items, onPurchasedToggle, increaseQuantity, 
                             />
                         </TouchableOpacity>
                         
-                        {/* TODO: Add item image path here */}
                         <Image
                             source={
                                 item.imagePath

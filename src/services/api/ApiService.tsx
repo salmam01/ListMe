@@ -24,12 +24,12 @@ export async function getQueryResults(query: string): Promise<ProductList> {
 
         if (!response.ok) {
             console.error("Failed to fetch query results: ", response.status);
-            return null;
+            throw new Error(`API error occurred: ${response.status}`);
         }
 
         return response.json();
     } catch (err) {
         console.error("Failed to fetch query results: ", err);
-        return null;
+        throw err;
     }
 }

@@ -1,46 +1,33 @@
-import React from "react";
-import {
-  ActivityIndicator,
-  FlatList,
-  StyleSheet,
-  Text,
-  View,
-  Image,
-} from "react-native";
-import { Item } from "../../../models/domain/Item";
+import React from 'react';
+import { ActivityIndicator, FlatList, StyleSheet, Text, View, Image } from 'react-native';
+import { Item } from '../../../models/domain/Item';
 
 type Props = {
   isLoading: boolean;
-  data?: Item[];
+  data: Item[];
   showImage?: boolean;
   noItemsFound?: boolean;
   onItemClicked: (item: Item) => void;
-};
+}
 
-export default function ItemsOverview({
-  isLoading,
-  data = [],
-  showImage,
-  noItemsFound,
-  onItemClicked,
-}: Props) {
+export default function ItemsOverview({ isLoading, data = [], showImage, noItemsFound, onItemClicked }: Props) {
   if (isLoading) {
     return (
       <View style={styles.loadingContainer}>
-        <ActivityIndicator size={"large"} color={"#5500dc"} />
+        <ActivityIndicator size={'large'} color={'#5500dc'} />
       </View>
     );
   }
-
+  
   if (noItemsFound) {
-    return (
+    return(
       <View style={styles.loadingContainer}>
         <Text style={styles.noItemsFoundText}>No Items found.</Text>
       </View>
     );
   }
 
-  if (data.length === 0) {
+  if (data.length === 0 && !noItemsFound) {
     return (
       <View style={styles.container}>
         <Text style={styles.placeholderText}>
@@ -57,11 +44,12 @@ export default function ItemsOverview({
         keyExtractor={(item) => item.id.toString()}
         contentContainerStyle={{
           paddingTop: 20,
-          paddingBottom: 90,
+          paddingBottom: 90
         }}
         extraData={data}
         renderItem={({ item }) => (
-          <View style={styles.itemContainer}>
+          <View 
+            style={styles.itemContainer}>
             {showImage && (
               <Image
                 source={
@@ -73,7 +61,10 @@ export default function ItemsOverview({
                 resizeMode="contain"
               />
             )}
-            <Text style={styles.itemName} onPress={() => onItemClicked(item)}>
+            <Text
+              style={styles.itemName}
+              onPress={() => onItemClicked(item)}
+            >
               {item.name}
             </Text>
           </View>
@@ -86,50 +77,50 @@ export default function ItemsOverview({
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
+    width: '100%'
   },
   loadingContainer: {
     flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center'
   },
   placeholderText: {
     fontSize: 20,
-    fontStyle: "italic",
+    fontStyle: 'italic',
     padding: 20,
-    color: "#cfcccc",
-    textAlign: "center",
+    color: '#cfcccc',
+    textAlign: 'center'
   },
   itemContainer: {
-    flexDirection: "row",
-    alignItems: "center",
-    width: "95%",
-    minWidth: "95%",
-    backgroundColor: "#FFFFFF",
+    flexDirection: 'row',
+    alignItems: 'center',
+    width: '100%',
+    minWidth: '95%',
+    backgroundColor: '#FFFFFF',
     borderWidth: 2,
-    borderColor: "#B0B0B0",
+    borderColor: '#B0B0B0',
     borderRadius: 50,
     marginVertical: 10,
     paddingHorizontal: 10,
-    paddingVertical: 12,
+    paddingVertical: 12
   },
   itemName: {
-    flex: 1,
     marginHorizontal: 5,
     fontSize: 18,
-    fontWeight: "500",
+    fontWeight: '500'
   },
   image: {
     width: 50,
     height: 50,
-    marginHorizontal: 5,
+    marginHorizontal: 5
   },
   noItemsFoundText: {
     fontSize: 20,
-    fontStyle: "italic",
+    fontStyle: 'italic',
     padding: 20,
-    color: "#cfcccc",
-    textAlign: "center",
-  },
+    color: '#cfcccc',
+    textAlign: 'center'
+  }
 });

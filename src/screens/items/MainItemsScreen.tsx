@@ -8,29 +8,29 @@ import ActionButton from "../components/buttons/ActionButton";
 import { deleteAllItems } from "../../database/repositories/ItemRepository";
 import ErrorBanner from "../components/banners/ErrorBanner";
 import ItemsOverview from "../components/lists/ItemsOverview";
-import { Item } from "../../models/domain/Item";
 import { searchForItemsInDb } from "../../services/search/SearchService";
+import { Item } from "../../models/domain/Item";
 import ItemSearchbar from "../components/searchbars/ItemSearchbar";
-
 
 export default function MainItemsScreen() {
   const navigator = useNavigation<ItemStackNav<"MainItemsScreen">>();
-  const {
-    items,
-    isLoading,
-    refreshItems,
-    setSelectedItem,
-    isError,
-    setIsError,
-    errorMessage,
-    setErrorMessage,
-    setIsLoading
-  } = useItemContext();
 
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState('');
   const prevQuery = useRef<string | null>(null);
   const [noItemsFound, setNoItemsFound] = useState(false);
   const [queryResults, setQueryResults] = useState<Item[]>([]);
+
+  const { 
+    items, 
+    refreshItems, 
+    setSelectedItem,
+    isLoading, 
+    setIsLoading,
+    isError,
+    setIsError,
+    errorMessage,
+    setErrorMessage 
+  } = useItemContext();
 
   useFocusEffect(
     useCallback(() => {
@@ -84,9 +84,11 @@ export default function MainItemsScreen() {
           text: "Delete",
           style: "destructive",
           onPress: async () => {
+
             try {
               await deleteAllItems();
               refreshItems();
+
             } catch (err) {
               console.error("Failed to delete all items from database: ", err);
               setErrorMessage("An error occurred.");
@@ -94,14 +96,15 @@ export default function MainItemsScreen() {
             }
           },
         },
-      ],
+      ]
     );
   };
 
   return (
     <View style={styles.container}>
-      {isError && <ErrorBanner message={errorMessage} />}
-      
+      {isError &&
+        <ErrorBanner message={errorMessage}/>
+      }
       <ItemSearchbar
         query={query}
         onQueryChange={setQuery}
@@ -111,6 +114,7 @@ export default function MainItemsScreen() {
           isLoading={isLoading}
           data={items}
           showImage={true}
+          noItemsFound={false}
           onItemClicked={(item) => {
             setSelectedItem(item);
             navigator.navigate("ItemDetailScreen");
@@ -128,27 +132,17 @@ export default function MainItemsScreen() {
           }}
         />
       )}
-
-      <ItemsOverview
-        isLoading={isLoading}
-        data={items}
-        showImage={true}
-        onItemClicked={(item) => {
-          setSelectedItem(item);
-          navigator.navigate("ItemDetailScreen");
-        }}
-      />
-
-      <ActionButton
+      <ActionButton 
         style={[styles.actionButton, styles.deleteButton]}
         action="delete"
-        onClick={deleteAllItemsFromDb}
+        onClick={deleteAllItemsFromDb} 
       />
-      <ActionButton
+      <ActionButton 
         style={[styles.actionButton, styles.addButton]}
         action="add"
-        onClick={() => navigator.navigate("CreateItemScreen")}
+        onClick={() => navigator.navigate("CreateItemScreen")} 
       />
+
     </View>
   );
 }
@@ -157,23 +151,23 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     alignItems: "center",
-    padding: 10,
+    padding: 10
   },
   actionButton: {
     width: 64,
     height: 64,
     borderRadius: 32,
-    backgroundColor: "#FE9F4D",
-    justifyContent: "center",
-    alignItems: "center",
+    backgroundColor: '#FE9F4D',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   deleteButton: {
-    position: "absolute",
+    position: 'absolute',
     bottom: 20,
     left: 20,
   },
   addButton: {
-    position: "absolute",
+    position: 'absolute',
     bottom: 20,
     right: 20,
   },

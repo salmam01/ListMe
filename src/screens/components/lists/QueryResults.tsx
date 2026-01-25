@@ -38,7 +38,11 @@ export default function QueryResults(
             data={items}
             contentContainerStyle={styles.listContainer}
             scrollEnabled={true}
-            keyExtractor={item => item.sourceId}
+            keyExtractor={item => {
+                if (item.sourceId) return `api-${item.sourceId}`;
+
+                if (item.id !== undefined && item.id !== null) return `local-${item.id}`;
+            }}
             renderItem={({ item }) => {
                 const selected = isSelected(item);
                 return (
