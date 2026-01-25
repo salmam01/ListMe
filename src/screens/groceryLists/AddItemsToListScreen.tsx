@@ -72,6 +72,7 @@ export default function AddItemsToListScreen() {
                 setNoItemsFound(true);
                 setErrorMessage("An error occurred.");
                 console.log("An error occurred while searching for query: ", err)
+                
             } finally {
                 setIsLoading(false);
                 prevQuery.current = query;

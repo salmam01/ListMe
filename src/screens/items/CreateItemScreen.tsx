@@ -34,9 +34,10 @@ export default function CreateItemScreen({ navigation }: any) {
       if (path) {
         setImagePath(path);
       }
+
     } catch (error) {
       Alert.alert("Error", "Camera could not be opened");
-      console.error(error);
+      console.error("An error occurred while taking a photo: ", error);
       setErrorMessage("An error occurred.");
       setIsError(true);
     }
@@ -49,9 +50,10 @@ export default function CreateItemScreen({ navigation }: any) {
       if (path) {
         setImagePath(path);
       }
+
     } catch (error) {
       Alert.alert("Error", "Gallery could not be opened");
-      console.error(error);
+      console.error("An error occurred while picking an image from the gallery: ", error);
       setErrorMessage("An error occurred.");
       setIsError(true);
     }
@@ -63,7 +65,9 @@ export default function CreateItemScreen({ navigation }: any) {
 
   const handleCreateItem = async () => {
     setIsError(false);
+
     if (!itemName.trim()) {
+      console.log("Empty item name.");
       Alert.alert("Error", "Please enter a name for the item");
       return;
     }
@@ -78,11 +82,13 @@ export default function CreateItemScreen({ navigation }: any) {
           onPress: () => navigation.goBack(),
         },
       ]);
+
     } catch (error) {
       Alert.alert("Error", "Item could not be created");
-      console.error(error);
+      console.error("An error occured while creating a new item: ", error);
       setErrorMessage("An error occurred.");
       setIsError(true);
+
     } finally {
       setIsLoading(false);
     }
@@ -105,7 +111,9 @@ export default function CreateItemScreen({ navigation }: any) {
           style: "cancel",
         },
       ]);
+
     } catch (error) {
+      console.error("An error occurred while selecting image source: ", error)
       setErrorMessage("An error occurred.");
       setIsError(true);
     }

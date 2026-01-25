@@ -92,8 +92,7 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
   },
   checkmark: {
-    marginRight: 10,
-    borderRadius: 15
+    marginRight: 5
   },
   textContainer: {
     flex: 1,
@@ -124,8 +123,8 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   image: {
-    width: 75,
-    height: 75,
+    width: 50,
+    height: 50,
     marginRight: 10
     }
 });

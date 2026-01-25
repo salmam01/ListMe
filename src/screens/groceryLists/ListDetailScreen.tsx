@@ -39,10 +39,12 @@ export default function ListDetailScreen() {
         try {
             const list = await getGroceryListById(selectedList.id);
             setSelectedList(mapEntityToGroceryList(list));
+
         } catch (err) {
             console.log("An error ocurred while refreshing grocery list information: ", err);
             setErrorMessage("An error occurred.");
             setIsError(true);
+            
         } finally {
             setIsLoading(false);
         }
@@ -61,6 +63,7 @@ export default function ListDetailScreen() {
             await updateGroceryListName(selectedList.id, newName);
             setModalVisible(false);
             refreshList();
+
         } catch (err) {
             console.log("An error ocurred while editing grocery list name: ", err);
             setErrorMessage("Failed to change grocery list name.");
@@ -91,6 +94,7 @@ export default function ListDetailScreen() {
                         await deleteGroceryList(selectedList.id);
                         navigator.navigate('MainListsScreen');
                         refreshLists();
+
                     } catch (err) {
                         console.log("An error ocurred while deleting grocery list: ", err);
                         setErrorMessage("Failed to delete grocery list.");
@@ -111,6 +115,7 @@ export default function ListDetailScreen() {
         try {
             await togglePurchased(itemId);
             refreshListItems(selectedList.id);
+
         } catch (err) {
             console.log("An error ocurred while setting item to purchased: ", err);
             setErrorMessage("An error occurred.");
@@ -124,6 +129,7 @@ export default function ListDetailScreen() {
         try {
             await removeItemFromList(itemId);
             refreshListItems(selectedList.id);
+
         } catch (err) {
             console.log("An error ocurred while deleting items from list: ", err);
             setErrorMessage("Failed to delete item from list.");

@@ -1,14 +1,16 @@
 import React from 'react';
 import { ActivityIndicator, FlatList, StyleSheet, Text, View } from 'react-native';
 import { Item } from '../../../models/domain/Item';
+import { Image } from 'react-native';
 
 type Props = {
   isLoading: boolean;
   items: Item[];
+  showImage?: boolean;
   onItemClicked: (item: Item) => void;
 }
 
-export default function ItemsOverview({ isLoading, items, onItemClicked }: Props) {
+export default function ItemsOverview({ isLoading, items, showImage, onItemClicked }: Props) {
   if (isLoading) {
     return (
         <View style={styles.loadingContainer}>
@@ -31,11 +33,22 @@ export default function ItemsOverview({ isLoading, items, onItemClicked }: Props
     <FlatList 
       data={items}
       renderItem={({item}) => 
-        <Text 
-          style={styles.item}
-          onPress={() => onItemClicked(item)}>
-            {item.name}
-        </Text>}
+        <View style={styles.itemContainer}>
+          <Image
+            source={
+              item.imagePath
+                ? { uri: item.imagePath } 
+                : require("../../../assets/Placeholder.png")
+            }
+            style={styles.image}
+            resizeMode="contain"
+          />
+          <Text 
+            style={styles.itemName}
+            onPress={() => onItemClicked(item)}>
+              {item.name}
+          </Text>
+        </View>}
     />
   );
 }
@@ -58,17 +71,26 @@ const styles = StyleSheet.create({
     color: '#cfcccc',
     textAlign: 'center'
   },
-  item: {
-    padding: 20,
-    marginTop: 20,
-    minWidth: 375,
-    fontSize: 25,
-    textAlign: 'center',
-    alignSelf: 'center',
+  itemContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    width: '100%',
+    minWidth: '95%',
     backgroundColor: '#FFFFFF',
-    fontWeight: '500',
     borderWidth: 2,
     borderColor: '#B0B0B0',
-    borderRadius: 50
+    borderRadius: 50,
+    marginVertical: 10,
+    paddingHorizontal: 10,
+    paddingVertical: 12
   },
+  itemName: {
+    fontSize: 18,
+    fontWeight: '400'
+  },
+  image: {
+    width: 50,
+    height: 50,
+    marginRight: 10
+  }
 });

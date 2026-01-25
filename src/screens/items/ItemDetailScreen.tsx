@@ -89,7 +89,9 @@ const saveNewName = async () => {
 
   return (
     <View style={styles.container}>
-      {isError && <ErrorBanner message={errorMessage}/>}
+      {isError && 
+        <ErrorBanner message={errorMessage}/>
+      }
       <Text style={styles.text}>{selectedItem.name}</Text>
 
       <Image
