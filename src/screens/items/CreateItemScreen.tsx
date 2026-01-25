@@ -3,18 +3,15 @@ import {
   View,
   Text,
   TextInput,
-  TouchableOpacity,
-  Image,
   StyleSheet,
   Alert,
-  ActivityIndicator,
   ScrollView,
 } from "react-native";
-import { ImageService } from "../../services/images/ImageService";
 import { createCustomItem } from "../../database/repositories/ItemRepository";
 import { useItemContext } from "../../states/contexts/ItemContext";
 import ErrorBanner from "../components/banners/ErrorBanner";
 import ImagePickerField from "../components/lists/ImagePicker";
+import ConfirmCancelButtons from "../components/buttons/ConfirmCancelButtons";
 
 export default function CreateItemScreen({ navigation }: any) {
   const [itemName, setItemName] = useState("");
@@ -81,31 +78,12 @@ export default function CreateItemScreen({ navigation }: any) {
           />
         </View>
 
-        <View style={styles.buttonContainer}>
-          <TouchableOpacity
-            style={[styles.Button]}
-            onPress={() => navigation.goBack()}
-            disabled={isLoading}
-          >
-            <Text>Cancel</Text>
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            style={[
-              styles.Button,
-              ,
-              (!itemName.trim() || isLoading) && styles.buttonDisabled,
-            ]}
-            onPress={handleCreateItem}
-            disabled={!itemName.trim() || isLoading}
-          >
-            {isLoading ? (
-              <ActivityIndicator color="#fff" />
-            ) : (
-              <Text>Create</Text>
-            )}
-          </TouchableOpacity>
-        </View>
+        <ConfirmCancelButtons
+          confirmLabel="Create"
+          onCancel={() => navigation.goBack()}
+          onConfirm={handleCreateItem}
+          disabled={!itemName.trim() || isLoading}
+        />
       </View>
     </ScrollView>
   );
@@ -114,17 +92,6 @@ export default function CreateItemScreen({ navigation }: any) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-  },
-  Button: {
-    flex: 1,
-    marginTop: 20,
-    backgroundColor: "#FE9F4D",
-    borderWidth: 2,
-    borderRadius: 15,
-    borderColor: "#f8d4afa6",
-    justifyContent: "center",
-    alignItems: "center",
-    paddingVertical: 12,
   },
   content: {
     padding: 20,
@@ -153,13 +120,5 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     padding: 12,
     fontSize: 16,
-  },
-  buttonContainer: {
-    flexDirection: "row",
-    gap: 12,
-  },
-  buttonDisabled: {
-    backgroundColor: "#ffffff",
-    opacity: 0.7,
   },
 });

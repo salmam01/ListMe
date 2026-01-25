@@ -4,6 +4,7 @@ import { useRoute, useNavigation } from "@react-navigation/native";
 import { useItemContext } from "../../states/contexts/ItemContext";
 import ImagePickerField from "../components/lists/ImagePicker";
 import ErrorBanner from "../components/banners/ErrorBanner";
+import ConfirmCancelButtons from "../components/buttons/ConfirmCancelButtons";
 
 export default function EditItemImageScreen() {
   const navigation = useNavigation();
@@ -38,16 +39,18 @@ export default function EditItemImageScreen() {
       setErrorMessage("Could not save image");
       setIsError(true);
     } finally {
-      setIsSaving(false);
+      setIsSaving(false)
     }
   };
 
   return (
     <View style={styles.container}>
-        <Text style={styles.text}>ItemName: {selectedItem.name}</Text>
+      <Text style={styles.labelMiddle}>ItemName:</Text>
+      <Text style={styles.text}>{selectedItem.name}</Text>
+
       {isError && <ErrorBanner message={errorMessage} />}
 
-      <Text style={styles.title}>Edit Picture</Text>
+      <Text style={styles.label}>Edit Picture</Text>
 
       <ImagePickerField
         imagePath={imagePath}
@@ -59,51 +62,21 @@ export default function EditItemImageScreen() {
         }}
       />
 
-      <View style={styles.buttons}>
-        <Pressable style={styles.cancel} onPress={() => navigation.goBack()}>
-          <Text>Cancel</Text>
-        </Pressable>
-
-        <Pressable
-          style={styles.save}
-          onPress={handleSave}
-          disabled={isSaving}
-        >
-          <Text>Save</Text>
-        </Pressable>
-      </View>
+      <ConfirmCancelButtons
+        confirmLabel="Save"
+        onCancel={() => navigation.goBack()}
+        onConfirm={handleSave}
+        disabled={isSaving}
+      />
     </View>
   );
 }
 const styles = StyleSheet.create({
   container: {
-    flex: 1,    
+    flex: 1,
     padding: 16,
-    
-
-    },
-  title: {
-    fontSize: 24,   
-    fontWeight: "bold",
-    marginBottom: 16,
-    },
-    buttons: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    marginTop: 24,
-    },
-    cancel: {
-
-    padding: 12,
-    backgroundColor: "#ccc",
-    borderRadius: 8,
-    },
-    save: {
-    padding: 12,
-    backgroundColor: "#FE9F4D",
-    borderRadius: 8,
-    },
-      Button: {
+  },
+  Button: {
     marginTop: 20,
     backgroundColor: "#FE9F4D",
     borderWidth: 2,
@@ -114,11 +87,24 @@ const styles = StyleSheet.create({
     padding: 10,
     paddingHorizontal: 25,
     width: "60%",
-  },  text: {
+  },
+  text: {
     fontSize: 30,
     fontWeight: "600",
     margin: 5,
     color: "#FE9F4D",
     textAlign: "center",
+  },
+  label: {
+    fontSize: 16,
+    fontWeight: "600",
+    marginVertical: 10,
+    color: "#FE9F4D",
+  },  
+  labelMiddle: {
+    fontSize: 16,
+    fontWeight: "600",
+    textAlign: "center",
+    color: "#FE9F4D",
   },
 });
