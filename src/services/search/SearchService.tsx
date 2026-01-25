@@ -1,4 +1,4 @@
-import { searchForAllItems, searchSelfCreatedForItems } from "../../database/repositories/ItemRepository";
+import { searchForAllItems, searchForSelfCreatedItems } from "../../database/repositories/ItemRepository";
 import { Item } from "../../models/domain/Item";
 import { getQueryResults } from "../api/ApiService";
 import { mapDtoToItem } from "../utils/DtoMapper";
@@ -17,7 +17,7 @@ export async function searchForItems(query: string): Promise<Item[]> {
         }
     
         // Fetch only self-created results from Database
-        const dbItems = await searchSelfCreatedForItems(query) || [];
+        const dbItems = await searchForSelfCreatedItems(query) || [];
         const mappedDbItems = mapEntitiesToItems(dbItems);
 
         if (mappedDbItems.length === 0) {

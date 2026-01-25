@@ -1,14 +1,15 @@
 import React, { useCallback, useEffect } from 'react';
-import ListsOverview from '../components/lists/ListsOverview';
 import { View, StyleSheet } from 'react-native';
-import ActionButton from '../components/buttons/ActionButton';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { useGroceryListContext } from '../../states/contexts/GroceryListContext';
 import { GroceryListNav } from '../../navigation/stack/GroceryListNavigator';
 import { GroceryList } from '../../models/domain/GroceryList';
-import ErrorBanner from '../components/banners/ErrorBanner';
 import { Alert } from 'react-native';
 import { deleteAllGroceryLists } from '../../database/repositories/GroceryListRepository';
+import ListsOverview from '../components/lists/ListsOverview';
+import ActionButton from '../components/buttons/ActionButton';
+import ErrorBanner from '../components/banners/ErrorBanner';
+
 
 export default function MainListsScreen() {
   const navigator = useNavigation<GroceryListNav<'MainListsScreen'>>();

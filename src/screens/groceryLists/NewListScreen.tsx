@@ -1,9 +1,10 @@
 import { View, Text, StyleSheet } from "react-native";
-import CreateListButton from "../components/buttons/CreateListButton";
-import ListNameForm from "../components/forms/ListNameForm";
 import { useNavigation } from "@react-navigation/native";
 import { GroceryListNav } from "../../navigation/stack/GroceryListNavigator";
 import { useGroceryListContext } from '../../states/contexts/GroceryListContext';
+import CreateListButton from "../components/buttons/CreateListButton";
+import ListNameForm from "../components/forms/ListNameForm";
+
 
 export default function NewListScreen() {
   const navigator = useNavigation<GroceryListNav<'NewListScreen'>>();

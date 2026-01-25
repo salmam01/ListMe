@@ -1,16 +1,16 @@
 import React, { useState } from 'react';
 import { Alert, StyleSheet, View } from 'react-native';
-import ListDetails from '../components/ListDetails';
-import ListItems from '../components/lists/ListItems';
-import ActionButton from '../components/buttons/ActionButton';
 import { useNavigation } from '@react-navigation/native';
 import { GroceryListNav } from '../../navigation/stack/GroceryListNavigator';
 import { deleteGroceryList, getGroceryListById, updateGroceryListName } from '../../database/repositories/GroceryListRepository';
 import { removeItemFromList, togglePurchased } from '../../database/repositories/GroceryListEntryRepository';
-import ChangeNameModal from '../components/modals/ChangeNameModal';
 import { mapEntityToGroceryList } from '../../services/utils/EntityMapper';
-import ErrorBanner from '../components/banners/ErrorBanner';
 import { useGroceryListContext } from '../../states/contexts/GroceryListContext';
+import ListDetails from '../components/ListDetails';
+import ChangeNameModal from '../components/modals/ChangeNameModal';
+import ListItems from '../components/lists/ListItems';
+import ActionButton from '../components/buttons/ActionButton';
+import ErrorBanner from '../components/banners/ErrorBanner';
 
 
 export default function ListDetailScreen() {
@@ -44,7 +44,7 @@ export default function ListDetailScreen() {
             console.log("An error ocurred while refreshing grocery list information: ", err);
             setErrorMessage("An error occurred.");
             setIsError(true);
-            
+
         } finally {
             setIsLoading(false);
         }
@@ -106,7 +106,7 @@ export default function ListDetailScreen() {
     };
 
     const addItemsToList = async() => {
-
+        navigator.navigate('AddItemsToListScreen');
     };
 
     const toggleItemPurchased = async(itemId: number) => {
@@ -167,7 +167,7 @@ export default function ListDetailScreen() {
                     action='add'
                     style={styles.actionButton}
                     textStyle={styles.actionButtonText}
-                    onClick={addItemsToList} // TODO: add items to already existing grocery list
+                    onClick={addItemsToList}
                 />
             </View>
         </View>

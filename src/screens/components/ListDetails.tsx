@@ -40,10 +40,11 @@ const styles = StyleSheet.create({
   buttonContainer: {
     alignContent: 'center',
     flexDirection: 'row',
-    margin: 20,
+    margin: 20
   },
   title: {
     textAlign: 'left',
+    fontWeight: '600',
     fontSize: 25,
     marginHorizontal: 30
   }

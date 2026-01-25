@@ -30,8 +30,14 @@ export default function ListItems({ items, onPurchasedToggle, onDelete }: Props)
                 scrollEnabled={true}
                 keyExtractor={(item) => item.entryId.toString()}
                 extraData={items}
+                contentContainerStyle={{
+                    paddingTop: 20,
+                    paddingBottom: 90
+                }}
                 renderItem={({ item }) => 
-                    <View style={styles.itemContainer}>
+                    <View style={
+                        [styles.itemContainer, item.purchased && styles.itemContainerPurchased]
+                    }>
                         <TouchableOpacity onPress={() => onPurchasedToggle(item.entryId)}>
                             <Icon
                                 name={item.purchased ? 'check-box' : 'check-box-outline-blank'}
@@ -76,7 +82,7 @@ export default function ListItems({ items, onPurchasedToggle, onDelete }: Props)
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    paddingHorizontal: 10,
+    paddingHorizontal: 10
   },
   itemContainer: {
     flexDirection: 'row',
@@ -89,7 +95,11 @@ const styles = StyleSheet.create({
     borderRadius: 50,
     marginVertical: 10,
     paddingHorizontal: 10,
-    paddingVertical: 12,
+    paddingVertical: 12
+  },
+  itemContainerPurchased: {
+    backgroundColor: '#666666',
+    borderColor: '#8b8b8b'
   },
   checkmark: {
     marginRight: 5

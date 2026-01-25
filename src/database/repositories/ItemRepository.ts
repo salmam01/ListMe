@@ -120,7 +120,7 @@ export async function searchForAllItems(query: string): Promise<ItemEntity[]> {
 
 
 // Returns search results for query containing only self created items
-export async function searchSelfCreatedForItems(query: string): Promise<ItemEntity[]> {
+export async function searchForSelfCreatedItems(query: string): Promise<ItemEntity[]> {
   const db = await getDb();
 
   const rows = await db.getAllAsync<any>(

@@ -13,9 +13,9 @@ type Props = {
 export default function ItemsOverview({ isLoading, data: items, showImage, onItemClicked }: Props) {
   if (isLoading) {
     return (
-        <View style={styles.loadingContainer}>
-            <ActivityIndicator size={'large'} color={'#5500dc'}/>
-        </View>
+      <View style={styles.loadingContainer}>
+        <ActivityIndicator size={'large'} color={'#5500dc'}/>
+      </View>
     );
   }
   
@@ -30,27 +30,36 @@ export default function ItemsOverview({ isLoading, data: items, showImage, onIte
   }
   
   return (
-    <FlatList 
-      data={items}
-      renderItem={({item}) => 
-        <View style={styles.itemContainer}>
-          {showImage && <Image
-            source={
-              item.imagePath
-                ? { uri: item.imagePath } 
-                : require("../../../assets/Placeholder.png")
-            }
-            style={styles.image}
-            resizeMode="contain"
-          />}
-          <Text 
-            style={styles.itemName}
-            onPress={() => onItemClicked(item)}>
-              {item.name}
-          </Text>
-        </View>}
-    />
-  );
+    <View style={styles.container}>
+      <FlatList 
+        data={items}
+        scrollEnabled={true}
+        keyExtractor={(item) => item.id.toString()}
+        contentContainerStyle={{
+          paddingTop: 20,
+          paddingBottom: 90
+        }}
+        extraData={items}
+        renderItem={({item}) => 
+          <View style={styles.itemContainer}>
+            {showImage && <Image
+              source={
+                item.imagePath
+                  ? { uri: item.imagePath } 
+                  : require("../../../assets/Placeholder.png")
+              }
+              style={styles.image}
+              resizeMode="contain"
+            />}
+            <Text 
+              style={styles.itemName}
+              onPress={() => onItemClicked(item)}>
+                {item.name}
+            </Text>
+          </View>}
+        />
+      </View>
+    );
 }
 
 const styles = StyleSheet.create({
