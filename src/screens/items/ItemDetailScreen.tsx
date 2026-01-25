@@ -92,56 +92,60 @@ export default function ItemDetailScreen() {
 
       {selectedItem.name.length > 60 && (
         <Pressable onPress={() => setExpanded((v) => !v)}>
-          <Text style={styles.more}>
+          <Text style={styles.showMore}>
             {expanded ? "show less" : "show more"}
           </Text>
         </Pressable>
       )}
+      <View style={styles.actionsContainer}>
+        <View style={styles.imageContainer}>
+          <Image
+            source={
+              selectedItem.imagePath
+                ? { uri: selectedItem.imagePath }
+                : require("../../assets/Placeholder.png")
+            }
+            style={styles.image}
+            resizeMode="contain"
+          />
+        </View>
 
-      <View style={styles.imageContainer}>
-        <Image
-          source={
-            selectedItem.imagePath
-              ? { uri: selectedItem.imagePath }
-              : require("../../assets/Placeholder.png")
-          }
-          style={styles.image}
-          resizeMode="contain"
-        />
+        {selectedItem.selfCreated !== undefined && (
+          <Text style={styles.meta}>
+            Source:{" "}
+            {selectedItem.selfCreated ? "✍️ Created by me" : "🌐 Online source"}
+          </Text>
+        )}
+
+        <View style={styles.actionRow}>
+          <Pressable style={styles.Button} onPress={openModal}>
+            <Text>Change Name</Text>
+          </Pressable>
+
+          <ChangeNameModal
+            newName={newName}
+            setNewName={setNewName}
+            saveNewName={saveNewName}
+            closeModal={closeModal}
+            isModalVisible={isModalVisible}
+          />
+
+          <Pressable
+            style={styles.Button}
+            onPress={() =>
+              navigation.navigate("EditItemImageScreen", {
+                itemId: selectedItem.id,
+              })
+            }
+          >
+            <Text>Edit Picture</Text>
+          </Pressable>
+        </View>
+
+        <Pressable style={styles.deleteButton} onPress={confirmDelete}>
+          <Text>Delete Item</Text>
+        </Pressable>
       </View>
-
-      {selectedItem.selfCreated !== undefined && (
-        <Text style={styles.meta}>
-          Source: {selectedItem.selfCreated ? "Self Created Item" : "API"}
-        </Text>
-      )}
-
-      <Pressable style={styles.Button} onPress={openModal}>
-        <Text>Change Name</Text>
-      </Pressable>
-
-      <ChangeNameModal
-        newName={newName}
-        setNewName={setNewName}
-        saveNewName={saveNewName}
-        closeModal={closeModal}
-        isModalVisible={isModalVisible}
-      />
-
-      <Pressable
-        style={styles.Button}
-        onPress={() =>
-          navigation.navigate("EditItemImageScreen", {
-            itemId: selectedItem.id,
-          })
-        }
-      >
-        <Text>Edit Picture</Text>
-      </Pressable>
-
-      <Pressable style={styles.deleteButton} onPress={confirmDelete}>
-        <Text>Delete Item</Text>
-      </Pressable>
     </View>
   );
 }
@@ -172,7 +176,8 @@ const styles = StyleSheet.create({
   },
   meta: {
     fontSize: 14,
-    color: "#666",
+    paddingBottom: 10,
+    color: "#575757",
   },
   center: {
     flex: 1,
@@ -184,7 +189,9 @@ const styles = StyleSheet.create({
     color: "#f00",
   },
   Button: {
-    marginTop: 10,
+    flex: 1,
+    height: 50,
+    marginTop:5,
     backgroundColor: "#FE9F4D",
     borderWidth: 2,
     borderRadius: 15,
@@ -193,10 +200,10 @@ const styles = StyleSheet.create({
     alignItems: "center",
     padding: 10,
     paddingHorizontal: 25,
-    width: "60%",
   },
   deleteButton: {
-    marginTop: 20,
+    height: 50,
+    marginTop: 12,
     backgroundColor: "#E6E3FA",
     borderWidth: 2,
     borderRadius: 15,
@@ -205,10 +212,20 @@ const styles = StyleSheet.create({
     alignItems: "center",
     padding: 10,
     paddingHorizontal: 25,
-    width: "60%",
   },
-  more: {
-    color: "#FFD27D",
+
+  actionsContainer: {
+    width: "100%",
+    alignItems: "center",
+  },
+
+  actionRow: {
+    flexDirection: "row",
+    gap: 12,
+    width: "90%",
+  },
+  showMore: {
+    color: "#69c5fb",
     fontSize: 14,
     marginBottom: 0,
   },
