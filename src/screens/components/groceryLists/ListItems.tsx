@@ -7,17 +7,16 @@ import Icon from 'react-native-vector-icons/MaterialIcons';
 
 type Props = {
     items: Item[];
-    onItemClick: (selectedItem: Item) => void;
     onPurchasedToggle: (itemId: number) => void;
     onDelete: (itemId: number) => void;
 };
 
-export default function ListItems({ items, onItemClick, onPurchasedToggle, onDelete }: Props) {
+export default function ListItems({ items, onPurchasedToggle, onDelete }: Props) {
     if (items.length == 0) {
         return (
             <View style={styles.container}>
                 <Text style={styles.placeholderText}>
-                    No Items in list. Click "+" to add one!
+                    No items in grocery list. Click "+" to add some!
                 </Text>
             </View>
         );
@@ -27,6 +26,9 @@ export default function ListItems({ items, onItemClick, onPurchasedToggle, onDel
         <View style={styles.container}>
             <FlatList 
                 data={items}
+                scrollEnabled={true}
+                keyExtractor={(item) => item.id.toString()}
+                extraData={items}
                 renderItem={({ item }) => 
                     <View style={styles.itemContainer}>
                         <TouchableOpacity onPress={() => onPurchasedToggle(item.id)}>
@@ -41,10 +43,8 @@ export default function ListItems({ items, onItemClick, onPurchasedToggle, onDel
                         {/* TODO: Add item image path here */}
 
                         <View style={styles.textContainer}>
-                            <Text 
-                                style={styles.itemName}
-                                onPress={() => onItemClick(item)}>
-                                    {item.name}
+                            <Text style={styles.itemName}>
+                                {item.name}
                             </Text>
                             <Text
                                 style={styles.quantityText}>

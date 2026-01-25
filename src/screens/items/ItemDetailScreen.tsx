@@ -1,27 +1,24 @@
 import React, { useState } from "react";
-import {
-  View,
-  Text,
-  StyleSheet,
-  Image,
-  Alert,
-  Pressable,
-} from "react-native";
+import { View, Text, StyleSheet, Image, Alert, Pressable } from "react-native";
 import { useItemContext } from "../../contexts/ItemContext";
 import { useNavigation } from "@react-navigation/native";
 import ChangeNameModal from "../components/ChangeNameModal";
+import ErrorToast from "../components/ErrorToast";
 
 export default function ItemDetailScreen() {
   const navigation = useNavigation();
 
-  const [newName, setNewName] = useState('');
+  const [newName, setNewName] = useState("");
   const [isModalVisible, setIsModalVisible] = useState(false);
-  const { 
+  const {
     selectedItem,
-    deleteItemById, 
-    updateItemName 
+    deleteItemById,
+    editItemName,
+    errorMessage,
+    setIsError,
+    setErrorMessage,
+    isError,
   } = useItemContext();
-
 
   if (!selectedItem) {
     return (
@@ -31,37 +28,52 @@ export default function ItemDetailScreen() {
     );
   }
 
-  const confirmDelete = () => {
-    Alert.alert("Delete Item", "Are you sure you want to delete this item?", [
+const confirmDelete = () => {
+  setIsError(false);
+
+  Alert.alert(
+    "Delete Item",
+    "Are you sure you want to delete this item?",
+    [
       { text: "Cancel", style: "cancel" },
       {
         text: "Delete",
         style: "destructive",
         onPress: async () => {
-          await deleteItemById(selectedItem.id);
-          navigation.goBack();
+          try {
+            await deleteItemById(selectedItem.id);
+            navigation.goBack();
+          } catch (err) {
+            console.error("Failed to delete item:", err);
+            setErrorMessage("An error occurred.");
+            setIsError(true);
+          }
         },
       },
-    ]);
-  };
+    ]
+  );
+};
 
-  const saveNewName = async () => {
-    const newNameTrimmed = newName.trim();
+const saveNewName = async () => {
+  setIsError(false);
 
-    if (!newNameTrimmed || newNameTrimmed === selectedItem.name) {
-      setIsModalVisible(false);
-      setNewName(selectedItem.name);
-      return;
-    }
+  const newNameTrimmed = newName.trim();
 
-    try {
-      await updateItemName(selectedItem.id, newName);
-      setIsModalVisible(false);
-    } catch (err) {
-      console.error("Failed to update item name:", err);
-      Alert.alert("Error", "Could not update item name.");
-    }
-  };
+  if (!newNameTrimmed || newNameTrimmed === selectedItem.name) {
+    setIsModalVisible(false);
+    setNewName(selectedItem.name);
+    return;
+  }
+
+  try {
+    await editItemName(selectedItem.id, newNameTrimmed);
+    setIsModalVisible(false);
+  } catch (err) {
+    console.error("Failed to update item name:", err);
+    setErrorMessage("Could not update item name.");
+    setIsError(true);
+  }
+};
 
   const openModal = () => {
     setNewName(selectedItem.name);
@@ -71,10 +83,11 @@ export default function ItemDetailScreen() {
   const closeModal = () => {
     setNewName(selectedItem.name);
     setIsModalVisible(false);
-  }
+  };
 
   return (
     <View style={styles.container}>
+      {isError && <ErrorToast message={errorMessage}/>}
       <Text style={styles.text}>{selectedItem.name}</Text>
 
       <Image
@@ -96,14 +109,11 @@ export default function ItemDetailScreen() {
         </Text>
       )}
 
-      <Pressable
-        style={styles.Button}
-        onPress={openModal}
-      >
+      <Pressable style={styles.Button} onPress={openModal}>
         <Text>Change Name</Text>
       </Pressable>
 
-      <ChangeNameModal 
+      <ChangeNameModal
         newName={newName}
         setNewName={setNewName}
         saveNewName={saveNewName}
@@ -111,10 +121,9 @@ export default function ItemDetailScreen() {
         isModalVisible={isModalVisible}
       />
 
-      <Pressable style={styles.Button} onPress={confirmDelete}>
+      <Pressable style={styles.deleteButton} onPress={confirmDelete}>
         <Text>Delete Item</Text>
       </Pressable>
-      
     </View>
   );
 }
@@ -162,5 +171,17 @@ const styles = StyleSheet.create({
     padding: 10,
     paddingHorizontal: 25,
     width: "60%",
-  }
+  },
+  deleteButton: {
+    marginTop: 20,
+    backgroundColor: "#FE9F4D",
+    borderWidth: 2,
+    borderRadius: 15,
+    borderColor: "#fe4d4d",
+    justifyContent: "center",
+    alignItems: "center",
+    padding: 10,
+    paddingHorizontal: 25,
+    width: "60%",
+  },
 });

@@ -6,6 +6,7 @@ import { ItemStackNav } from "../../navigation/stack/ItemStackNavigator";
 import { useFocusEffect } from "@react-navigation/native";
 import { useCallback } from "react";
 import ActionButton from "../components/buttons/ActionButton";
+import { SearchBar } from "react-native-screens";
 
 export default function MainItemsScreen() {
   const navigator = useNavigation<ItemStackNav<"MainItemsScreen">>();
@@ -19,6 +20,13 @@ export default function MainItemsScreen() {
 
   return (
     <View style={styles.container}>
+
+      <SearchBar
+        placeholder="Search Items..."
+        onChangeText={(text) => {
+          // Implement search functionality here
+        }}
+      />
       <ItemsOverview
         isLoading={isLoading}
         items={items}
@@ -28,6 +36,7 @@ export default function MainItemsScreen() {
         }}
       />
       <ActionButton 
+      style={styles.actionButton}
         action="add"
         onClick={() => navigator.navigate("CreateItemScreen")} 
       />
@@ -42,4 +51,12 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     padding: 10,
   },
+    actionButton: {
+      width: 64,
+      height: 64,
+      borderRadius: 32,
+      backgroundColor: '#FE9F4D',
+      justifyContent: 'center',
+      alignItems: 'center'
+  }
 });

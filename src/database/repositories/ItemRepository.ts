@@ -82,7 +82,7 @@ export async function upsertItem(item: {
     await db.runAsync(
       `
       UPDATE items
-      SET name = ?, imageUrl = ?, itemPath = ?
+      SET name = ?, imageUrl = ?, imagePath = ?
       WHERE sourceId = ?;
       `,
       [

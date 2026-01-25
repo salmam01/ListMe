@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { GroceryListContext } from "../GroceryListContext";
 import { GroceryList } from "../../models/domain/GroceryList";
 import { getAllGroceryLists } from "../../database/repositories/GroceryListRepository";
@@ -16,30 +16,54 @@ export function GroceryListProvider({ children }: { children: React.ReactNode })
   const [errorMessage, setErrorMessage] = useState('');
 
   const refreshLists = async () => {
+    setIsError(false);
     setIsLoading(true);
 
     try {
       const lists = await getAllGroceryLists();
       setGroceryLists(mapEntitiesToGroceryLists(lists));
+
     } catch (err) {
       console.error("Failed to fetch grocery lists.", err);
+      setErrorMessage("An error occurred.");
+      setIsError(true);
+
+
+    } finally {
+      setIsLoading(false);
     }
     
-    setIsLoading(false);
   };
 
   const refreshListItems = async (listId: number) => {
+    setIsError(false);
     setIsLoading(true);
     
     try {
       const itemEntities = await getItemsForList(listId);
       setListItems(mapEntityEntriesToItems(itemEntities));
+
     } catch (err) {
       console.error("Failed to fetch items for list.", err);
-    }
+      setErrorMessage("An error occurred.");
+      setIsError(true);
 
-    setIsLoading(false);
+    } finally {
+      setIsLoading(false);
+    }
   };
+
+  // Show error toast for 3 seconds
+  useEffect(() => {
+    if (!isError) return;
+
+    const timer = setTimeout(() => {
+      setIsError(false);
+      setErrorMessage('');
+    }, 3000);
+
+    return () => clearTimeout(timer);
+  }, [isError]);
 
   return (
     <GroceryListContext.Provider value={{

@@ -8,10 +8,13 @@ type Props = {
     items: Item[],
     selectedItems: Item[],
     onItemClicked: (item: Item) => void,
-    isLoading: boolean
+    isLoading: boolean,
+    noItemsFound: boolean
 };
 
-export default function QueryResults({ items, selectedItems, onItemClicked, isLoading }: Props) {
+export default function QueryResults(
+    { items, selectedItems, onItemClicked, isLoading, noItemsFound }: Props
+) {
     if (isLoading) {
         return (
             <View style={styles.loadingContainer}>
@@ -20,19 +23,34 @@ export default function QueryResults({ items, selectedItems, onItemClicked, isLo
         );
     }
 
+    if(noItemsFound) {
+        return(
+            <View style={styles.loadingContainer}>
+                <Text style={styles.noItemsFoundText}>No Items found.</Text>
+            </View>
+        );
+    }
+    //  check if the item is current in the selected items list 
+    const isSelected = (item: Item) => selectedItems.some(i => i.sourceId === item.sourceId);
+
     return (
         <FlatList 
             data={items}
             contentContainerStyle={styles.listContainer}
             scrollEnabled={true}
-            keyExtractor={item => item.id?.toString() ?? Math.random().toString()}
-            renderItem={({ item }) => 
-                <Pressable style={styles.card} onPress={() => onItemClicked(item)}>                  
+            keyExtractor={item => item.sourceId}
+            renderItem={({ item }) => {
+                const selected = isSelected(item);
+                return (
+                <Pressable 
+                    style={[styles.card, selected && styles.selectedCard]} 
+                    onPress={() => onItemClicked(item)}
+                >                  
                     <Image 
                         source={
                             item.imageUrl
-                                ? { uri: item.imageUrl } : 
-                                require("../../../assets/Placeholder.png")
+                                ? { uri: item.imageUrl } 
+                                : require("../../../assets/Placeholder.png")
                         }
                         style={styles.image}
                         resizeMode="contain"
@@ -43,7 +61,8 @@ export default function QueryResults({ items, selectedItems, onItemClicked, isLo
                             {item.name}
                     </Text>
                 </Pressable>
-            }
+                );
+            }}
         />
     );
 }
@@ -53,6 +72,13 @@ const styles = StyleSheet.create({
         flex: 1,
         justifyContent: 'center',
         alignItems: 'center'
+    },
+    noItemsFoundText: {
+        fontSize: 20,
+        fontStyle: 'italic',
+        padding: 20,
+        color: '#e41126',
+        textAlign: 'center'
     },
     listContainer: {
         paddingVertical: 10
@@ -71,6 +97,10 @@ const styles = StyleSheet.create({
         borderWidth: 1,
         borderColor: '#ddd',
         elevation: 4,
+    },
+    selectedCard: {
+        backgroundColor: '#98f583', 
+        borderColor: '#0F5132'
     },
     item: {
         padding: 5,
