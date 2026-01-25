@@ -1,9 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { View } from 'react-native';
-import CreateListButton from '../components/buttons/CreateListButton';
-import ItemSearchbar from '../components/items/ItemSearchbar';
-import QueryResults from '../components/groceryLists/QueryResults';
-import { getQueryResults } from '../../services/api/ApiService';
 import { Item } from '../../models/domain/Item';
 import { useNavigation } from '@react-navigation/native';
 import { GroceryListNav } from '../../navigation/stack/GroceryListNavigator';
@@ -11,11 +7,13 @@ import { useGroceryListContext } from '../../contexts/GroceryListContext';
 import { createGroceryList } from '../../database/repositories/GroceryListRepository';
 import { addItemToList } from '../../database/repositories/GroceryListEntryRepository';
 import { upsertItem } from '../../database/repositories/ItemRepository';
-import { mapDtoToItem } from '../../services/utils/DtoMapper';
+import { ImageService } from '../../services/images/ImageService';
+import { searchForItems } from '../../services/search/SearchService';
+import CreateListButton from '../components/buttons/CreateListButton';
+import ItemSearchbar from '../components/items/ItemSearchbar';
+import QueryResults from '../components/groceryLists/QueryResults';
 import SelectedListItems from '../components/groceryLists/SelectedListItems';
 import ErrorToast from '../components/ErrorToast';
-import ListItems from '../components/groceryLists/ListItems';
-import { ImageService } from '../../services/images/ImageService';
 
 
 export default function AddItemsToListScreen() {
@@ -49,18 +47,18 @@ export default function AddItemsToListScreen() {
             setNoItemsFound(false);
     
             try {
-                const result = await getQueryResults(query);
-                const mappedItems = mapDtoToItem(result);
-                setItems(mappedItems);
-
-                if (mappedItems.length == 0) {
+                const result = await searchForItems(query);
+                if (result.length == 0) {
                     setNoItemsFound(true);
                 }
+
+                setItems(result);
 
             } catch (err) {
                 setIsError(true);
                 setNoItemsFound(true);
-                setErrorMessage("An error occurred while loading grocery lists.");
+                setErrorMessage("An error occurred.");
+                console.log("An error occurred while searching for query: ", err)
             } finally {
                 setIsLoading(false);
                 prevQuery.current = query;

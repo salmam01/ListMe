@@ -95,13 +95,10 @@ const saveNewName = async () => {
           selectedItem.imagePath
             ? { uri: selectedItem.imagePath }
             : require("../../assets/Placeholder.png")
-            
-
         }
         style={styles.image}
         resizeMode="cover"
       />
-
 
       {selectedItem.selfCreated !== undefined && (
         <Text style={styles.meta}>

@@ -61,14 +61,14 @@ export function ItemProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
-  // Show error toast for 3 seconds
+  // Show error toast for 5 seconds
   useEffect(() => {
     if (!isError) return;
 
     const timer = setTimeout(() => {
       setIsError(false);
       setErrorMessage('');
-    }, 3000);
+    }, 5000);
 
     return () => clearTimeout(timer);
   }, [isError]);
