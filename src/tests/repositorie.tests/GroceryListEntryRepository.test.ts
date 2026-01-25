@@ -12,6 +12,7 @@ describe("GroceryListEntryRepository", () => {
     mockDb = {
       runAsync: jest.fn(),
       getAllAsync: jest.fn(),
+      getFirstAsync: jest.fn(),
     };
 
     (Database.getDb as jest.Mock).mockResolvedValue(mockDb);
@@ -24,7 +25,7 @@ describe("GroceryListEntryRepository", () => {
       await GroceryListEntryRepository.addItemToList(1, 10, 10);
 
       expect(mockDb.runAsync).toHaveBeenCalledWith(
-        expect.stringContaining("INSERT OR IGNORE INTO grocery_list_items"),
+        expect.stringContaining("INSERT INTO grocery_list_items"),
         [1, 10, 10],
       );
     });
@@ -35,7 +36,7 @@ describe("GroceryListEntryRepository", () => {
       await GroceryListEntryRepository.addItemToList(1, 10, 5);
 
       expect(mockDb.runAsync).toHaveBeenCalledWith(
-        expect.stringContaining("INSERT OR IGNORE INTO grocery_list_items"),
+        expect.stringContaining("INSERT INTO grocery_list_items"),
         [1, 10, 5],
       );
     });

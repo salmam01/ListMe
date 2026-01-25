@@ -173,7 +173,7 @@ describe("ItemRepository", () => {
 
       expect(mockDb.runAsync).toHaveBeenCalledWith(
         expect.stringContaining("UPDATE items"),
-        ["Updated Name", "http://new-image.jpg", null, "api-123"],
+        ["Updated Name", "http://new-image.jpg", null, 1],
       );
       expect(result).toEqual({
         id: 1,
@@ -199,7 +199,7 @@ describe("ItemRepository", () => {
 
       expect(mockDb.runAsync).toHaveBeenCalledWith(
         expect.stringContaining("INSERT INTO items"),
-        ["api-new", "New Item", "http://image.jpg", "/local.jpg", false],
+        ["api-new", "New Item", "http://image.jpg", "/local.jpg", 0],
       );
       expect(result).toEqual({
         id: 5,
@@ -226,7 +226,7 @@ describe("ItemRepository", () => {
         "Minimal Item",
         null,
         null,
-        true,
+        1,
       ]);
     });
   });

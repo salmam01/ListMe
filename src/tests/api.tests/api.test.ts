@@ -66,22 +66,20 @@ describe("getQueryResults", () => {
     expect(result).toEqual(mockResponse);
   });
 
-  it("returns null when response is not ok", async () => {
+  it("throws error when response is not ok", async () => {
     mockFetch.mockResolvedValue({
       ok: false,
       status: 500,
     });
 
-    const result = await getQueryResults("apple");
-
-    expect(result).toBeNull();
+    await expect(getQueryResults("apple")).rejects.toThrow(
+      "API error occurred: 500",
+    );
   });
 
-  it("returns null when fetch throws error", async () => {
-    mockFetch.mockRejectedValue(new Error("Network error"));
+it("throws error when fetch throws error", async () => {
+  mockFetch.mockRejectedValue(new Error("Network error"));
 
-    const result = await getQueryResults("apple");
-
-    expect(result).toBeNull();
-  });
+  await expect(getQueryResults("apple")).rejects.toThrow("Network error");
+});
 });
