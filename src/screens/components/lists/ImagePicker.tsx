@@ -16,15 +16,21 @@ export default function ImagePickerField({
   if (imagePath) {
     return (
       <View style={styles.previewContainer}>
-        <Image source={{ uri: imagePath }} style={styles.image} />
+        <View style={styles.imageContainer}>
+          <Image
+            source={{ uri: imagePath }}
+            style={styles.image}
+            resizeMode="contain"
+          />
 
-        <TouchableOpacity
-          style={styles.remove}
-          onPress={onRemove}
-          disabled={disabled}
-        >
-          <Text style={styles.removeText}>✕</Text>
-        </TouchableOpacity>
+          <TouchableOpacity
+            style={styles.remove}
+            onPress={onRemove}
+            disabled={disabled}
+          >
+            <Text style={styles.removeText}>✕</Text>
+          </TouchableOpacity>
+        </View>
 
         <TouchableOpacity onPress={onChangeRequest} disabled={disabled}>
           <Text style={styles.changeText}>Change Picture</Text>
@@ -88,5 +94,11 @@ const styles = StyleSheet.create({
     marginTop: 12,
     color: "#FE9F4D",
     fontWeight: "600",
+  },
+  imageContainer: {
+    backgroundColor: "#e1e1e1",
+    borderRadius: 14,
+    padding: 8,
+    //marginVertical: 16,
   },
 });

@@ -124,4 +124,10 @@ const styles = StyleSheet.create({
     textAlign: "center",
     color: "#FE9F4D",
   },
+  imageContainer: {
+    backgroundColor: "#e1e1e1",
+    borderRadius: 14,
+    padding: 8,
+    marginVertical: 16,
+  },
 });
