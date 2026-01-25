@@ -1,6 +1,6 @@
 export type Item = {
     id: number;
-    sourceId: string;
+    sourceId: string | null;
 
     name: string;
     imageUrl?: string;

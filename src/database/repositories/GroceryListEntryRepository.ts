@@ -9,9 +9,30 @@ export async function addItemToList(
 ): Promise<void> {
   const db = await getDb();
 
+  const existing = await db.getFirstAsync<any>(
+    `
+    SELECT id, quantity
+    FROM grocery_list_items
+    WHERE groceryListId = ? AND itemId = ?;
+    `,
+    [groceryListId, itemId]
+  );
+
+  if (existing) {
+    await db.runAsync(
+      `
+      UPDATE grocery_list_items
+      SET quantity = quantity + ?
+      WHERE id = ?;
+      `,
+      [quantity, existing.id]
+    );
+    return;
+  }
+
   await db.runAsync(
     `
-    INSERT OR IGNORE INTO grocery_list_items
+    INSERT INTO grocery_list_items
       (groceryListId, itemId, quantity, purchased)
     VALUES (?, ?, ?, 0);
     `,

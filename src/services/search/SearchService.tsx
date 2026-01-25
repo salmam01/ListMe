@@ -49,6 +49,15 @@ export async function searchForItems(query: string): Promise<Item[]> {
 
     } catch (err) {
         console.error("Failed to search for query: ", err);
+        
+        // Fetch only self-created results from Database
+        const dbItems = await searchForSelfCreatedItems(query) ?? [];
+        const mappedDbItems = mapEntitiesToItems(dbItems) ?? [];
+
+        if (mappedDbItems.length === 0) {
+            console.log("No items found in database.");
+        }
+
         throw err;
     }
 }
