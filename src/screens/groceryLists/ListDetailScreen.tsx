@@ -3,7 +3,7 @@ import { Alert, StyleSheet, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { GroceryListNav } from '../../navigation/stack/GroceryListNavigator';
 import { deleteGroceryList, getGroceryListById, updateGroceryListName } from '../../database/repositories/GroceryListRepository';
-import { removeItemFromList, togglePurchased } from '../../database/repositories/GroceryListEntryRepository';
+import { removeItemFromList, togglePurchased, updateQuantity } from '../../database/repositories/GroceryListEntryRepository';
 import { mapEntityToGroceryList } from '../../services/utils/EntityMapper';
 import { useGroceryListContext } from '../../states/contexts/GroceryListContext';
 import ListDetails from '../components/ListDetails';
@@ -11,6 +11,7 @@ import ChangeNameModal from '../components/modals/ChangeNameModal';
 import ListItems from '../components/lists/ListItems';
 import ActionButton from '../components/buttons/ActionButton';
 import ErrorBanner from '../components/banners/ErrorBanner';
+import { ItemEntry } from '../../models/domain/GroceryListEntry';
 
 
 export default function ListDetailScreen() {
@@ -123,6 +124,36 @@ export default function ListDetailScreen() {
         }
     };
 
+    const increaseItemQuantity = async (item: ItemEntry) => {
+        setIsError(false);
+
+        try {
+            await updateQuantity(item.entryId, item.quantity + 1);
+            refreshListItems(selectedList.id);
+
+        } catch (err) {
+            console.error("An error occurred while decreasing item quantity: ", err)
+            setErrorMessage("An error occurred.");
+            setIsError(true);
+        }
+    };
+
+    const decreaseItemQuantity = async (item: ItemEntry) => {
+        setIsError(false);
+
+        try {
+            const newValue = Math.max(item.quantity - 1, 1);
+    
+            await updateQuantity(item.entryId, newValue);
+            refreshListItems(selectedList.id);
+
+        } catch (err) {
+            console.error("An error occurred while decreasing item quantity: ", err)
+            setErrorMessage("An error occurred.");
+            setIsError(true);
+        }
+    };
+
     const deleteItemFromList = async(itemId: number) => {
         setIsError(false);
 
@@ -159,6 +190,8 @@ export default function ListDetailScreen() {
             <ListItems
                 items={listItems}
                 onPurchasedToggle={toggleItemPurchased}
+                increaseQuantity={increaseItemQuantity}
+                decreaseQuantity={decreaseItemQuantity}
                 onDelete={deleteItemFromList}
             />
 

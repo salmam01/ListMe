@@ -9,10 +9,12 @@ import { ItemEntry } from '../../../models/domain/GroceryListEntry';
 type Props = {
     items: ItemEntry[];
     onPurchasedToggle: (itemId: number) => void;
+    increaseQuantity: (item: ItemEntry) => void;
+    decreaseQuantity: (item: ItemEntry) => void;
     onDelete: (itemId: number) => void;
 };
 
-export default function ListItems({ items, onPurchasedToggle, onDelete }: Props) {
+export default function ListItems({ items, onPurchasedToggle, increaseQuantity, decreaseQuantity, onDelete }: Props) {
     if (items.length == 0) {
         return (
             <View style={styles.container}>
@@ -62,10 +64,25 @@ export default function ListItems({ items, onPurchasedToggle, onDelete }: Props)
                             <Text style={styles.itemName}>
                                 {item.name}
                             </Text>
-                            <Text
-                                style={styles.quantityText}>
-                                Quantity: {item.quantity}
-                            </Text>
+
+                            <View style={styles.quantityContainer}>
+                                <Text
+                                    style={styles.quantityText}>
+                                    Quantity: {item.quantity}
+                                </Text>
+                                <ActionButton 
+                                    action='add'
+                                    style={styles.increaseQuantityButton}
+                                    textStyle={styles.quantityButtonText}
+                                    onClick={() => increaseQuantity(item)}
+                                />
+                                <ActionButton 
+                                    action='remove'
+                                    style={styles.decreaseQuantityButton}
+                                    textStyle={styles.quantityButtonText}
+                                    onClick={() => decreaseQuantity(item)}
+                                />
+                            </View>
                         </View>
 
                         <ActionButton
@@ -132,9 +149,29 @@ const styles = StyleSheet.create({
     color: '#cfcccc',
     textAlign: 'center',
   },
+  quantityContainer: {
+    flexDirection: 'row',
+    marginTop: 5,
+    alignItems: 'center'
+  },
+  increaseQuantityButton: {
+    height: 20,
+    width: 20,
+    marginLeft: 15,
+    marginRight: 5,
+    backgroundColor: '#4CAF50'
+  },
+  decreaseQuantityButton: {
+    height: 20,
+    width: 20,
+    backgroundColor: '#F44336'
+  },
+  quantityButtonText: {
+    fontSize: 15
+  },
   image: {
     width: 50,
     height: 50,
     marginRight: 10
-    }
+  }
 });

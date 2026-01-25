@@ -185,7 +185,7 @@ export default function AddItemsToListScreen() {
                 );
 
                 // Return to ListDetailScreen & don't forget to clear selected list when user exits 
-                await refreshListItems(selectedList.id);
+                refreshListItems(selectedList.id);
                 navigator.navigate('ListDetailScreen');
             }
 

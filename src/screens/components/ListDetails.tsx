@@ -32,7 +32,7 @@ const styles = StyleSheet.create({
     flex: 1,
     flexDirection: 'row',
     width: '100%',
-    maxHeight: '15%',
+    maxHeight: '10%',
     alignItems: 'center',
     backgroundColor: '#fff',
     justifyContent: 'space-between'
