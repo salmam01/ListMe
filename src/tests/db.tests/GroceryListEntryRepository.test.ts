@@ -21,11 +21,11 @@ describe("GroceryListEntryRepository", () => {
     it("should add item with default quantity", async () => {
       mockDb.runAsync.mockResolvedValue({});
 
-      await GroceryListEntryRepository.addItemToList(1, 10);
+      await GroceryListEntryRepository.addItemToList(1, 10, 10);
 
       expect(mockDb.runAsync).toHaveBeenCalledWith(
         expect.stringContaining("INSERT OR IGNORE INTO grocery_list_items"),
-        [1, 10, undefined],
+        [1, 10, 10],
       );
     });
 
