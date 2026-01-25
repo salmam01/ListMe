@@ -5,6 +5,8 @@ import { useItemContext } from "../../states/contexts/ItemContext";
 import ImagePickerField from "../components/lists/ImagePicker";
 import ErrorBanner from "../components/banners/ErrorBanner";
 import ConfirmCancelButtons from "../components/buttons/ConfirmCancelButtons";
+import { ImageService } from "../../services/images/ImageService";
+import { Alert } from "react-native";
 
 export default function EditItemImageScreen() {
   const navigation = useNavigation();
@@ -28,6 +30,34 @@ export default function EditItemImageScreen() {
       setImagePath(selectedItem.imagePath ?? null);
     }
   }, [selectedItem, itemId]);
+
+  const handleTakePhoto = async () => {
+    try {
+      const path = await ImageService.takePhoto();
+      if (path) setImagePath(path);
+    } catch {
+      setErrorMessage("Camera could not be opened");
+      setIsError(true);
+    }
+  };
+
+  const handlePickFromGallery = async () => {
+    try {
+      const path = await ImageService.pickImageFromGallery();
+      if (path) setImagePath(path);
+    } catch {
+      setErrorMessage("Gallery could not be opened");
+      setIsError(true);
+    }
+  };
+
+  const showImageOptions = () => {
+    Alert.alert("Add Photo", "Choose source", [
+      { text: "Camera", onPress: handleTakePhoto },
+      { text: "Gallery", onPress: handlePickFromGallery },
+      { text: "Cancel", style: "cancel" },
+    ]);
+  };
 
   const handleSave = async () => {
     try {
@@ -56,12 +86,9 @@ export default function EditItemImageScreen() {
 
       <ImagePickerField
         imagePath={imagePath}
-        onChangeImage={setImagePath}
         disabled={isSaving}
-        onError={(msg) => {
-          setErrorMessage(msg);
-          setIsError(true);
-        }}
+        onRemove={() => setImagePath(null)}
+        onChangeRequest={showImageOptions}
       />
 
       <ConfirmCancelButtons

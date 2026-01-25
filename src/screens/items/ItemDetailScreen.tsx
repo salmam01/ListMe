@@ -179,10 +179,10 @@ const styles = StyleSheet.create({
   },
   deleteButton: {
     marginTop: 20,
-    backgroundColor: "#FE9F4D",
+    backgroundColor: "#E6E3FA",
     borderWidth: 2,
     borderRadius: 15,
-    borderColor: "#fe4d4d",
+    borderColor: "#f8d4afa6",
     justifyContent: "center",
     alignItems: "center",
     padding: 10,

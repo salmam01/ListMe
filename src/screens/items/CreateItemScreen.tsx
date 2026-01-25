@@ -7,11 +7,11 @@ import {
   Alert,
   ScrollView,
 } from "react-native";
-import { createCustomItem } from "../../database/repositories/ItemRepository";
 import { useItemContext } from "../../states/contexts/ItemContext";
 import ErrorBanner from "../components/banners/ErrorBanner";
 import ImagePickerField from "../components/lists/ImagePicker";
 import ConfirmCancelButtons from "../components/buttons/ConfirmCancelButtons";
+import { ImageService } from "../../services/images/ImageService";
 
 export default function CreateItemScreen({ navigation }: any) {
   const [itemName, setItemName] = useState("");
@@ -30,8 +30,6 @@ export default function CreateItemScreen({ navigation }: any) {
 
     setIsLoading(true);
     try {
-      const newItem = await createCustomItem(itemName.trim(), imagePath || "");
-
       Alert.alert("Success", "Item was created", [
         {
           text: "OK",
@@ -46,6 +44,34 @@ export default function CreateItemScreen({ navigation }: any) {
     } finally {
       setIsLoading(false);
     }
+  };
+
+  const handleTakePhoto = async () => {
+    try {
+      const path = await ImageService.takePhoto();
+      if (path) setImagePath(path);
+    } catch {
+      setErrorMessage("Camera could not be opened");
+      setIsError(true);
+    }
+  };
+
+  const handlePickFromGallery = async () => {
+    try {
+      const path = await ImageService.pickImageFromGallery();
+      if (path) setImagePath(path);
+    } catch {
+      setErrorMessage("Gallery could not be opened");
+      setIsError(true);
+    }
+  };
+
+  const showImageOptions = () => {
+    Alert.alert("Add Picture", "Choose source", [
+      { text: "Camera", onPress: handleTakePhoto },
+      { text: "Gallery", onPress: handlePickFromGallery },
+      { text: "Cancel", style: "cancel" },
+    ]);
   };
 
   return (
@@ -70,12 +96,9 @@ export default function CreateItemScreen({ navigation }: any) {
           <Text style={styles.label}>Picture (optional)</Text>
           <ImagePickerField
             imagePath={imagePath}
-            onChangeImage={setImagePath}
             disabled={isLoading}
-            onError={(msg) => {
-              setErrorMessage(msg);
-              setIsError(true);
-            }}
+            onRemove={() => setImagePath(null)}
+            onChangeRequest={showImageOptions}
           />
         </View>
 

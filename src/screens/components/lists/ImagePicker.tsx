@@ -1,53 +1,18 @@
+import { Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import React from "react";
-import {
-  View,
-  Text,
-  Image,
-  TouchableOpacity,
-  Alert,
-  StyleSheet,
-} from "react-native";
-import { ImageService } from "../../../services/images/ImageService";
-
-type Props = {
+interface Props {
   imagePath: string | null;
-  onChangeImage: (path: string | null) => void;
   disabled?: boolean;
-  onError?: (message: string) => void;
-};
+  onRemove: () => void;
+  onChangeRequest: () => void;
+}
 
 export default function ImagePickerField({
   imagePath,
-  onChangeImage,
   disabled = false,
-  onError,
+  onRemove,
+  onChangeRequest,
 }: Props) {
-  const handleTakePhoto = async () => {
-    try {
-      const path = await ImageService.takePhoto();
-      if (path) onChangeImage(path);
-    } catch (e) {
-      onError?.("Camera could not be opened");
-    }
-  };
-
-  const handlePickFromGallery = async () => {
-    try {
-      const path = await ImageService.pickImageFromGallery();
-      if (path) onChangeImage(path);
-    } catch (e) {
-      onError?.("Gallery could not be opened");
-    }
-  };
-
-  const showOptions = () => {
-    Alert.alert("Add Photo", "Choose source", [
-      { text: "Camera", onPress: handleTakePhoto },
-      { text: "Gallery", onPress: handlePickFromGallery },
-      { text: "Cancel", style: "cancel" },
-    ]);
-  };
-
   if (imagePath) {
     return (
       <View style={styles.previewContainer}>
@@ -55,13 +20,13 @@ export default function ImagePickerField({
 
         <TouchableOpacity
           style={styles.remove}
-          onPress={() => onChangeImage(null)}
+          onPress={onRemove}
           disabled={disabled}
         >
           <Text style={styles.removeText}>✕</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity onPress={showOptions} disabled={disabled}>
+        <TouchableOpacity onPress={onChangeRequest} disabled={disabled}>
           <Text style={styles.changeText}>Change Picture</Text>
         </TouchableOpacity>
       </View>
@@ -71,7 +36,7 @@ export default function ImagePickerField({
   return (
     <TouchableOpacity
       style={styles.add}
-      onPress={showOptions}
+      onPress={onChangeRequest}
       disabled={disabled}
     >
       <Text style={styles.icon}>📷</Text>
@@ -92,7 +57,7 @@ const styles = StyleSheet.create({
   icon: { fontSize: 50 },
   addText: { color: "#FE9F4D", fontWeight: "600" },
   previewContainer: { alignItems: "center" },
-  image: { width: "100%", height: 250, borderRadius: 8 },
+  image: { width: "100%", height: 400, borderRadius: 8 },
   remove: {
     position: "absolute",
     top: 10,

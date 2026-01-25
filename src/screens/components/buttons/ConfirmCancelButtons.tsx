@@ -48,10 +48,10 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   cancel: {
-    backgroundColor: "#FE9F4D",
+    backgroundColor: "#E6E3FA",
   },
   confirm: {
-    backgroundColor: "#E6E3FA",
+    backgroundColor: "#FE9F4D",
   },
   disabled: {
     opacity: 0.6,
