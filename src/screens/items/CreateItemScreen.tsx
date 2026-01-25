@@ -51,6 +51,7 @@ export default function CreateItemScreen({ navigation }: any) {
   return (
     <ScrollView style={styles.container}>
       {isError && <ErrorBanner message={errorMessage} />}
+
       <View style={styles.content}>
         <Text style={styles.headtext}>Create new Item</Text>
 

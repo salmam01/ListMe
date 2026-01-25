@@ -39,12 +39,14 @@ export default function EditItemImageScreen() {
       setErrorMessage("Could not save image");
       setIsError(true);
     } finally {
-      setIsSaving(false)
+      setIsSaving(false);
     }
   };
 
   return (
     <View style={styles.container}>
+      {isError && <ErrorBanner message={errorMessage} />}
+
       <Text style={styles.labelMiddle}>ItemName:</Text>
       <Text style={styles.text}>{selectedItem.name}</Text>
 
@@ -100,7 +102,7 @@ const styles = StyleSheet.create({
     fontWeight: "600",
     marginVertical: 10,
     color: "#FE9F4D",
-  },  
+  },
   labelMiddle: {
     fontSize: 16,
     fontWeight: "600",
