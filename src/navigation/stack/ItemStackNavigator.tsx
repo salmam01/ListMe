@@ -30,23 +30,37 @@ export default function ItemStackNavigator() {
                     <Stack.Screen 
                         name='MainItemsScreen'
                         component={MainItemsScreen}
+                        options={{
+                            title: "Your Items",
+                            headerTitleAlign: "center"
+                        }}
                     />
                     <Stack.Screen 
                         name='CreateItemScreen'
                         component={CreateItemScreen}
+                        options={{
+                            title: "Create Item",
+                            headerTitleAlign: "center"
+                        }}
                     />
                     
                     <Stack.Screen
                         name='ItemDetailScreen'
                         component={ItemDetailScreen}
+                        options={{
+                            title: "Item Details",
+                            headerTitleAlign: "center"
+                        }}
                     />
 
                     <Stack.Screen
                         name='EditItemImageScreen'
                         component={EditItemImageScreen}
+                        options={{
+                            title: "Edit Image",
+                            headerTitleAlign: "center"
+                        }}
                     />
-                    
-                    
                 </Stack.Navigator>
             </Background>
         </ItemProvider>

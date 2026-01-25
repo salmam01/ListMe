@@ -31,18 +31,34 @@ export default function GroceryListNavigator() {
                     <Stack.Screen 
                         name='MainListsScreen' 
                         component={MainListsScreen} 
+                        options={{
+                            title: "Your Grocery Lists",
+                            headerTitleAlign: "center",
+                        }}
                     />
                     <Stack.Screen 
                         name='ListDetailScreen' 
                         component={ListDetailScreen} 
+                        options={{
+                            title: "Grocery List Details",
+                            headerTitleAlign: "center",
+                        }}
                     />
                     <Stack.Screen 
                         name='NewListScreen' 
                         component={NewListScreen} 
+                        options={{
+                            title: "New Grocery List",
+                            headerTitleAlign: "center",
+                        }}
                     />
                     <Stack.Screen 
                         name='AddItemsToListScreen' 
                         component={AddItemsToListScreen} 
+                        options={{
+                            title: "Add Items to List",
+                            headerTitleAlign: "center",
+                        }}
                     />
                 </Stack.Navigator>
             </Background>

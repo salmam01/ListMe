@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "CPD_ReactNative_Starter",
-    "slug": "CPD_ReactNative_Starter",
+    "name": "ListMe",
+    "slug": "ListMe",
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
@@ -20,13 +20,13 @@
         "READ_MEDIA_IMAGES"
       ],
       "adaptiveIcon": {
-        "foregroundImage": "./src/assets/adaptive-icon.png",
+        "foregroundImage": "./src/assets/app-icon.png",
         "backgroundColor": "#ffffff"
       },
       "edgeToEdgeEnabled": true
     },
     "web": {
-      "favicon": "./src/assets/favicon.png"
+      "favicon": "./src/assets/app-icon.png"
     },
     "plugins": [
       "expo-sqlite",
