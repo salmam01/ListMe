@@ -4,11 +4,10 @@
     "slug": "CPD_ReactNative_Starter",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./src/assets/app-icon.png",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "splash": {
-      "image": "./src/assets/splash-icon.png",
+      "image": "./src/assets/app-icon.png",
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },

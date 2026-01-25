@@ -95,11 +95,7 @@ const styles = StyleSheet.create({
     listContainer: {
         paddingVertical: 10
     },
-    itemContainer: {
-        flexDirection: 'row',
-        alignItems: 'flex-start',
-        padding: 10
-    },
+
     card: {
         flexDirection: 'row',
         alignItems: 'center',

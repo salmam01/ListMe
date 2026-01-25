@@ -54,10 +54,21 @@ const styles = StyleSheet.create({
     alignItems: "center",
     borderRadius: 8,
   },
-  icon: { fontSize: 50 },
-  addText: { color: "#FE9F4D", fontWeight: "600" },
-  previewContainer: { alignItems: "center" },
-  image: { width: "100%", height: 400, borderRadius: 8 },
+  icon: {
+    fontSize: 50,
+  },
+  addText: {
+    color: "#FE9F4D",
+    fontWeight: "600",
+  },
+  previewContainer: {
+    alignItems: "center",
+  },
+  image: {
+    width: "100%",
+    height: 400,
+    borderRadius: 8,
+  },
   remove: {
     position: "absolute",
     top: 10,
@@ -69,7 +80,10 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  removeText: { color: "#fff", fontWeight: "bold" },
+  removeText: {
+    color: "#fff",
+    fontWeight: "bold",
+  },
   changeText: {
     marginTop: 12,
     color: "#FE9F4D",

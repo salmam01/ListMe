@@ -105,18 +105,6 @@ const styles = StyleSheet.create({
     flex: 1,
     padding: 16,
   },
-  Button: {
-    marginTop: 20,
-    backgroundColor: "#FE9F4D",
-    borderWidth: 2,
-    borderRadius: 15,
-    borderColor: "#f8d4afa6",
-    justifyContent: "center",
-    alignItems: "center",
-    padding: 10,
-    paddingHorizontal: 25,
-    width: "60%",
-  },
   text: {
     fontSize: 30,
     fontWeight: "600",
