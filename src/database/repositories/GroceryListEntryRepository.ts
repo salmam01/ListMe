@@ -6,7 +6,7 @@ import { ItemEntity } from '../entities/ItemEntity';
 export async function addItemToList(
   groceryListId: number,
   itemId: number,
-  quantity: number = 1
+  quantity: number
 ): Promise<void> {
   const db = await getDb();
 

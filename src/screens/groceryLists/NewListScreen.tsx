@@ -4,6 +4,7 @@ import { GroceryListNav } from "../../navigation/stack/GroceryListNavigator";
 import { useGroceryListContext } from '../../states/contexts/GroceryListContext';
 import CreateListButton from "../components/buttons/CreateListButton";
 import ListNameForm from "../components/forms/ListNameForm";
+import { useEffect } from "react";
 
 
 export default function NewListScreen() {
@@ -11,8 +12,21 @@ export default function NewListScreen() {
 
   const {
     newListName,
-    setNewListName
+    setNewListName,
+    selectedList,
+    setSelectedList,
+    listItems,
+    setListItems
   } = useGroceryListContext();
+
+  const resetStates = () => {
+    if (selectedList) {
+      setSelectedList(undefined);
+    }
+    setListItems([]);
+
+    navigator.navigate('AddItemsToListScreen');
+  };
 
   return (
     <View style={styles.container}>
@@ -23,7 +37,8 @@ export default function NewListScreen() {
       />
       <CreateListButton 
         isDisabled={newListName.length <= 0}
-        onClick={() => navigator.navigate('AddItemsToListScreen')} 
+        action="Create"
+        onClick={resetStates}
       />
     </View>
   );

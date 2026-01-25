@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import { Alert, StyleSheet, View } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { GroceryListNav } from '../../navigation/stack/GroceryListNavigator';
 import { deleteGroceryList, getGroceryListById, updateGroceryListName } from '../../database/repositories/GroceryListRepository';
 import { removeItemFromList, togglePurchased, updateQuantity } from '../../database/repositories/GroceryListEntryRepository';
@@ -168,6 +168,13 @@ export default function ListDetailScreen() {
         }
     };
 
+    useFocusEffect(
+        useCallback(() => {
+            if (!selectedList) return;
+            refreshListItems(selectedList.id);
+        }, [selectedList?.id])
+    );
+
     return (
         <View style={styles.container}>
             {isError && 
@@ -229,4 +236,4 @@ const styles = StyleSheet.create({
         fontSize: 35,
         color: '#fff'
     }
-})
+});

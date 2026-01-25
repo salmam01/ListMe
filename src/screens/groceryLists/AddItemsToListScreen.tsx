@@ -1,7 +1,7 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { View } from 'react-native';
 import { Item } from '../../models/domain/Item';
-import { useNavigation } from '@react-navigation/native';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { GroceryListNav } from '../../navigation/stack/GroceryListNavigator';
 import { createGroceryList } from '../../database/repositories/GroceryListRepository';
 import { addItemToList, checkIfItemInList, updateQuantity } from '../../database/repositories/GroceryListEntryRepository';
@@ -31,7 +31,6 @@ export default function AddItemsToListScreen() {
     const {
         newListName,
         selectedList,
-        setSelectedList,
         refreshLists,
         refreshListItems,
         setNewListName,
@@ -114,6 +113,7 @@ export default function AddItemsToListScreen() {
     const createNewGroceryList = async () => {
         if (selectedItems.length == 0) return;
         setIsError(false);
+        setIsLoading(true);
 
         try {
             // If no list is selected, we are creating a new list
@@ -141,11 +141,22 @@ export default function AddItemsToListScreen() {
     
                 //  Create a new GroceryListEntry
                 await Promise.all(
-                    dbItemList.map(item => addItemToList(newList.id, item.id))
+                selectedItems.map(async selectedItem => {
+                    const dbItem = dbItemList.find(
+                    dbItem => dbItem.sourceId === selectedItem.sourceId
+                    );
+
+                    if (!dbItem) return;
+
+                    await addItemToList(
+                        newList.id,
+                        dbItem.id,
+                        selectedItem.quantity
+                    );
+                })
                 );
                 
                 //  Refresh UI & return to main screen
-                setNewListName('');
                 await refreshLists();
                 navigator.navigate('MainListsScreen');
 
@@ -176,10 +187,30 @@ export default function AddItemsToListScreen() {
 
                         if (existingEntry) {
                             // If item is already in list, increment quantity
-                            await updateQuantity(existingEntry.id, existingEntry.quantity + 1);
+                            const selectedItem = selectedItems.find(
+                                si => si.sourceId === item.sourceId
+                            );
+
+                            const addedQuantity = selectedItem?.quantity ?? 1;
+
+                            await updateQuantity(
+                                existingEntry.id,
+                                existingEntry.quantity + addedQuantity
+                            );
+
                         } else {
                             // If item not in list, add new entry
-                            await addItemToList(selectedList.id, item.id);
+                            const selectedItem = selectedItems.find(
+                                si => si.sourceId === item.sourceId
+                            );
+
+                            const quantity = selectedItem?.quantity ?? 1;
+
+                            await addItemToList(
+                                selectedList.id,
+                                item.id,
+                                quantity
+                            );
                         }
                     })
                 );
@@ -193,8 +224,19 @@ export default function AddItemsToListScreen() {
             console.error("Failed to create new Grocery list", err);
             setErrorMessage("An error occurred while creating new grocery list.");
             setIsError(true);
+
+        } finally {
+            setIsLoading(false);
+            setSelectedItems([]);
+            setNewListName('');
         }
     };
+
+    useFocusEffect(
+        useCallback(() => {
+            setSelectedItems([]);
+        }, [])
+    );
 
     return (
         <View style={{ flex: 1 }}>
@@ -223,7 +265,7 @@ export default function AddItemsToListScreen() {
                 />
             )}
             <CreateListButton 
-                isDisabled={isLoading || isError || selectedItems.length === 0}
+                isDisabled={isLoading || selectedItems.length === 0}
                 action={selectedList ? "Add Items" : "Create"}
                 onClick={createNewGroceryList}
             />
