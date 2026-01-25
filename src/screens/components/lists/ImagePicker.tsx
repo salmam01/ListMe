@@ -65,8 +65,8 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   image: {
-    width: "100%",
-    height: 400,
+    width: 350,
+    height: 350,
     borderRadius: 8,
   },
   remove: {

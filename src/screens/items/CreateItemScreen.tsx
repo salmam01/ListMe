@@ -12,6 +12,7 @@ import ErrorBanner from "../components/banners/ErrorBanner";
 import ImagePickerField from "../components/lists/ImagePicker";
 import ConfirmCancelButtons from "../components/buttons/ConfirmCancelButtons";
 import { ImageService } from "../../services/images/ImageService";
+import { createCustomItem } from "../../database/repositories/ItemRepository";
 
 export default function CreateItemScreen({ navigation }: any) {
   const [itemName, setItemName] = useState("");
@@ -23,6 +24,7 @@ export default function CreateItemScreen({ navigation }: any) {
 
   const handleCreateItem = async () => {
     setIsError(false);
+
     if (!itemName.trim()) {
       Alert.alert("Error", "Please enter a name for the item");
       return;
@@ -30,6 +32,8 @@ export default function CreateItemScreen({ navigation }: any) {
 
     setIsLoading(true);
     try {
+      await createCustomItem(itemName.trim(), imagePath || "");
+
       Alert.alert("Success", "Item was created", [
         {
           text: "OK",
@@ -126,7 +130,7 @@ const styles = StyleSheet.create({
     margin: 5,
     color: "#FE9F4D",
     textAlign: "center",
-    marginBottom: 30,
+    marginBottom: 10,
   },
   inputContainer: {
     marginBottom: 25,
