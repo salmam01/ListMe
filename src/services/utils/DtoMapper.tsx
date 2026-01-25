@@ -1,9 +1,9 @@
 import { Item } from "../../models/domain/Item";
-import { ProductList } from "../../models/dto/ProductList";
+import { Product } from "../../models/dto/Product";
 
 //  Gets called for temporarily storing Items from API 
-export function mapDtoToItem(productList: ProductList): Item[] {
-    return productList.products.map(product => ({
+export function mapDtoToItem(products: Product[]): Item[] {
+    return products.map(product => ({
         id: undefined,
         sourceId: product.code,
         name: product.product_name,

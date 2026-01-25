@@ -46,6 +46,17 @@ export default function QueryResults(
                     style={[styles.card, selected && styles.selectedCard]} 
                     onPress={() => onItemClicked(item)}
                 >                  
+                    {item.selfCreated ? (
+                    <Image
+                        source={
+                            item.imagePath
+                                ? { uri: item.imagePath } 
+                                : require("../../../assets/Placeholder.png")
+                        }
+                        style={styles.image}
+                        resizeMode="contain"
+                    />
+                    ) : (
                     <Image 
                         source={
                             item.imageUrl
@@ -55,6 +66,7 @@ export default function QueryResults(
                         style={styles.image}
                         resizeMode="contain"
                     />
+                    )}
                     <Text
                         style={styles.text}
                         onPress={() => onItemClicked(item)}>
@@ -77,7 +89,7 @@ const styles = StyleSheet.create({
         fontSize: 20,
         fontStyle: 'italic',
         padding: 20,
-        color: '#e41126',
+        color: '#cfcccc',
         textAlign: 'center'
     },
     listContainer: {

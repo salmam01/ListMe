@@ -4,7 +4,7 @@ import MainItemsScreen from '../../screens/items/MainItemsScreen';
 import Background from '../../screens/components/Background';
 import CreateItemScreen from '../../screens/items/CreateItemScreen';
 import ItemDetailScreen from '../../screens/items/ItemDetailScreen';
-import { ItemProvider } from '../../contexts/providers/ItemsProvider';
+import { ItemProvider } from '../../states/contextProviders/ItemsProvider';
 
 const Stack = createStackNavigator<ItemStack>();
 

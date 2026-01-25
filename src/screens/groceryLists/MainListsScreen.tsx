@@ -1,12 +1,14 @@
 import React, { useCallback, useEffect } from 'react';
-import ListsOverview from '../components/groceryLists/ListsOverview';
+import ListsOverview from '../components/lists/ListsOverview';
 import { View, StyleSheet } from 'react-native';
 import ActionButton from '../components/buttons/ActionButton';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
-import { useGroceryListContext } from '../../contexts/GroceryListContext';
+import { useGroceryListContext } from '../../states/contexts/GroceryListContext';
 import { GroceryListNav } from '../../navigation/stack/GroceryListNavigator';
 import { GroceryList } from '../../models/domain/GroceryList';
-import ErrorToast from '../components/ErrorToast';
+import ErrorBanner from '../components/banners/ErrorBanner';
+import { Alert } from 'react-native';
+import { deleteAllGroceryLists } from '../../database/repositories/GroceryListRepository';
 
 export default function MainListsScreen() {
   const navigator = useNavigation<GroceryListNav<'MainListsScreen'>>();
@@ -44,22 +46,58 @@ export default function MainListsScreen() {
     }
   }
 
+  const deleteAllListsFromDb = async () => {
+    setIsError(false);
+
+    Alert.alert(
+      "Delete All Grocery Lists",
+      "Are you sure you want to delete all grocery lists?",
+      [
+        { text: "Cancel", style: "cancel" },
+        {
+          text: "Delete",
+          style: "destructive",
+          onPress: async () => {
+
+            try {
+              await deleteAllGroceryLists();
+              refreshLists();
+
+            } catch (err) {
+              console.error("Failed to delete all grocery lists from database: ", err);
+              setErrorMessage("An error occurred.");
+              setIsError(true);
+            }
+          },
+        },
+      ]
+    );
+  };
+
   return (
     <View style={styles.container}>
-      {isError && <ErrorToast message={errorMessage}/>}
+      {isError && 
+        <ErrorBanner message={errorMessage}/>
+      }
+
       <ListsOverview
         isLoading={isLoading}
         groceryLists={groceryLists}
         onListClicked={fetchListItems}
       />
-      <View style={styles.buttonContainer}>
-        <ActionButton 
-          style={styles.actionButton}
-          textStyle={styles.actionButtonText}
-          action='add'
-          onClick={() => navigator.navigate('NewListScreen')} 
-        />
-      </View>
+
+      <ActionButton 
+        style={[styles.actionButton, styles.deleteButton]}
+        action="delete"
+        onClick={deleteAllListsFromDb} 
+      />
+
+      <ActionButton 
+        style={[styles.actionButton, styles.addButton]}
+        action='add'
+        onClick={() => navigator.navigate('NewListScreen')} 
+      />
+
     </View>
   );
 }
@@ -77,15 +115,21 @@ const styles = StyleSheet.create({
       bottom: 20,
   },
   actionButton: {
-      width: 64,
-      height: 64,
-      borderRadius: 32,
-      backgroundColor: '#FE9F4D',
-      justifyContent: 'center',
-      alignItems: 'center'
+    width: 64,
+    height: 64,
+    borderRadius: 32,
+    backgroundColor: '#FE9F4D',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
-  actionButtonText: {
-      fontSize: 30,
-      color: '#fff'
-  }
+  deleteButton: {
+    position: 'absolute',
+    bottom: 20,
+    left: 20,
+  },
+  addButton: {
+    position: 'absolute',
+    bottom: 20,
+    right: 20,
+  },
 });

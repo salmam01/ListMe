@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Item } from "../../models/domain/Item";
 import { deleteItem, getAllItems, updateItemName } from "../../database/repositories/ItemRepository";
 import { mapEntitiesToItems } from "../../services/utils/EntityMapper";
-import { ItemContext } from "../ItemContext";
+import { ItemContext } from "../contexts/ItemContext";
 
 export function ItemProvider({ children }: { children: React.ReactNode }) {
   const [items, setItems] = useState<Item[]>([]);
@@ -61,14 +61,14 @@ export function ItemProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
-  // Show error toast for 3 seconds
+  // Show error toast for 5 seconds
   useEffect(() => {
     if (!isError) return;
 
     const timer = setTimeout(() => {
       setIsError(false);
       setErrorMessage('');
-    }, 3000);
+    }, 5000);
 
     return () => clearTimeout(timer);
   }, [isError]);

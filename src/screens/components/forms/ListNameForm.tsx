@@ -30,8 +30,7 @@ const styles = StyleSheet.create({
     },
     label: {
         fontSize: 22,
-        marginVertical: 5,
-        marginHorizontal: 15
+        margin: 10
     },
     input: {
         borderWidth: 1,

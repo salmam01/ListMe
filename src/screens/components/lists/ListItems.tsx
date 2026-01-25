@@ -3,6 +3,7 @@ import { FlatList, StyleSheet, Text, TouchableOpacity, View } from 'react-native
 import { Item } from '../../../models/domain/Item';
 import ActionButton from '../buttons/ActionButton';
 import Icon from 'react-native-vector-icons/MaterialIcons';
+import { Image } from 'react-native';
 
 
 type Props = {
@@ -41,6 +42,15 @@ export default function ListItems({ items, onPurchasedToggle, onDelete }: Props)
                         </TouchableOpacity>
                         
                         {/* TODO: Add item image path here */}
+                        <Image
+                            source={
+                                item.imagePath
+                                    ? { uri: item.imagePath } 
+                                    : require("../../../assets/Placeholder.png")
+                            }
+                            style={styles.image}
+                            resizeMode="contain"
+                        />
 
                         <View style={styles.textContainer}>
                             <Text style={styles.itemName}>
@@ -113,4 +123,9 @@ const styles = StyleSheet.create({
     color: '#cfcccc',
     textAlign: 'center',
   },
+  image: {
+    width: 75,
+    height: 75,
+    marginRight: 10
+    }
 });

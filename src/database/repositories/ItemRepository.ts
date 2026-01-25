@@ -65,6 +65,83 @@ export async function getItemBySourceId(sourceId: string): Promise<ItemEntity | 
   };
 }
 
+// Create a custom item with local image
+export async function createCustomItem(
+  name: string,
+  imagePath: string
+): Promise<ItemEntity> {
+  const db = await getDb();
+
+  const result = await db.runAsync(
+    `
+    INSERT INTO items (sourceId, name, imagePath, selfCreated)
+    VALUES (?, ?, ?, ?);
+    `,
+    [
+      null,
+      name,
+      imagePath ?? null,
+      1
+    ]
+  );
+
+  return {
+    id: result.lastInsertRowId,
+    sourceId: null,
+    name: name,
+    imageUrl: null,
+    imagePath: imagePath,
+    selfCreated: 1
+  };
+}
+
+// Returns search results for query containing only self created items
+export async function searchForAllItems(query: string): Promise<ItemEntity[]> {
+  const db = await getDb();
+
+  const rows = await db.getAllAsync<any>(
+    `
+    SELECT *
+    FROM items
+    WHERE LOWER(name) LIKE LOWER(?);
+    `,
+    [`%${query}%`]
+  );
+
+  return rows.map(row => ({
+    id: row.id,
+    sourceId: row.sourceId ?? null,
+    name: row.name,
+    imageUrl: row.imageUrl ?? null,
+    imagePath: row.imagePath ?? null,
+    selfCreated: row.selfCreated
+  }));
+}
+
+
+// Returns search results for query containing only self created items
+export async function searchSelfCreatedForItems(query: string): Promise<ItemEntity[]> {
+  const db = await getDb();
+
+  const rows = await db.getAllAsync<any>(
+    `
+    SELECT *
+    FROM items
+    WHERE selfCreated = 1 AND LOWER(name) LIKE LOWER(?);
+    `,
+    [`%${query}%`]
+  );
+
+  return rows.map(row => ({
+    id: row.id,
+    sourceId: row.sourceId ?? null,
+    name: row.name,
+    imageUrl: row.imageUrl ?? null,
+    imagePath: row.imagePath ?? null,
+    selfCreated: row.selfCreated
+  }));
+}
+
 // Insert or update item based on API ID or update existing
 export async function upsertItem(item: {
   sourceId: string,
@@ -126,36 +203,6 @@ export async function upsertItem(item: {
   };
 }
 
-// Create a custom item with local image
-export async function createCustomItem(
-  name: string,
-  imagePath: string
-): Promise<ItemEntity> {
-  const db = await getDb();
-
-  const result = await db.runAsync(
-    `
-    INSERT INTO items (sourceId, name, imagePath, selfCreated)
-    VALUES (?, ?, ?, ?);
-    `,
-    [
-      null,
-      name,
-      imagePath ?? null,
-      1
-    ]
-  );
-
-  return {
-    id: result.lastInsertRowId,
-    sourceId: null,
-    name: name,
-    imageUrl: null,
-    imagePath: imagePath,
-    selfCreated: 1
-  };
-}
-
 // Update item image path
 export async function updateItemImage(
   id: number,
@@ -173,16 +220,6 @@ export async function updateItemImage(
   );
 }
 
-// delete item by ID
-export async function deleteItem(id: number): Promise<void> {
-  const db = await getDb();
-
-  await db.runAsync(
-    'DELETE FROM items WHERE id = ?;',
-    [id]
-  );
-}
-
 // update item name by ID
 export async function updateItemName(
   id: number,
@@ -197,5 +234,24 @@ export async function updateItemName(
     WHERE id = ?;
     `,
     [newName, id]
+  );
+}
+
+// delete item by ID
+export async function deleteItem(id: number): Promise<void> {
+  const db = await getDb();
+
+  await db.runAsync(
+    'DELETE FROM items WHERE id = ?;',
+    [id]
+  );
+}
+
+// delete all items from database
+export async function deleteAllItems(): Promise<void> {
+  const db = await getDb();
+
+  await db.runAsync(
+    'DELETE FROM items;'
   );
 }

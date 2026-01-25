@@ -55,18 +55,6 @@ export async function getAllGroceryLists()
   }));
 }
 
-// Delete a grocery list by ID
-export async function deleteGroceryList(
-  groceryListId: number
-): Promise<void> {
-  const db = await getDb();
-
-  await db.runAsync(
-    'DELETE FROM grocery_lists WHERE id = ?;',
-    [groceryListId]
-  );
-}
-
 // update item name by ID
 export async function updateGroceryListName(
   id: number,
@@ -81,5 +69,26 @@ export async function updateGroceryListName(
     WHERE id = ?;
     `,
     [newName, id]
+  );
+}
+
+// Delete a grocery list by ID
+export async function deleteGroceryList(
+  groceryListId: number
+): Promise<void> {
+  const db = await getDb();
+
+  await db.runAsync(
+    'DELETE FROM grocery_lists WHERE id = ?;',
+    [groceryListId]
+  );
+}
+
+//  Delete all grocery lists from database
+export async function deleteAllGroceryLists(): Promise<void> {
+  const db = await getDb();
+
+  await db.runAsync(
+    'DELETE FROM grocery_lists;'
   );
 }

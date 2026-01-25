@@ -12,8 +12,8 @@ import {
 } from "react-native";
 import { ImageService } from "../../services/images/ImageService";
 import { createCustomItem } from "../../database/repositories/ItemRepository";
-import { useItemContext } from "../../contexts/ItemContext";
-import ErrorToast from "../components/ErrorToast";
+import { useItemContext } from "../../states/contexts/ItemContext";
+import ErrorBanner from "../components/banners/ErrorBanner";
 
 export default function CreateItemScreen({ navigation }: any) {
   const [itemName, setItemName] = useState("");
@@ -113,7 +113,7 @@ export default function CreateItemScreen({ navigation }: any) {
 
   return (
     <ScrollView style={styles.container}>
-      {isError && <ErrorToast message={errorMessage}/>}
+      {isError && <ErrorBanner message={errorMessage}/>}
       <View style={styles.content}>
         <Text style={styles.headtext}>Create new Item</Text>
 
@@ -211,7 +211,7 @@ const styles = StyleSheet.create({
     borderColor: "#f8d4afa6",
     justifyContent: "center",
     alignItems: "center",
-paddingVertical: 12,       
+    paddingVertical: 12,
   },
   content: {
     padding: 20,
@@ -303,5 +303,4 @@ paddingVertical: 12,
     backgroundColor: "#ffffff",
     opacity: 0.7,
   },
-
 });
