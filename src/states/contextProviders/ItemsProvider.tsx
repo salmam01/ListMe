@@ -23,10 +23,12 @@ export function ItemProvider({ children }: { children: React.ReactNode }) {
     try {
       const entities = await getAllItems();
       setItems(mapEntitiesToItems(entities));
+
     } catch (error) {
       console.error("Failed to refresh items:", error);
       setErrorMessage("An error occurred.");
       setIsError(true);
+
     } finally {
       setIsLoading(false);
     }
@@ -39,6 +41,7 @@ export function ItemProvider({ children }: { children: React.ReactNode }) {
       await deleteItem(id);
       setSelectedItem(undefined);
       await refreshItems();
+
     } catch (err) {
       console.error("Failed to delete item:", err);
       setErrorMessage("Failed to delete item.");
@@ -53,6 +56,7 @@ export function ItemProvider({ children }: { children: React.ReactNode }) {
       await updateItemName(id, name);
       setSelectedItem((prev) => (prev ? { ...prev, name } : prev));
       await refreshItems();
+
     } catch (err) {
       console.error("Failed to edit item name:", err);
       setErrorMessage("Failed to edit item name.");
@@ -66,7 +70,7 @@ export function ItemProvider({ children }: { children: React.ReactNode }) {
 
     const timer = setTimeout(() => {
       setIsError(false);
-      setErrorMessage("");
+      setErrorMessage('');
     }, 5000);
 
     return () => clearTimeout(timer);
@@ -79,6 +83,7 @@ export function ItemProvider({ children }: { children: React.ReactNode }) {
     try {
       await updateItemImage(itemId, imagePath);
       setSelectedItem((prev) => (prev ? { ...prev, imagePath } : prev));
+      
     } catch (err) {
       console.error("Failed to edit item image:", err);
       setErrorMessage("Failed to edit item image.");

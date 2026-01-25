@@ -11,7 +11,7 @@ export async function getAllItems(): Promise<ItemEntity[]> {
   // TODO: write a mapping method in parser? --> Done for Items
   return rows.map(row => ({
     id: row.id,
-    sourceId: row.source ?? null,
+    sourceId: row.sourceId ?? null,
     name: row.name,
     imageUrl: row.imageUrl ?? null,
     imagePath: row.imagePath ?? null,
@@ -63,83 +63,6 @@ export async function getItemBySourceId(sourceId: string): Promise<ItemEntity | 
     imagePath: result.imagePath ?? null,
     selfCreated: result.selfCreated
   };
-}
-
-// Create a custom item with local image
-export async function createCustomItem(
-  name: string,
-  imagePath: string
-): Promise<ItemEntity> {
-  const db = await getDb();
-
-  const result = await db.runAsync(
-    `
-    INSERT INTO items (sourceId, name, imagePath, selfCreated)
-    VALUES (?, ?, ?, ?);
-    `,
-    [
-      null,
-      name,
-      imagePath ?? null,
-      1
-    ]
-  );
-
-  return {
-    id: result.lastInsertRowId,
-    sourceId: null,
-    name: name,
-    imageUrl: null,
-    imagePath: imagePath,
-    selfCreated: 1
-  };
-}
-
-// Returns search results for query containing only self created items
-export async function searchForAllItems(query: string): Promise<ItemEntity[]> {
-  const db = await getDb();
-
-  const rows = await db.getAllAsync<any>(
-    `
-    SELECT *
-    FROM items
-    WHERE LOWER(name) LIKE LOWER(?);
-    `,
-    [`%${query}%`]
-  );
-
-  return rows.map(row => ({
-    id: row.id,
-    sourceId: row.sourceId ?? null,
-    name: row.name,
-    imageUrl: row.imageUrl ?? null,
-    imagePath: row.imagePath ?? null,
-    selfCreated: row.selfCreated
-  }));
-}
-
-
-// Returns search results for query containing only self created items
-export async function searchSelfCreatedForItems(query: string): Promise<ItemEntity[]> {
-  const db = await getDb();
-
-  const rows = await db.getAllAsync<any>(
-    `
-    SELECT *
-    FROM items
-    WHERE selfCreated = 1 AND LOWER(name) LIKE LOWER(?);
-    `,
-    [`%${query}%`]
-  );
-
-  return rows.map(row => ({
-    id: row.id,
-    sourceId: row.sourceId ?? null,
-    name: row.name,
-    imageUrl: row.imageUrl ?? null,
-    imagePath: row.imagePath ?? null,
-    selfCreated: row.selfCreated
-  }));
 }
 
 // Insert or update item based on API ID or update existing

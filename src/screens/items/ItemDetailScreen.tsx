@@ -2,9 +2,9 @@ import React, { useState } from "react";
 import { View, Text, StyleSheet, Image, Alert, Pressable } from "react-native";
 import { useItemContext } from "../../states/contexts/ItemContext";
 import { useNavigation } from "@react-navigation/native";
+import { ItemStackNav } from "../../navigation/stack/ItemStackNavigator";
 import ChangeNameModal from "../components/modals/ChangeNameModal";
 import ErrorBanner from "../components/banners/ErrorBanner";
-import { ItemStackNav } from "../../navigation/stack/ItemStackNavigator";
 
 export default function ItemDetailScreen() {
   const navigation = useNavigation<ItemStackNav<"ItemDetailScreen">>();
@@ -42,6 +42,7 @@ export default function ItemDetailScreen() {
           try {
             await deleteItemById(selectedItem.id);
             navigation.goBack();
+
           } catch (err) {
             console.error("Failed to delete item:", err);
             setErrorMessage("An error occurred.");
@@ -63,15 +64,16 @@ export default function ItemDetailScreen() {
       return;
     }
 
-    try {
-      await editItemName(selectedItem.id, newNameTrimmed);
-      setIsModalVisible(false);
-    } catch (err) {
-      console.error("Failed to update item name:", err);
-      setErrorMessage("Could not update item name.");
-      setIsError(true);
-    }
-  };
+  try {
+    await editItemName(selectedItem.id, newNameTrimmed);
+    setIsModalVisible(false);
+
+  } catch (err) {
+    console.error("Failed to update item name:", err);
+    setErrorMessage("Could not update item name.");
+    setIsError(true);
+  }
+};
 
   const openModal = () => {
     setNewName(selectedItem.name);
@@ -85,17 +87,26 @@ export default function ItemDetailScreen() {
 
   return (
     <View style={styles.container}>
-      {isError && <ErrorBanner message={errorMessage} />}
-      <Text style={styles.text} numberOfLines={expanded ? undefined : 2}>
-        {selectedItem.name}
-      </Text>
+      {isError && 
+        <ErrorBanner message={errorMessage}
+      />
+      }
+      <Text style={styles.text}>{selectedItem.name}</Text>
 
-      {selectedItem.name.length > 60 && (
-        <Pressable onPress={() => setExpanded((v) => !v)}>
-          <Text style={styles.showMore}>
-            {expanded ? "show less" : "show more"}
-          </Text>
-        </Pressable>
+      <Image
+        source={
+          selectedItem.imagePath
+            ? { uri: selectedItem.imagePath }
+            : require("../../assets/Placeholder.png")
+        }
+        style={styles.image}
+        resizeMode="cover"
+      />
+
+      {selectedItem.selfCreated !== undefined && (
+        <Text style={styles.meta}>
+          Source: {selectedItem.selfCreated ? "Self Created Item" : "API"}
+        </Text>
       )}
       <View style={styles.actionsContainer}>
         <View style={styles.imageContainer}>

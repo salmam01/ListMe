@@ -10,12 +10,12 @@ type Props = {
     onClick: () => void;
 }
 
-export default function ActionButton({ style, action, onClick }: Props) {
+export default function ActionButton({ textStyle, style, action, onClick }: Props) {
     return (
         <Pressable 
             style={[styles.button, style]} 
             onPress={onClick}>
-            <Icon name={action} style={styles.text}/>
+            <Icon name={action} style={[styles.text, textStyle]}/>
         </Pressable>
     );
 }

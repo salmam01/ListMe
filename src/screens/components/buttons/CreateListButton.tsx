@@ -3,10 +3,11 @@ import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 type Props = {
     isDisabled: boolean;
+    action: string;
     onClick: () => void;
 }
 
-export default function CreateListButton({ isDisabled, onClick }: Props) {
+export default function CreateListButton({ isDisabled, action, onClick }: Props) {
     return (
         <View style={styles.container}>
             <TouchableOpacity 
@@ -16,7 +17,7 @@ export default function CreateListButton({ isDisabled, onClick }: Props) {
                 ]} 
                 onPress={onClick}
                 disabled={isDisabled}>
-                <Text style={styles.text}>Create</Text>
+                <Text style={styles.text}>{action}</Text>
             </TouchableOpacity>
         </View>
     );

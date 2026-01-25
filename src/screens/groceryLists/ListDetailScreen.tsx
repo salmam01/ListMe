@@ -1,16 +1,17 @@
-import React, { useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import { Alert, StyleSheet, View } from 'react-native';
-import ListDetails from '../components/ListDetails';
-import ListItems from '../components/lists/ListItems';
-import ActionButton from '../components/buttons/ActionButton';
-import { useNavigation } from '@react-navigation/native';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { GroceryListNav } from '../../navigation/stack/GroceryListNavigator';
 import { deleteGroceryList, getGroceryListById, updateGroceryListName } from '../../database/repositories/GroceryListRepository';
-import { removeItemFromList, togglePurchased } from '../../database/repositories/GroceryListEntryRepository';
-import ChangeNameModal from '../components/modals/ChangeNameModal';
+import { removeItemFromList, togglePurchased, updateQuantity } from '../../database/repositories/GroceryListEntryRepository';
 import { mapEntityToGroceryList } from '../../services/utils/EntityMapper';
-import ErrorBanner from '../components/banners/ErrorBanner';
 import { useGroceryListContext } from '../../states/contexts/GroceryListContext';
+import ListDetails from '../components/ListDetails';
+import ChangeNameModal from '../components/modals/ChangeNameModal';
+import ListItems from '../components/lists/ListItems';
+import ActionButton from '../components/buttons/ActionButton';
+import ErrorBanner from '../components/banners/ErrorBanner';
+import { ItemEntry } from '../../models/domain/GroceryListEntry';
 
 
 export default function ListDetailScreen() {
@@ -24,7 +25,6 @@ export default function ListDetailScreen() {
         listItems,
         refreshListItems,
         refreshLists,
-        isLoading,
         setIsLoading,
         isError,
         setIsError,
@@ -39,10 +39,12 @@ export default function ListDetailScreen() {
         try {
             const list = await getGroceryListById(selectedList.id);
             setSelectedList(mapEntityToGroceryList(list));
+
         } catch (err) {
             console.log("An error ocurred while refreshing grocery list information: ", err);
             setErrorMessage("An error occurred.");
             setIsError(true);
+
         } finally {
             setIsLoading(false);
         }
@@ -61,6 +63,7 @@ export default function ListDetailScreen() {
             await updateGroceryListName(selectedList.id, newName);
             setModalVisible(false);
             refreshList();
+
         } catch (err) {
             console.log("An error ocurred while editing grocery list name: ", err);
             setErrorMessage("Failed to change grocery list name.");
@@ -91,6 +94,7 @@ export default function ListDetailScreen() {
                         await deleteGroceryList(selectedList.id);
                         navigator.navigate('MainListsScreen');
                         refreshLists();
+
                     } catch (err) {
                         console.log("An error ocurred while deleting grocery list: ", err);
                         setErrorMessage("Failed to delete grocery list.");
@@ -102,7 +106,7 @@ export default function ListDetailScreen() {
     };
 
     const addItemsToList = async() => {
-
+        navigator.navigate('AddItemsToListScreen');
     };
 
     const toggleItemPurchased = async(itemId: number) => {
@@ -111,8 +115,39 @@ export default function ListDetailScreen() {
         try {
             await togglePurchased(itemId);
             refreshListItems(selectedList.id);
+
         } catch (err) {
             console.log("An error ocurred while setting item to purchased: ", err);
+            setErrorMessage("An error occurred.");
+            setIsError(true);
+        }
+    };
+
+    const increaseItemQuantity = async (item: ItemEntry) => {
+        setIsError(false);
+
+        try {
+            await updateQuantity(item.entryId, item.quantity + 1);
+            refreshListItems(selectedList.id);
+
+        } catch (err) {
+            console.error("An error occurred while decreasing item quantity: ", err)
+            setErrorMessage("An error occurred.");
+            setIsError(true);
+        }
+    };
+
+    const decreaseItemQuantity = async (item: ItemEntry) => {
+        setIsError(false);
+
+        try {
+            const newValue = Math.max(item.quantity - 1, 1);
+    
+            await updateQuantity(item.entryId, newValue);
+            refreshListItems(selectedList.id);
+
+        } catch (err) {
+            console.error("An error occurred while decreasing item quantity: ", err)
             setErrorMessage("An error occurred.");
             setIsError(true);
         }
@@ -124,12 +159,20 @@ export default function ListDetailScreen() {
         try {
             await removeItemFromList(itemId);
             refreshListItems(selectedList.id);
+
         } catch (err) {
             console.log("An error ocurred while deleting items from list: ", err);
             setErrorMessage("Failed to delete item from list.");
             setIsError(true);
         }
     };
+
+    useFocusEffect(
+        useCallback(() => {
+            if (!selectedList) return;
+            refreshListItems(selectedList.id);
+        }, [selectedList?.id])
+    );
 
     return (
         <View style={styles.container}>
@@ -153,6 +196,8 @@ export default function ListDetailScreen() {
             <ListItems
                 items={listItems}
                 onPurchasedToggle={toggleItemPurchased}
+                increaseQuantity={increaseItemQuantity}
+                decreaseQuantity={decreaseItemQuantity}
                 onDelete={deleteItemFromList}
             />
 
@@ -161,7 +206,7 @@ export default function ListDetailScreen() {
                     action='add'
                     style={styles.actionButton}
                     textStyle={styles.actionButtonText}
-                    onClick={addItemsToList} // TODO: add items to already existing grocery list
+                    onClick={addItemsToList}
                 />
             </View>
         </View>
@@ -190,4 +235,4 @@ const styles = StyleSheet.create({
         fontSize: 35,
         color: '#fff'
     }
-})
+});

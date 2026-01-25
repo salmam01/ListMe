@@ -32,7 +32,7 @@ const styles = StyleSheet.create({
     flex: 1,
     flexDirection: 'row',
     width: '100%',
-    maxHeight: '15%',
+    maxHeight: '10%',
     alignItems: 'center',
     backgroundColor: '#fff',
     justifyContent: 'space-between'
@@ -40,10 +40,11 @@ const styles = StyleSheet.create({
   buttonContainer: {
     alignContent: 'center',
     flexDirection: 'row',
-    margin: 20,
+    margin: 20
   },
   title: {
     textAlign: 'left',
+    fontWeight: '600',
     fontSize: 25,
     marginHorizontal: 30
   }

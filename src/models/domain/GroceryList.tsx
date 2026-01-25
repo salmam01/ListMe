@@ -1,7 +1,7 @@
-import { Item } from "./Item";
+import { ItemEntry } from "./GroceryListEntry";
 
 export type GroceryList = {
     id: number;
     name: string;
-    items: Item[];
+    items?: ItemEntry[];
 };

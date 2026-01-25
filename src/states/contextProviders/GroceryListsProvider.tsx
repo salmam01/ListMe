@@ -1,15 +1,15 @@
 import { useEffect, useState } from "react";
 import { GroceryList } from "../../models/domain/GroceryList";
 import { getAllGroceryLists } from "../../database/repositories/GroceryListRepository";
-import { mapEntitiesToGroceryLists, mapEntityEntriesToItems } from "../../services/utils/EntityMapper";
-import { Item } from "../../models/domain/Item";
+import { mapEntitiesToGroceryLists, mapEntityEntriesToItemEntry } from "../../services/utils/EntityMapper";
 import { getItemsForList } from "../../database/repositories/GroceryListEntryRepository";
 import { GroceryListContext } from "../contexts/GroceryListContext";
+import { ItemEntry } from "../../models/domain/GroceryListEntry";
 
 export function GroceryListProvider({ children }: { children: React.ReactNode }) {
   const [groceryLists, setGroceryLists] = useState<GroceryList[]>([]);
   const [selectedList, setSelectedList] = useState<GroceryList>();
-  const [listItems, setListItems] = useState<Item[]>([]);
+  const [listItems, setListItems] = useState<ItemEntry[]>([]);
   const [newListName, setNewListName] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
@@ -41,7 +41,7 @@ export function GroceryListProvider({ children }: { children: React.ReactNode })
     
     try {
       const itemEntities = await getItemsForList(listId);
-      setListItems(mapEntityEntriesToItems(itemEntities));
+      setListItems(mapEntityEntriesToItemEntry(itemEntities));
 
     } catch (err) {
       console.error("Failed to fetch items for list.", err);

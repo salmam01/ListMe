@@ -1,11 +1,12 @@
 import { getDb } from '../Database';
 import { GroceryListEntryEntity } from '../entities/GroceryListEntryEntity';
+import { ItemEntity } from '../entities/ItemEntity';
 
 // Add item to grocery list, if not already present
 export async function addItemToList(
   groceryListId: number,
   itemId: number,
-  quantity: number = 1
+  quantity: number
 ): Promise<void> {
   const db = await getDb();
 
@@ -16,18 +17,6 @@ export async function addItemToList(
     VALUES (?, ?, ?, 0);
     `,
     [groceryListId, itemId, quantity]
-  );
-}
-
-// Remove item from grocery list
-export async function removeItemFromList(
-  groceryListItemId: number
-): Promise<void> {
-  const db = await getDb();
-
-  await db.runAsync(
-    'DELETE FROM grocery_list_items WHERE id = ?;',
-    [groceryListItemId]
   );
 }
 
@@ -66,7 +55,6 @@ export async function updateQuantity(
     [quantity, groceryListItemId]
   );
 }
-
 
 // Get all items for a grocery list with unchecked first and checked last
 export async function getItemsForList(
@@ -109,4 +97,61 @@ export async function getItemsForList(
       selfCreated: row.selfCreated
     },
   }));
+}
+
+// Check if an item is already in the list
+export async function checkIfItemInList(
+  groceryListId: number,
+  itemId: number
+): Promise<GroceryListEntryEntity | null> {
+  const db = await getDb();
+
+  const row = await db.getFirstAsync<any>(
+    `
+    SELECT
+      gli.id            AS connectionId,
+      gli.groceryListId AS groceryListId,
+      gli.purchased     AS purchased,
+      gli.quantity      AS quantity,
+      i.id              AS itemId,
+      i.sourceId        AS sourceId,
+      i.name            AS name,
+      i.imageUrl        AS imageUrl,
+      i.imagePath       AS imagePath,
+      i.selfCreated     AS selfCreated
+    FROM grocery_list_items gli
+    JOIN items i ON i.id = gli.itemId
+    WHERE gli.groceryListId = ? AND gli.itemId = ?;
+    `,
+    [groceryListId, itemId]
+  );
+
+  if (!row) return null;
+
+  return {
+    id: row.connectionId,
+    groceryListId: row.groceryListId,
+    purchased: row.purchased === 1,
+    quantity: row.quantity,
+    item: {
+      id: row.itemId,
+      sourceId: row.sourceId,
+      name: row.name,
+      imageUrl: row.imageUrl ?? undefined,
+      imagePath: row.imagePath ?? undefined,
+      selfCreated: row.selfCreated
+    }
+  };
+}
+
+// Remove item from grocery list
+export async function removeItemFromList(
+  groceryListItemId: number
+): Promise<void> {
+  const db = await getDb();
+
+  await db.runAsync(
+    'DELETE FROM grocery_list_items WHERE id = ?;',
+    [groceryListItemId]
+  );
 }

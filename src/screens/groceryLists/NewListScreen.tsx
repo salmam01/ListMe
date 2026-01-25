@@ -1,17 +1,30 @@
 import { View, Text, StyleSheet } from "react-native";
-import CreateListButton from "../components/buttons/CreateListButton";
-import ListNameForm from "../components/forms/ListNameForm";
 import { useNavigation } from "@react-navigation/native";
 import { GroceryListNav } from "../../navigation/stack/GroceryListNavigator";
 import { useGroceryListContext } from '../../states/contexts/GroceryListContext';
+import CreateListButton from "../components/buttons/CreateListButton";
+import ListNameForm from "../components/forms/ListNameForm";
+
 
 export default function NewListScreen() {
   const navigator = useNavigation<GroceryListNav<'NewListScreen'>>();
 
   const {
     newListName,
-    setNewListName
+    setNewListName,
+    selectedList,
+    setSelectedList,
+    setListItems
   } = useGroceryListContext();
+
+  const resetStates = () => {
+    if (selectedList) {
+      setSelectedList(undefined);
+    }
+    setListItems([]);
+
+    navigator.navigate('AddItemsToListScreen');
+  };
 
   return (
     <View style={styles.container}>
@@ -22,7 +35,8 @@ export default function NewListScreen() {
       />
       <CreateListButton 
         isDisabled={newListName.length <= 0}
-        onClick={() => navigator.navigate('AddItemsToListScreen')} 
+        action="Create"
+        onClick={resetStates}
       />
     </View>
   );
