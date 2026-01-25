@@ -1,9 +1,9 @@
 import React, { useState } from "react";
 import { View, Text, StyleSheet, Image, Alert, Pressable } from "react-native";
-import { useItemContext } from "../../contexts/ItemContext";
+import { useItemContext } from "../../states/contexts/ItemContext";
 import { useNavigation } from "@react-navigation/native";
-import ChangeNameModal from "../components/ChangeNameModal";
-import ErrorToast from "../components/ErrorToast";
+import ChangeNameModal from "../components/modals/ChangeNameModal";
+import ErrorBanner from "../components/banners/ErrorBanner";
 
 export default function ItemDetailScreen() {
   const navigation = useNavigation();
@@ -43,6 +43,7 @@ const confirmDelete = () => {
           try {
             await deleteItemById(selectedItem.id);
             navigation.goBack();
+
           } catch (err) {
             console.error("Failed to delete item:", err);
             setErrorMessage("An error occurred.");
@@ -68,6 +69,7 @@ const saveNewName = async () => {
   try {
     await editItemName(selectedItem.id, newNameTrimmed);
     setIsModalVisible(false);
+
   } catch (err) {
     console.error("Failed to update item name:", err);
     setErrorMessage("Could not update item name.");
@@ -87,7 +89,7 @@ const saveNewName = async () => {
 
   return (
     <View style={styles.container}>
-      {isError && <ErrorToast message={errorMessage}/>}
+      {isError && <ErrorBanner message={errorMessage}/>}
       <Text style={styles.text}>{selectedItem.name}</Text>
 
       <Image

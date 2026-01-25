@@ -1,6 +1,6 @@
 import { createContext, useContext } from "react";
-import { GroceryList } from "../models/domain/GroceryList";
-import { Item } from "../models/domain/Item";
+import { GroceryList } from "../../models/domain/GroceryList";
+import { Item } from "../../models/domain/Item";
 
 export type GroceryListState = {
     groceryLists: GroceryList[];
@@ -26,9 +26,8 @@ export type GroceryListState = {
     setErrorMessage: (message: string) => void;
 }
 
-export const GroceryListContext = createContext<GroceryListState | undefined>(
-    undefined
-);
+export const GroceryListContext 
+= createContext<GroceryListState | undefined> (undefined);
 
 export function useGroceryListContext() {
     const groceryListState = useContext(GroceryListContext);

@@ -3,6 +3,7 @@ import TabNavigator from "./src/navigation/tab/TabNavigator";
 import { useEffect, useState } from "react";
 import { initDb } from "./src/database/Database";
 import { View, ActivityIndicator } from "react-native";
+import { NetworkContextProvider } from "./src/states/contextProviders/NetworkContextProvider";
 
 export default function App() {
   const [isDbReady, setIsDbReady] = useState(false);
@@ -27,8 +28,10 @@ export default function App() {
   }
 
   return (
-    <NavigationContainer>
-      <TabNavigator />
-    </NavigationContainer>
+    <NetworkContextProvider>
+      <NavigationContainer>
+        <TabNavigator />
+      </NavigationContainer>
+    </NetworkContextProvider>
   );
 }

@@ -1,16 +1,17 @@
 import React, { useState } from 'react';
 import { Alert, StyleSheet, View } from 'react-native';
-import { useGroceryListContext } from '../../contexts/GroceryListContext';
-import ListDetails from '../components/groceryLists/ListDetails';
-import ListItems from '../components/groceryLists/ListItems';
+import ListDetails from '../components/ListDetails';
+import ListItems from '../components/lists/ListItems';
 import ActionButton from '../components/buttons/ActionButton';
 import { useNavigation } from '@react-navigation/native';
 import { GroceryListNav } from '../../navigation/stack/GroceryListNavigator';
 import { deleteGroceryList, getGroceryListById, updateGroceryListName } from '../../database/repositories/GroceryListRepository';
 import { removeItemFromList, togglePurchased } from '../../database/repositories/GroceryListEntryRepository';
-import ChangeNameModal from '../components/ChangeNameModal';
+import ChangeNameModal from '../components/modals/ChangeNameModal';
 import { mapEntityToGroceryList } from '../../services/utils/EntityMapper';
-import ErrorToast from '../components/ErrorToast';
+import ErrorBanner from '../components/banners/ErrorBanner';
+import { useGroceryListContext } from '../../states/contexts/GroceryListContext';
+
 
 export default function ListDetailScreen() {
     const navigator = useNavigation<GroceryListNav<'ListDetailScreen'>>();
@@ -133,7 +134,7 @@ export default function ListDetailScreen() {
     return (
         <View style={styles.container}>
             {isError && 
-                <ErrorToast message={errorMessage}/>
+                <ErrorBanner message={errorMessage}/>
             }
             <ListDetails 
                 onEdit={openModal}

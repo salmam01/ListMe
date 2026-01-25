@@ -55,7 +55,7 @@ const styles = StyleSheet.create({
     fontSize: 20,
     fontStyle: 'italic',
     padding: 20,
-    color: '#444444',
+    color: '#cfcccc',
     textAlign: 'center'
   },
   item: {

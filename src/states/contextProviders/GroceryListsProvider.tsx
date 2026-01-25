@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
-import { GroceryListContext } from "../GroceryListContext";
 import { GroceryList } from "../../models/domain/GroceryList";
 import { getAllGroceryLists } from "../../database/repositories/GroceryListRepository";
 import { mapEntitiesToGroceryLists, mapEntityEntriesToItems } from "../../services/utils/EntityMapper";
 import { Item } from "../../models/domain/Item";
 import { getItemsForList } from "../../database/repositories/GroceryListEntryRepository";
+import { GroceryListContext } from "../contexts/GroceryListContext";
 
 export function GroceryListProvider({ children }: { children: React.ReactNode }) {
   const [groceryLists, setGroceryLists] = useState<GroceryList[]>([]);

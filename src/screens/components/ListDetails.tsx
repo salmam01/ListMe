@@ -1,7 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { GroceryList } from '../../../models/domain/GroceryList';
-import ActionButton from '../buttons/ActionButton';
+import { GroceryList } from '../../models/domain/GroceryList';
+import ActionButton from './buttons/ActionButton';
 
 type Props = {
   list: GroceryList;

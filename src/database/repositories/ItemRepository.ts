@@ -96,6 +96,30 @@ export async function createCustomItem(
 }
 
 // Returns search results for query containing only self created items
+export async function searchForAllItems(query: string): Promise<ItemEntity[]> {
+  const db = await getDb();
+
+  const rows = await db.getAllAsync<any>(
+    `
+    SELECT *
+    FROM items
+    WHERE LOWER(name) LIKE LOWER(?);
+    `,
+    [`%${query}%`]
+  );
+
+  return rows.map(row => ({
+    id: row.id,
+    sourceId: row.sourceId ?? null,
+    name: row.name,
+    imageUrl: row.imageUrl ?? null,
+    imagePath: row.imagePath ?? null,
+    selfCreated: row.selfCreated
+  }));
+}
+
+
+// Returns search results for query containing only self created items
 export async function searchSelfCreatedForItems(query: string): Promise<ItemEntity[]> {
   const db = await getDb();
 
@@ -220,5 +244,14 @@ export async function deleteItem(id: number): Promise<void> {
   await db.runAsync(
     'DELETE FROM items WHERE id = ?;',
     [id]
+  );
+}
+
+// delete all items from database
+export async function deleteAllItems(): Promise<void> {
+  const db = await getDb();
+
+  await db.runAsync(
+    'DELETE FROM items;'
   );
 }

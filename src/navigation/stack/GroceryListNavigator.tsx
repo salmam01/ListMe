@@ -5,7 +5,7 @@ import MainListsScreen from '../../screens/groceryLists/MainListsScreen';
 import NewListScreen from '../../screens/groceryLists/NewListScreen';
 import AddItemsToListScreen from '../../screens/groceryLists/AddItemsToListScreen';
 import Background from '../../screens/components/Background';
-import { GroceryListProvider } from '../../contexts/providers/GroceryListsProvider';
+import { GroceryListProvider } from '../../states/contextProviders/GroceryListsProvider';
 
 const Stack = createStackNavigator<GroceryListStack>();
 

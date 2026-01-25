@@ -89,7 +89,7 @@ const styles = StyleSheet.create({
         fontSize: 20,
         fontStyle: 'italic',
         padding: 20,
-        color: '#e41126',
+        color: '#cfcccc',
         textAlign: 'center'
     },
     listContainer: {

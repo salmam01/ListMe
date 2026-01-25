@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Item } from "../../models/domain/Item";
 import { deleteItem, getAllItems, updateItemName } from "../../database/repositories/ItemRepository";
 import { mapEntitiesToItems } from "../../services/utils/EntityMapper";
-import { ItemContext } from "../ItemContext";
+import { ItemContext } from "../contexts/ItemContext";
 
 export function ItemProvider({ children }: { children: React.ReactNode }) {
   const [items, setItems] = useState<Item[]>([]);

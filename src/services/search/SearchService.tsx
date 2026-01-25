@@ -1,4 +1,4 @@
-import { searchSelfCreatedForItems } from "../../database/repositories/ItemRepository";
+import { searchForAllItems, searchSelfCreatedForItems } from "../../database/repositories/ItemRepository";
 import { Item } from "../../models/domain/Item";
 import { getQueryResults } from "../api/ApiService";
 import { mapDtoToItem } from "../utils/DtoMapper";
@@ -6,7 +6,6 @@ import { mapEntitiesToItems } from "../utils/EntityMapper";
 
 export async function searchForItems(query: string): Promise<Item[]> {
     console.log("Incoming query: ", query);
-    // Check if user is online
 
     try {
         // Fetch query results from API
@@ -31,6 +30,26 @@ export async function searchForItems(query: string): Promise<Item[]> {
             a.name.toLocaleLowerCase().localeCompare(b.name.toLocaleLowerCase())
         );
 
+    } catch (err) {
+        console.error("Failed to search for query: ", err);
+        return [];
+    }
+}
+
+export async function searchForItemsInDb(query: string): Promise<Item[]> {
+    console.log("Incoming query: ", query);
+
+    try {
+        const dbItems = await searchForAllItems(query) || [];
+        const mappedDbItems = mapEntitiesToItems(dbItems);
+
+        if (mappedDbItems.length === 0) {
+            console.log("No items found in database.");
+        }
+
+        return mappedDbItems.sort((a, b) => 
+            a.name.toLocaleLowerCase().localeCompare(b.name.toLocaleLowerCase())
+        );
     } catch (err) {
         console.error("Failed to search for query: ", err);
         return [];
