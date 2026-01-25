@@ -4,9 +4,10 @@ import { useItemContext } from "../../states/contexts/ItemContext";
 import { useNavigation } from "@react-navigation/native";
 import ChangeNameModal from "../components/modals/ChangeNameModal";
 import ErrorBanner from "../components/banners/ErrorBanner";
+import { ItemStackNav } from "../../navigation/stack/ItemStackNavigator";
 
 export default function ItemDetailScreen() {
-  const navigation = useNavigation();
+  const navigation = useNavigation<ItemStackNav<"ItemDetailScreen">>();
 
   const [newName, setNewName] = useState("");
   const [isModalVisible, setIsModalVisible] = useState(false);
@@ -28,13 +29,10 @@ export default function ItemDetailScreen() {
     );
   }
 
-const confirmDelete = () => {
-  setIsError(false);
+  const confirmDelete = () => {
+    setIsError(false);
 
-  Alert.alert(
-    "Delete Item",
-    "Are you sure you want to delete this item?",
-    [
+    Alert.alert("Delete Item", "Are you sure you want to delete this item?", [
       { text: "Cancel", style: "cancel" },
       {
         text: "Delete",
@@ -43,7 +41,6 @@ const confirmDelete = () => {
           try {
             await deleteItemById(selectedItem.id);
             navigation.goBack();
-
           } catch (err) {
             console.error("Failed to delete item:", err);
             setErrorMessage("An error occurred.");
@@ -51,31 +48,29 @@ const confirmDelete = () => {
           }
         },
       },
-    ]
-  );
-};
+    ]);
+  };
 
-const saveNewName = async () => {
-  setIsError(false);
+  const saveNewName = async () => {
+    setIsError(false);
 
-  const newNameTrimmed = newName.trim();
+    const newNameTrimmed = newName.trim();
 
-  if (!newNameTrimmed || newNameTrimmed === selectedItem.name) {
-    setIsModalVisible(false);
-    setNewName(selectedItem.name);
-    return;
-  }
+    if (!newNameTrimmed || newNameTrimmed === selectedItem.name) {
+      setIsModalVisible(false);
+      setNewName(selectedItem.name);
+      return;
+    }
 
-  try {
-    await editItemName(selectedItem.id, newNameTrimmed);
-    setIsModalVisible(false);
-
-  } catch (err) {
-    console.error("Failed to update item name:", err);
-    setErrorMessage("Could not update item name.");
-    setIsError(true);
-  }
-};
+    try {
+      await editItemName(selectedItem.id, newNameTrimmed);
+      setIsModalVisible(false);
+    } catch (err) {
+      console.error("Failed to update item name:", err);
+      setErrorMessage("Could not update item name.");
+      setIsError(true);
+    }
+  };
 
   const openModal = () => {
     setNewName(selectedItem.name);
@@ -89,7 +84,7 @@ const saveNewName = async () => {
 
   return (
     <View style={styles.container}>
-      {isError && <ErrorBanner message={errorMessage}/>}
+      {isError && <ErrorBanner message={errorMessage} />}
       <Text style={styles.text}>{selectedItem.name}</Text>
 
       <Image
@@ -119,6 +114,17 @@ const saveNewName = async () => {
         closeModal={closeModal}
         isModalVisible={isModalVisible}
       />
+
+      <Pressable
+        style={styles.Button}
+        onPress={() =>
+          navigation.navigate("EditItemImageScreen", {
+            itemId: selectedItem.id,
+          })
+        }
+      >
+        <Text>Edit Picture</Text>
+      </Pressable>
 
       <Pressable style={styles.deleteButton} onPress={confirmDelete}>
         <Text>Delete Item</Text>

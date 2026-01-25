@@ -5,6 +5,7 @@ import Background from '../../screens/components/Background';
 import CreateItemScreen from '../../screens/items/CreateItemScreen';
 import ItemDetailScreen from '../../screens/items/ItemDetailScreen';
 import { ItemProvider } from '../../states/contextProviders/ItemsProvider';
+import EditItemImageScreen from '../../screens/items/EditItemImageScreen';
 
 const Stack = createStackNavigator<ItemStack>();
 
@@ -12,6 +13,7 @@ export type ItemStack = {
     MainItemsScreen: undefined;
     CreateItemScreen: undefined;
     ItemDetailScreen: undefined;
+    EditItemImageScreen: { itemId: number };
 };
 
 export type ItemStackNav<T extends keyof ItemStack> =
@@ -37,6 +39,11 @@ export default function ItemStackNavigator() {
                     <Stack.Screen
                         name='ItemDetailScreen'
                         component={ItemDetailScreen}
+                    />
+
+                    <Stack.Screen
+                        name='EditItemImageScreen'
+                        component={EditItemImageScreen}
                     />
                     
                     

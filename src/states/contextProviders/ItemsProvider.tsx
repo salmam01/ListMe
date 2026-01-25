@@ -1,6 +1,11 @@
 import React, { useEffect, useState } from "react";
 import { Item } from "../../models/domain/Item";
-import { deleteItem, getAllItems, updateItemName } from "../../database/repositories/ItemRepository";
+import {
+  deleteItem,
+  getAllItems,
+  updateItemImage,
+  updateItemName,
+} from "../../database/repositories/ItemRepository";
 import { mapEntitiesToItems } from "../../services/utils/EntityMapper";
 import { ItemContext } from "../contexts/ItemContext";
 
@@ -9,7 +14,7 @@ export function ItemProvider({ children }: { children: React.ReactNode }) {
   const [selectedItem, setSelectedItem] = useState<Item | undefined>();
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
-  const [errorMessage, setErrorMessage] = useState('');
+  const [errorMessage, setErrorMessage] = useState("");
 
   const refreshItems = async () => {
     setIsError(false);
@@ -18,15 +23,11 @@ export function ItemProvider({ children }: { children: React.ReactNode }) {
     try {
       const entities = await getAllItems();
       setItems(mapEntitiesToItems(entities));
-
-    } 
-    catch (error) {
+    } catch (error) {
       console.error("Failed to refresh items:", error);
       setErrorMessage("An error occurred.");
       setIsError(true);
-
-    } 
-    finally {
+    } finally {
       setIsLoading(false);
     }
   };
@@ -38,7 +39,6 @@ export function ItemProvider({ children }: { children: React.ReactNode }) {
       await deleteItem(id);
       setSelectedItem(undefined);
       await refreshItems();
-
     } catch (err) {
       console.error("Failed to delete item:", err);
       setErrorMessage("Failed to delete item.");
@@ -53,7 +53,6 @@ export function ItemProvider({ children }: { children: React.ReactNode }) {
       await updateItemName(id, name);
       setSelectedItem((prev) => (prev ? { ...prev, name } : prev));
       await refreshItems();
-
     } catch (err) {
       console.error("Failed to edit item name:", err);
       setErrorMessage("Failed to edit item name.");
@@ -67,11 +66,25 @@ export function ItemProvider({ children }: { children: React.ReactNode }) {
 
     const timer = setTimeout(() => {
       setIsError(false);
-      setErrorMessage('');
+      setErrorMessage("");
     }, 5000);
 
     return () => clearTimeout(timer);
   }, [isError]);
+
+
+  const editItemImage = async (itemId: number, imagePath: string | null) => {
+    setIsError(false);
+
+    try {
+      await updateItemImage(itemId, imagePath);
+      setSelectedItem((prev) => (prev ? { ...prev, imagePath } : prev));
+    } catch (err) {
+      console.error("Failed to edit item image:", err);
+      setErrorMessage("Failed to edit item image.");
+      setIsError(true);
+    }
+  };
 
   return (
     <ItemContext.Provider
@@ -87,7 +100,8 @@ export function ItemProvider({ children }: { children: React.ReactNode }) {
         isError,
         setIsError,
         errorMessage,
-        setErrorMessage
+        setErrorMessage,
+        editItemImage,
       }}
     >
       {children}

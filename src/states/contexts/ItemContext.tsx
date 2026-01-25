@@ -20,6 +20,8 @@ export type ItemState = {
 
   errorMessage: string;
   setErrorMessage: (message: string) => void;
+
+  editItemImage: (itemId: number, imagePath: string | null) => Promise<void>;
 };
 
 export const ItemContext =
