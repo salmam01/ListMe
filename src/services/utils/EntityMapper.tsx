@@ -4,6 +4,7 @@ import { ItemEntity } from "../../database/entities/ItemEntity";
 import { GroceryList } from "../../models/domain/GroceryList";
 import { Item } from "../../models/domain/Item";
 
+// Maps Grocery List Entity to Grocery List Domain Model
 export function mapEntityToGroceryList(
     entity: GroceryListEntity
 ): GroceryList {

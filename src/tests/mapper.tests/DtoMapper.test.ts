@@ -1,23 +1,17 @@
 import { mapDtoToItem } from "../../services/utils/DtoMapper";
-import { ProductList } from "../../models/dto/ProductList";
+import { Product } from "../../models/dto/Product";
 
 describe("DtoMapper - mapDtoToItem", () => {
-  it("maps ProductList to Item[] correctly", () => {
-    const dto: ProductList = {
-      count: 1,
-      page: 1,
-      page_count: 1,
-      page_size: 10,
-      products: [
-        {
-          code: "123",
-          product_name: "Apple",
-          image_small_url: "img.jpg",
-        },
-      ],
-    };
+  it("maps Product[] to Item[] correctly", () => {
+    const products: Product[] = [
+      {
+        code: "123",
+        product_name: "Apple",
+        image_small_url: "img.jpg",
+      },
+    ];
 
-    const result = mapDtoToItem(dto);
+    const result = mapDtoToItem(products);
 
     expect(result).toEqual([
       {
@@ -31,34 +25,22 @@ describe("DtoMapper - mapDtoToItem", () => {
   });
 
   it("sets imageUrl to undefined when image_small_url is missing", () => {
-    const dto: ProductList = {
-      count: 1,
-      page: 1,
-      page_count: 1,
-      page_size: 10,
-      products: [
-        {
-          code: "456",
-          product_name: "Banana",
-        },
-      ],
-    };
+    const products: Product[] = [
+      {
+        code: "456",
+        product_name: "Banana",
+      },
+    ];
 
-    const result = mapDtoToItem(dto);
+    const result = mapDtoToItem(products);
 
     expect(result[0].imageUrl).toBeUndefined();
   });
 
-  it("returns empty array when products list is empty", () => {
-    const dto: ProductList = {
-      count: 0,
-      page: 1,
-      page_count: 0,
-      page_size: 10,
-      products: [],
-    };
+  it("returns empty array when product array is empty", () => {
+    const products: Product[] = [];
 
-    const result = mapDtoToItem(dto);
+    const result = mapDtoToItem(products);
 
     expect(result).toEqual([]);
   });
