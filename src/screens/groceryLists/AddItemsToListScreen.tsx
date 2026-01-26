@@ -5,7 +5,7 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { GroceryListNav } from '../../navigation/stack/GroceryListNavigator';
 import { createGroceryList } from '../../database/repositories/GroceryListRepository';
 import { addItemToList, checkIfItemInList, updateQuantity } from '../../database/repositories/GroceryListEntryRepository';
-import { upsertItem } from '../../database/repositories/ItemRepository';
+import { addItem } from '../../database/repositories/ItemRepository';
 import { ImageService } from '../../services/images/ImageService';
 import { searchForItems, searchForItemsInDb } from '../../services/search/SearchService';
 import { useNetworkContext } from '../../states/contexts/NetworkContext';
@@ -92,7 +92,7 @@ export default function AddItemsToListScreen() {
             selectedItem => selectedItem.sourceId === item.sourceId
         );
 
-        // item.quantity + 1 instead of adding it to the list again
+        // Increase item quantity instead of adding it to the list again
         if (existingItem) {
             existingItem.quantity = existingItem.quantity + 1;
             setSelectedItems([...selectedItems]);
@@ -112,7 +112,7 @@ export default function AddItemsToListScreen() {
     };
 
     const onCreateClicked = async () => {
-        if (selectedItems.length == 0) return;
+        if (selectedItems.length === 0) return;
         setIsError(false);
         setIsLoading(true);
 
@@ -123,7 +123,7 @@ export default function AddItemsToListScreen() {
                 
             // If a list is selected, we are adding items, not creating a new list
             } else {
-                await addToExistingList();
+                await addItemsToExistingList();
             }
 
         } catch (err) {
@@ -144,54 +144,53 @@ export default function AddItemsToListScreen() {
         
         //  Create new Items and retrieve DB entities
         const dbItemList = await Promise.all(
-            selectedItems.map(async item =>{
+            selectedItems.map(async item => {
                 let imagePath: string | null = null;
-
                 if (item.imageUrl) {
                     imagePath = await ImageService.saveImageFromUrl(item.imageUrl);
                 }
-                return upsertItem({
+
+                const dbItem = await addItem({
+                    id: item.id,
                     sourceId: item.sourceId,
                     name: item.name,
                     imageUrl: item.imageUrl,
                     imagePath: imagePath,
                     selfCreated: item.selfCreated
-                })
+                });
+
+                return { dbItem, selectedItem: item };
             })
         );
 
-        //  Create a new GroceryListEntry
+        console.log("selectedItems:", selectedItems.map(i => ({ id: i?.id, sourceId: i?.sourceId, name: i.name, quantity: i.quantity })));
+
+        //  Create a new list entry
         await Promise.all(
-        selectedItems.map(async selectedItem => {
-            const dbItem = dbItemList.find(
-            dbItem => dbItem.sourceId === selectedItem.sourceId
-            );
-
-            if (!dbItem) return;
-
-            await addItemToList(
-                newList.id,
-                dbItem.id,
-                selectedItem.quantity
-            );
-        })
+            dbItemList.map(async ({ dbItem, selectedItem }) => {
+                await addItemToList(
+                    newList.id,
+                    dbItem.id,
+                    selectedItem.quantity
+                );
+            })
         );
         
-        //  Refresh UI & return to main screen
-        await refreshLists();
+        //  Return to main screen
         navigator.navigate('MainListsScreen');
     };
 
-    const addToExistingList = async() => {
-        // Add items to database
+    const addItemsToExistingList = async() => {
+        // Add items to database if they don't exist
         const dbItemList = await Promise.all(
-            selectedItems.map(async item =>{
+            selectedItems.map(async item => {
                 let imagePath: string | null = null;
 
                 if (item.imageUrl) {
                     imagePath = await ImageService.saveImageFromUrl(item.imageUrl);
                 }
-                return upsertItem({
+                return addItem({
+                    id: item.id,
                     sourceId: item.sourceId,
                     name: item.name,
                     imageUrl: item.imageUrl,
@@ -201,15 +200,15 @@ export default function AddItemsToListScreen() {
             })
         );
 
-        // Check if items already exists in in grocery list enty  
         await Promise.all(
             dbItemList.map(async item => {
+                // Check if items already exists in grocery list entry  
                 const existingEntry = await checkIfItemInList(selectedList.id, item.id);
 
+                // If item is already in list, increment quantity
                 if (existingEntry) {
-                    // If item is already in list, increment quantity
                     const selectedItem = selectedItems.find(
-                        si => si.sourceId === item.sourceId
+                        selectedItem => selectedItem.sourceId === item.sourceId
                     );
 
                     const addedQuantity = selectedItem?.quantity ?? 1;
@@ -219,10 +218,10 @@ export default function AddItemsToListScreen() {
                         existingEntry.quantity + addedQuantity
                     );
 
+                // If item not in list, add new entry
                 } else {
-                    // If item not in list, add new entry
                     const selectedItem = selectedItems.find(
-                        si => si.sourceId === item.sourceId
+                        selectedItem => selectedItem.sourceId === item.sourceId
                     );
 
                     const quantity = selectedItem?.quantity ?? 1;

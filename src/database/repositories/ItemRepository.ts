@@ -29,6 +29,7 @@ export async function getItemById(id: number): Promise<ItemEntity | null> {
   );
 
   if (!result) {
+    console.log("no matching item found.");
     return null;
   }
 
@@ -141,7 +142,9 @@ export async function searchForSelfCreatedItems(query: string): Promise<ItemEnti
     selfCreated: row.selfCreated
   }));
 }
-export async function upsertItem(item: {
+
+export async function addItem(item: {
+  id?: number,
   sourceId: string | null,
   name: string,
   imageUrl?: string,
@@ -154,26 +157,12 @@ export async function upsertItem(item: {
 
   if (item.sourceId) {
     existing = await getItemBySourceId(item.sourceId);
-  } else if (item.selfCreated) {
-    existing = await db.getFirstAsync<ItemEntity>(
-      `SELECT * FROM items WHERE selfCreated = 1 AND name = ?;`,
-      [item.name]
-    );
+
+  } else if (item.id && item.selfCreated) {
+    existing = await getItemById(item.id);
   }
 
-  if (existing) {
-    await db.runAsync(
-      `UPDATE items SET name = ?, imageUrl = ?, imagePath = ? WHERE id = ?;`,
-      [item.name, item.imageUrl ?? null, item.imagePath ?? null, existing.id]
-    );
-
-    return {
-      ...existing,
-      name: item.name,
-      imageUrl: item.imageUrl,
-      imagePath: item.imagePath
-    };
-  }
+  if (existing) return existing;
 
   const result = await db.runAsync(
     `INSERT INTO items (sourceId, name, imageUrl, imagePath, selfCreated)

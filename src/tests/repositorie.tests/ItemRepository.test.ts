@@ -164,7 +164,7 @@ describe("ItemRepository", () => {
       mockDb.getFirstAsync.mockResolvedValue(existingItem);
       mockDb.runAsync.mockResolvedValue({});
 
-      const result = await ItemRepository.upsertItem({
+      const result = await ItemRepository.addItem({
         sourceId: "api-123",
         name: "Updated Name",
         imageUrl: "http://new-image.jpg",
@@ -189,7 +189,7 @@ describe("ItemRepository", () => {
       mockDb.getFirstAsync.mockResolvedValue(null);
       mockDb.runAsync.mockResolvedValue({ lastInsertRowId: 5 });
 
-      const result = await ItemRepository.upsertItem({
+      const result = await ItemRepository.addItem({
         sourceId: "api-new",
         name: "New Item",
         imageUrl: "http://image.jpg",
@@ -215,7 +215,7 @@ describe("ItemRepository", () => {
       mockDb.getFirstAsync.mockResolvedValue(null);
       mockDb.runAsync.mockResolvedValue({ lastInsertRowId: 6 });
 
-      await ItemRepository.upsertItem({
+      await ItemRepository.addItem({
         sourceId: "api-minimal",
         name: "Minimal Item",
         selfCreated: true,

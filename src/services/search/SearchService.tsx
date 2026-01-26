@@ -38,7 +38,9 @@ export async function searchForItems(query: string): Promise<Item[]> {
     }
     
     const dbItems = await searchForSelfCreatedItems(query) ?? [];
+    console.log("Raw DB items: ", dbItems);
     const mappedDbItems = mapEntitiesToItems(dbItems) ?? [];
+    console.log("Mapped DB items: ", mappedDbItems);
 
     if (mappedDbItems.length === 0) {
         console.log("No items found in database.");

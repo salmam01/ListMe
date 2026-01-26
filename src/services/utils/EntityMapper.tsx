@@ -33,7 +33,7 @@ export function mapEntitiesToItems(
 ): Item[] {
     return entities.map(entity => ({
         id: entity.id,
-        sourceId: entity.sourceId ?? '',
+        sourceId: entity.sourceId ?? undefined,
         name: entity.name,
         imageUrl: entity.imageUrl ?? undefined,
         imagePath: entity.imagePath ?? undefined,
