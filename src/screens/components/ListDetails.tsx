@@ -13,7 +13,7 @@ export default function ListDetails( { list, onEdit, onDelete }: Props) {
   return (
     <View style={styles.container}>
       <Text style={styles.title}>
-        {list.name}
+        {list?.name}
       </Text>
       <View style={styles.buttonContainer}>
         <ActionButton 

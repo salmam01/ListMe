@@ -33,8 +33,10 @@ export default function ListDetailScreen() {
     } = useGroceryListContext();
 
     const refreshList = async() => {
+        if (!selectedList) return;
         setIsError(false);
         setIsLoading(true);
+
 
         try {
             const list = await getGroceryListById(selectedList.id);
@@ -93,7 +95,7 @@ export default function ListDetailScreen() {
                     try {
                         await deleteGroceryList(selectedList.id);
                         navigator.navigate('MainListsScreen');
-                        //setSelectedList(undefined);
+                        setSelectedList(undefined);
                         refreshLists();
 
                     } catch (err) {
@@ -175,7 +177,6 @@ export default function ListDetailScreen() {
         }, [selectedList?.id])
     );
 
-    if (!selectedList) return;
     return (
         <View style={styles.container}>
             {isError && 

@@ -1,8 +1,12 @@
 import { ProductList } from "../../models/dto/ProductList";
 
 const baseUrl = "https://at.openfoodfacts.org/api/v2/";
+const timeOutDuration = 10000;
 
 export async function getQueryResults(query: string): Promise<ProductList> {
+    const controller = new AbortController();
+    const timeOutId = setTimeout(() => controller.abort(), timeOutDuration);
+
     try {
         const params = new URLSearchParams({
             search_terms: query,
@@ -19,7 +23,8 @@ export async function getQueryResults(query: string): Promise<ProductList> {
             method: 'GET',
             headers: {
                 "User-Agent": "ListMe/1.0 (email)"
-            }
+            },
+            signal: controller.signal
         });
 
         if (!response.ok) {
@@ -29,7 +34,16 @@ export async function getQueryResults(query: string): Promise<ProductList> {
 
         return response.json();
     } catch (err) {
+        
+        if (err.name === 'AbortError') {
+            console.error("Request timeout: ", timeOutDuration, "ms");
+            throw new Error(`Request timed out after ${timeOutDuration}ms`);
+        }
+
         console.error("Failed to fetch query results: ", err);
         throw err;
+        
+    } finally {
+        clearTimeout(timeOutId);
     }
 }

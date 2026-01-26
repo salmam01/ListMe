@@ -8,6 +8,7 @@ import { mapEntitiesToItems } from "../utils/EntityMapper";
 export async function searchForItems(query: string): Promise<Item[]> {
     console.log("Incoming query: ", query);
 
+    let mappedApiItems: Item[] = [];
     try {
         // Fetch query results from API
         const apitems = await getQueryResults(query);
@@ -23,43 +24,35 @@ export async function searchForItems(query: string): Promise<Item[]> {
             return isValid;
         });
 
-        const mappedApiItems = mapDtoToItem(validApiItems ?? []);
+        mappedApiItems = mapDtoToItem(validApiItems ?? []);
 
-        if (mappedApiItems.length === 0) {
-            console.log("API returned no results matching query.");
-        }
-        
-        // Fetch only self-created results from Database
-        const dbItems = await searchForSelfCreatedItems(query) ?? [];
-        const mappedDbItems = mapEntitiesToItems(dbItems) ?? [];
-
-        if (mappedDbItems.length === 0) {
-            console.log("No items found in database.");
-        }
-
-        // Combine search results & sort them alphabetically
-        const combinedResults = mappedApiItems.concat(mappedDbItems);
-
-        return combinedResults.sort((a, b) => {
-            const nameA = a.name ?? '';
-            const nameB = b.name ?? '';
-
-            return nameA.toLocaleLowerCase().localeCompare(nameB.toLocaleLowerCase());
-        });
-
+    // If API throws, fallback to DB only
     } catch (err) {
-        console.error("Failed to search for query: ", err);
+        console.error("API failed to search for query, falling back to database: ", err);
         
-        // Fetch only self-created results from Database
-        const dbItems = await searchForSelfCreatedItems(query) ?? [];
-        const mappedDbItems = mapEntitiesToItems(dbItems) ?? [];
-
-        if (mappedDbItems.length === 0) {
-            console.log("No items found in database.");
-        }
-
-        throw err;
+        return await searchForItemsInDb(query);
     }
+
+    if (mappedApiItems.length === 0) {
+        console.log("API returned no results matching query.");
+    }
+    
+    const dbItems = await searchForSelfCreatedItems(query) ?? [];
+    const mappedDbItems = mapEntitiesToItems(dbItems) ?? [];
+
+    if (mappedDbItems.length === 0) {
+        console.log("No items found in database.");
+    }
+
+    // Combine search results & sort them alphabetically
+    const combinedResults = mappedApiItems.concat(mappedDbItems);
+
+    return combinedResults.sort((a, b) => {
+        const nameA = a.name ?? '';
+        const nameB = b.name ?? '';
+
+        return nameA.toLocaleLowerCase().localeCompare(nameB.toLocaleLowerCase());
+    });
 }
 
 export async function searchForItemsInDb(query: string): Promise<Item[]> {

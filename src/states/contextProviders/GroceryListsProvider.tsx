@@ -8,7 +8,7 @@ import { ItemEntry } from "../../models/domain/GroceryListEntry";
 
 export function GroceryListProvider({ children }: { children: React.ReactNode }) {
   const [groceryLists, setGroceryLists] = useState<GroceryList[]>([]);
-  const [selectedList, setSelectedList] = useState<GroceryList>();
+  const [selectedList, setSelectedList] = useState<GroceryList | undefined>(undefined);
   const [listItems, setListItems] = useState<ItemEntry[]>([]);
   const [newListName, setNewListName] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -27,7 +27,6 @@ export function GroceryListProvider({ children }: { children: React.ReactNode })
       console.error("Failed to fetch grocery lists.", err);
       setErrorMessage("An error occurred.");
       setIsError(true);
-
 
     } finally {
       setIsLoading(false);
